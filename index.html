@@ -600,10 +600,10 @@ input,select{font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(
 </div>
 <div class="row2">
 <label for="nm">성함<input id="nm" name="nm" autocomplete="name" required></label>
-<label for="ph">연락처<input id="ph" name="ph" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<label for="ph">휴대폰 번호<input id="ph" name="ph" type="tel" autocomplete="tel" inputmode="numeric" placeholder="010-1234-5678" maxlength="13" required></label>
 </div>
 <label for="want">신청 내용<select id="want" name="want"><option>무료 시연 신청</option><option>세미나 알림 신청</option><option>홈페이지 AI 진단 상담</option></select></label>
-<label class="agree" for="ok"><input id="ok" type="checkbox" required>(필수) 개인정보 수집·이용 동의: 병원 이름·성함·연락처를 상담 연락 목적으로 받으며, 보유 기간은 개인정보처리방침에 따릅니다. 동의하지 않으실 수 있으나 이 경우 신청이 어렵습니다.</label>
+<label class="agree" for="ok"><input id="ok" type="checkbox" required>(필수) 개인정보 수집·이용 동의: 병원 이름·성함·휴대폰 번호를 상담 연락과 신청 확인 문자 발송 목적으로 받으며, 보유 기간은 개인정보처리방침에 따릅니다. 동의하지 않으실 수 있으나 이 경우 신청이 어렵습니다.</label>
 <label class="agree" for="ad"><input id="ad" type="checkbox">(선택) 세미나·행사 안내 문자 수신 동의</label>
 <button class="btn" type="submit">신청하기</button>
 <p class="msg" id="msg" role="status"></p>
@@ -674,9 +674,11 @@ document.getElementById("tl").innerHTML=[["2026","원장님 대상 AI 마케팅 
 document.getElementById("res").innerHTML=[["play","기능 영상","퍼스트CRM 기능을 영상으로 봅니다."],["book","사용 설명서(e-manual)","상담실장님을 위한 기능별 설명서와 오류 해결 방법."],["qa","대표 칼럼","의료 매체 연재 칼럼과 새로 쓰는 병원 경영 가이드."]].map(([i,h,p])=>`<a class="card" href="#seminar">${ic(i)}<h3>${h}</h3><p>${p}</p></a>`).join("");
 document.getElementById("pat").innerHTML=["전화 수신 고객 자동 등록","보안 접속 인증","스마트 기기 전자차트","급여·시급 자동 계산","실시간 손익 요약"].map(t=>`<div>${t}</div>`).join("");
 document.getElementById("faqs").innerHTML=[["지금 쓰는 프로그램의 고객 정보를 옮길 수 있나요?","지금 쓰시는 프로그램과 자료 형태에 따라 다릅니다. 시연 때 병원 상황을 보고 옮기는 방법을 안내해 드립니다."],["직원이 늘면 요금도 오르나요?","아니요. 사용자 ID, 전화 회선, 사진, 펜차트 모두 무제한이고 월 20만원(VAT 별도)으로 같습니다."],["설치해야 하나요?","인터넷 브라우저(크롬)에서 씁니다. 전화 연동과 태블릿 펜차트 준비 방법은 시연 때 병원 환경에 맞춰 안내해 드립니다."],["직원 교육도 해 주나요?","기능별 사용 설명서(e-manual)와 원격지원이 있습니다. 처음 도입할 때 도와 드리는 범위는 시연 때 안내해 드립니다."]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
-const f=document.getElementById("f"),m=document.getElementById("msg");
+const f=document.getElementById("f"),m=document.getElementById("msg"),ph=document.getElementById("ph");
+ph.addEventListener("input",()=>{const d=ph.value.replace(/\D/g,"").slice(0,11);ph.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);});
 f.addEventListener("submit",e=>{e.preventDefault();m.classList.add("on");
-if(!f.checkValidity()){m.textContent="병원 이름, 성함, 연락처를 적고 개인정보 수집에 동의해 주세요.";return;}
+if(!f.checkValidity()){m.textContent="병원 이름, 성함, 휴대폰 번호를 적고 개인정보 수집에 동의해 주세요.";return;}
+if(!/^01[016789]\d{7,8}$/.test(ph.value.replace(/\D/g,""))){m.textContent="신청 확인 문자를 보내 드릴 수 있도록 휴대폰 번호(010으로 시작)를 넣어 주세요.";ph.focus();return;}
 m.textContent="시안 페이지라 실제로 접수되지는 않습니다. 실제 사이트에서는 담당자가 확인 후 연락드립니다.";});
 const fbs=document.querySelectorAll(".ftabs button");
 fbs.forEach(b=>b.addEventListener("click",()=>{fbs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById("fp"+x.dataset.f).hidden=!on;});}));
