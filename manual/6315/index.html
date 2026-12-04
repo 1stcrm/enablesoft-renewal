@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>DUR 처방전 발행  (26.11.24) – 퍼스트CRM 매뉴얼</title><meta name="description" content="DUR 처방전 발행  (26.11.24)">
+<style>*{box-sizing:border-box}:root{--blue:#0C4FFE;--deep:#0A3FCB;--pale:#EEF3FF;--ink:#1d2230;--sub:#5F6B7A;--line:#e3e8f2}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#333;line-height:1.7;word-break:keep-all;background:#fff}
+a{color:var(--blue)}.hd{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hd .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.hd img{height:26px;width:auto}.hd b{font-size:15px;color:var(--ink)}.hd .sp{flex:1}.hd a.home{font-size:14px;color:var(--sub);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.35;color:var(--ink);margin:6px 0 10px}
+.meta{color:var(--sub);font-size:14px;margin-bottom:24px}.tag{display:inline-block;background:var(--pale);color:var(--deep);border-radius:999px;padding:2px 10px;font-size:12.5px;margin:0 4px 4px 0}
+.crumb{font-size:14px;color:var(--sub)}.crumb a{color:var(--sub)}
+article img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:8px}
+article iframe{max-width:100%;aspect-ratio:16/9;width:100%;height:auto;border:0;border-radius:8px}
+article table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}article td{border:1px solid var(--line);padding:6px 8px}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px}.btn.g{background:var(--pale);color:var(--deep)}
+.help{background:var(--pale);border-radius:10px;padding:14px 18px;margin-top:28px;font-size:15px}
+.search{width:100%;padding:14px 16px;font-size:16px;border:2px solid var(--line);border-radius:10px;margin:8px 0 14px}.search:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{border-bottom:1px solid var(--line)}ul.list a{display:flex;gap:12px;padding:14px 4px;text-decoration:none;color:var(--ink);align-items:baseline}
+ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{font-size:12.5px;color:var(--deep);background:var(--pale);border-radius:999px;padding:1px 9px;white-space:nowrap}ul.list .d{font-size:13px;color:var(--sub);white-space:nowrap}
+.lead{color:var(--sub);margin:0 0 6px}.cnt{font-size:14px;color:var(--sub)}
+.ft{background:#2E3442;color:#C5CCD8;font-size:13px}.ft .in{max-width:980px;margin:0 auto;padding:24px 20px}
+@media(max-width:640px){h1{font-size:23px}ul.list a{flex-wrap:wrap}ul.list .t{flex-basis:100%}}</style></head><body>
+<header class="hd"><div class="in"><a href="../index.html"><img src="../../img/1stcrm-logo.png" alt="1stCRM" width="119" height="26"></a><b>사용 매뉴얼</b><span class="sp"></span><a class="home" href="../../index.html">홈페이지</a></div></header>
+<main><div class="crumb"><a href="../index.html">매뉴얼</a> › 기타</div>
+<h1>DUR 처방전 발행  (26.11.24)</h1>
+<div class="meta">2026-11-23 · </div>
+<article><p><strong>주요 알아 두실 내용 </strong></p>
+<div><div>
+<div>
+<p>1. DUR은 CRM과 별도 시스템임 &gt; 심평원 인증을 받아야 햐고 이후 청구 기능 인증문제도 있기 때문 </p>
+<p>2. 병원정보 의사정보 환자정보 등은 기존 CRM의 정보를 DUR시스템으로 자동으로 불러옴 </p>
+<p>   &gt; 그러나 DUR에 입력한 정보는 CRM에 저장 되지 않음 ( 보인 이슈 관련 )  </p>
+<p>3. 심평원 보안 기준에 맞추기 위해서<strong> 1명의 의사(처방전을 내는 의료인)은 1개의 ID를 사용</strong> 해야 함 </p>
+<p>   ( 다른 청구 프로그램도 같은 기준을 따름 ) </p>
+</div>
+<p>4. 약 검색은, 기존 CRM처방전이 아니라 반드시, DUR 메뉴 내에서 검색 하시기 바랍니다. </p>
+</div>
+
+<div>
+<div>
+<p>———————————&#8211;———&#8212;&#8212;&#8212;&#8212;&#8212;—</p>
+<h2>DUR 관련 자주 하시는 질문 요약 </h2>
+<p>————————————&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;———</p>
+</div>
+</div></div>
+
+<h3># 의사 1명당 id 1개만 사용 하셔야 합니다. </h3>
+<p>&gt; 기존 처방전과 달리 아이디 1개만 사용 하셔야 합니다. </p>
+
+<h3># 성형외과 일반의 경우 주상병 코드는 &#8220;성형&#8221; 검색 </h3>
+<p>&gt;<strong>  미용목적 성형수술의 경우  Z411 </strong></p>
+
+<h3># 외국인 관련 주의 사항 </h3>
+<p><strong><em>외국인의 경우 이름칸에 괄호등 특수문자 넣으면 에러 &gt; 한글이나 영어로만 입력 </em></strong></p>
+<p><strong><em>주민번호칸에는 생년월일- 6000000  예) 830316-6000000 </em></strong></p>
+<p><em>6다음 0  6개  </em></p>
+
+<h3># 마약류 주사 원내 처방 설정 방법 </h3>
+<p>처방주상병코드 Z4111 처방종별코드 외래원내처방 선택 </p>
+
+<h3># 처방용 계정 아님 버튼을 눌러서 처방전 발행이 안되거나, 의사가 변경된 경우 </h3>
+<p>&gt; 의료인 정보를 다시 넣고 저장하면 풀림 </p>
+<ul>
+<li>처방 화면 톱니(<img loading="lazy" src="https://a.slack-edge.com/production-standard-emoji-assets/17.0/apple-medium/2699-fe0f@2x.png" alt=":톱니바퀴:" aria-label="톱니바퀴 이모티콘" data-stringify-emoji=":gear:" />) → DUR 설정 → 처방 의료인 탭 (설정 → DUR 설정으로도 들어가요)</li>
+<li>그 단추를 누르면 면허번호 칸에  &#8212;&#8212;&#8211; 가 들어가요. 그걸 지우고 숫자 4~6자리 면허번호를 넣고 </li>
+<li>성명·면허종별·진료과목을 맞추고 저장하면 발행·수정·삭제·취소가 다시 됩니다. </li>
+</ul>
+
+<h3># 기존 처방전 묶음처방을 불러 오는가? </h3>
+<p>&gt;  기존 처방전 묶음 처방 불로오기 안됩니다. 다시 등록 하셔야 합니다.  </p>
+
+
+<p><img loading="lazy" fetchpriority="high" src="../img/2026/11/DUR2_01-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_02-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_03-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_04-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_05-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_06-728x1030.png" alt="" width="728" height="1030" /></p>
+<p>설정&gt; 직원 에 저장된 정보와 도장 이미지는 </p>
+<h4>처음 의료인을 등록할 때만 가져옵니다.</h4>
+<h4>의료인 선택에서 직원(의사)을 고르면 그 직원의 성명·면허번호·도장이 같이 들어와요</h4>
+<ul>
+<li>그 뒤에 직원 설정에서 도장을 바꿔도 DUR에는 따라오지 않아요.</li>
+<li>수정 화면에는 의료인 선택이 없기 때문이에요.</li>
+<li>
+<h4>나중에 바꾸려면 DUR 설정 → 처방 의료인 → 도장 ‘수정’에서 파일을 직접 올리면 돼요.</h4>
+</li>
+</ul>
+
+<p><img loading="lazy" src="../img/2026/11/DUR2_07-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_08-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_09-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_10-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_11-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_12-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_13-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_14-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_15-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_16-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_17-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_18-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_19-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_20-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_21-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_22-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_23-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_24-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_25-728x1030.png" alt="" width="728" height="1030" /></p></article>
+<div class="help">잘 안 되시면 고객지원 <b>02-511-7223</b>으로 전화 주세요. 이 페이지 주소를 알려 주시면 더 빨리 도와드립니다.</div>
+<div class="foot"><a class="btn g" href="../index.html">← 매뉴얼 목록</a></div></main>
+<footer class="ft"><div class="in">(주)인에이블소프트 · 퍼스트CRM 고객지원 02-511-7223 · 평일 09:00~18:00</div></footer>
+</body></html>

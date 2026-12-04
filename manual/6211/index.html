@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>문자발송 ID에 대한 대중인증 추가인증 매뉴얼 – 퍼스트CRM 매뉴얼</title><meta name="description" content="문자발송 ID에 대한 대중인증 추가인증 매뉴얼">
+<style>*{box-sizing:border-box}:root{--blue:#0C4FFE;--deep:#0A3FCB;--pale:#EEF3FF;--ink:#1d2230;--sub:#5F6B7A;--line:#e3e8f2}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#333;line-height:1.7;word-break:keep-all;background:#fff}
+a{color:var(--blue)}.hd{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hd .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.hd img{height:26px;width:auto}.hd b{font-size:15px;color:var(--ink)}.hd .sp{flex:1}.hd a.home{font-size:14px;color:var(--sub);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.35;color:var(--ink);margin:6px 0 10px}
+.meta{color:var(--sub);font-size:14px;margin-bottom:24px}.tag{display:inline-block;background:var(--pale);color:var(--deep);border-radius:999px;padding:2px 10px;font-size:12.5px;margin:0 4px 4px 0}
+.crumb{font-size:14px;color:var(--sub)}.crumb a{color:var(--sub)}
+article img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:8px}
+article iframe{max-width:100%;aspect-ratio:16/9;width:100%;height:auto;border:0;border-radius:8px}
+article table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}article td{border:1px solid var(--line);padding:6px 8px}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px}.btn.g{background:var(--pale);color:var(--deep)}
+.help{background:var(--pale);border-radius:10px;padding:14px 18px;margin-top:28px;font-size:15px}
+.search{width:100%;padding:14px 16px;font-size:16px;border:2px solid var(--line);border-radius:10px;margin:8px 0 14px}.search:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{border-bottom:1px solid var(--line)}ul.list a{display:flex;gap:12px;padding:14px 4px;text-decoration:none;color:var(--ink);align-items:baseline}
+ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{font-size:12.5px;color:var(--deep);background:var(--pale);border-radius:999px;padding:1px 9px;white-space:nowrap}ul.list .d{font-size:13px;color:var(--sub);white-space:nowrap}
+.lead{color:var(--sub);margin:0 0 6px}.cnt{font-size:14px;color:var(--sub)}
+.ft{background:#2E3442;color:#C5CCD8;font-size:13px}.ft .in{max-width:980px;margin:0 auto;padding:24px 20px}
+@media(max-width:640px){h1{font-size:23px}ul.list a{flex-wrap:wrap}ul.list .t{flex-basis:100%}}</style></head><body>
+<header class="hd"><div class="in"><a href="../index.html"><img src="../../img/1stcrm-logo.png" alt="1stCRM" width="119" height="26"></a><b>사용 매뉴얼</b><span class="sp"></span><a class="home" href="../../index.html">홈페이지</a></div></header>
+<main><div class="crumb"><a href="../index.html">매뉴얼</a> › 기타</div>
+<h1>문자발송 ID에 대한 대중인증 추가인증 매뉴얼</h1>
+<div class="meta">2026-10-20 · </div>
+<article><h1><strong>주요 알아 두실 내용 </strong></h1>
+
+<h3>아래 정부 규제에 따라 문자 인증이 추가 됩니다. 아래 링크 고시 침조 </h3>
+<div><div>
+<div>
+<h2><a href="https://www.kmcc.go.kr/user.do?mode=view&amp;page=A02030300&amp;dc=K02030300&amp;boardId=1097&amp;cp=3&amp;nop=10&amp;boardSeq=68539" target="_blank" rel="noopener">방송미디어통신위원회 고시 제2026-1호 전송자격인증기준 등에 관한 고시에 땨라</a></h2>
+<h3><strong>예약문자 발송, 개별문자 발송, 단체문자 발송 등, 문자발송 ID는  로그인과 문자발송 직전  “다중인증” “추가인증”을 반드시 진행 해야 합니다 . </strong></h3>
+<p>&gt;&gt; 문자 발송 업무를 하지 않는 ID는 인증 하실 필요가 없습니다. </p>
+
+<p>예약입력(예약문자발송),  개별문자 발송, 이벤트 문자발송, 문자설정 등 문자발송 업무를 하는 ID는  CRM 로그인 할 때 ID/PW뿐 아니라 휴대전화 OTP 인증 등을 “다중”으로 진행하셔야 하고, </p>
+<p>예약 입력 등 문자발송 업무전에 다시 OTP 인증을 “추가”로 인증 진행 진행해야 합니다. </p>
+
+</div>
+</div>
+<p>위 휴대전화 OTP ( 문자인증 )을 하기 위해 해당 ID를 사용하는 직원의 휴대전화 번호를 등록 해 주셔야 합니다. </p>
+<p>관리자 페이지(이메일 아이디로 로그인)  &gt; 계정정보관리 &gt;  해당 직원 id 더블클릭 &gt; 휴대전화번호 입력  자장  </p>
+
+<div>
+<div>
+<p>같은 인증을 2번 진행 하는 것이  맞나? 싶으시겠지만 이는 정부정책에 따라 예외 없이 진행하셔야 합니다.</p>
+
+</div>
+</div>
+
+
+<div>
+<div>
+<p>———————————————</p>
+<p>다중인증 추가인증  매뉴얼</p>
+<p>———————————————</p>
+
+</div>
+</div>
+<div>
+<h2>요약</h2>
+<ul>
+<li>원장님이 <strong>문자를 보낼 직원(문자발송계정)</strong>을 지정하고, 해당 직원에 대한 본인 확인후 휴대전화번호를 등록 합니다.</li>
+<li>문자발송ID는 로그인 할 때, 그리고 문자가 나가는 작업을 할 때 <strong>본인 휴대폰으로 온 인증번호 6자리</strong>를 입력합니다.</li>
+<li>문자발송ID가 아닌 ID를 사용하시는 직원분들은 <strong>문자 발송 업무는 </strong>할 수 없고, 나머지 기능은 이전과 같습니다.</li>
+</ul>
+</div>
+<h1> </h1>
+<div>
+<h2>1 문자발송 id 정하고 휴대전화 입력하기 </h2>
+<p>· 관리자 페이지 &gt; 계정 정보관리 해당 id를  <strong>더블클릭 하신 다음 해당 직원의 휴대폰 번호</strong>를 입력 저장합니다.</p>
+<h3>· 직원 휴대전화 번호는 원장님이 해당 직원에 대한 본인 여부를 확인 한 것으로 간주하고 입력 하는 것 입니다. </h3>
+<p>· 병원 업무폰 하나로 모든 아이디에 대한 휴대전화 번호를 입력 하시면 안됩니다.  </p>
+<p>· 휴대전화본인 인증 서비스를 추가로 사용하면 비용이 추가되기 때문에 위와 같은 방법으로 인증 진행하니 협조 부탁드립니다. </p>
+
+</div>
+<div>
+<div>
+<div>
+<div><img loading="lazy" src="../img/2026/10/dajung1.png" alt="" width="731" height="120" /></div>
+<div>&gt;  위 화면은 26년 10월 27일 화요일 13시 배포이후에 보이게 될 화면 입니다. </div>
+<div>    27일 13:30 이후 작업 해 주시면 됩니다. </div>
+</div>
+<div>
+<div>
+<ul>
+<li>처음에는 <strong>모든 계정이 문자발송ID가 아닙니다.</strong> 문자를 보낼 직원을 먼저 지정해 주세요. 자동 예약문자를 쓰는 병원은 지정 전까지 직원이 고객 예약을 등록 할 수 없습니다.</li>
+<li>문자발송ID의 휴대폰 번호는 <strong>병원 관리자 계정에서만</strong> 추가 변경 가능 합니다.  </li>
+</ul>
+
+<ol>
+<li>
+<h3>문자발송계정으로 지정하거나 휴대폰 번호를 바꿀 때: “인증번호 받기“를 누르면 그 휴대폰으로 인증번호가 갑니다. 그 번호를 넣어야 저장됩니다.</h3>
+</li>
+<li>
+<h3>원장 본인, 새 직원 계정 바꿀 때도 같은 절차입니다.</h3>
+</li>
+<li>
+<h3>인증이 필요 없는 경우: 문자 발송 계정 지정 해제, 번호를 안 바꾸는 수정 </h3>
+</li>
+</ol>
+
+<h2><em>&gt;&gt; 인증이 필요하지 않으시면 위 체크 박스를 해제 하시고 저장 누르시면 됩니다. </em></h2>
+</div>
+</div>
+</div>
+</div>
+
+
+<div>
+<div>
+<div>
+<h2>2 로그인 할 때</h2>
+<p>문자발송계정으로 로그인하면 <strong>인증번호 입력 창</strong>이 뜹니다. 휴대폰으로 온 6자리를 넣고 「인증하고 로그인」을 누릅니다.</p>
+<p>·  인증번호는 CRM에 등록된 <strong>병원 대표 발신번호로, </strong>등록된 직원 휴대폰으로 보내집니다.</p>
+<p>·  일반 직원(문자발송계정 아님)은 <strong>예전처럼 인증 없이</strong> 로그인합니다.</p>
+<p><img loading="lazy" src="../img/2026/10/dajung2.png" alt="" width="392" height="282" /></p>
+ 로그인 인증 창</div>
+</div>
+</div>
+
+
+<h2>3 문자가 나가는 작업을 하기 전</h2>
+<p>문자가 발송되는 작업에 진입하면,  같은 인증 창이 다시 한 번 더 뜹니다.</p>
+<p>위 다중인증과 같은 방법으로 문자로 받은 인증번호를 입력후 계속 작업 하시면 됩니다. </p>
+
+<h2>추가 인증은 id 별로 8시간 동안 유지 됩니다. </h2>
+<h3> </h3>
+<h3>문자가 발송되는 작업</h3>
+<p>·  예약문자 보내기 — 직접 발송, 고객·상담 「검색결과 문자발송」, 친구톡</p>
+<p>·  개별문자 보내기</p>
+<p>·  이벤트 문자 보내기 (검색결과 문자발송) </p>
+<p>·  문자설정 페이지 편집  </p>
+
+<p><img loading="lazy" src="../img/2026/10/dajung2.png" alt="" width="392" height="282" /></p>
+
+
+<h2>4 일반 직원이 문자가 나가는 작업을 하면</h2>
+<p>문자발송계정이 아닌 직원이 위 문자가 나가는 작업을 하면 오른쪽 안내가 뜨고  진행이 <strong>되지 않습니다.</strong></p>
+<p>입력한 내용은 화면에 그대로 남아 있습니다. </p>
+
+<h3>일반 직원도 그대로 할 수 있는 것</h3>
+<p>·  고객 없이 쓰는 <strong>메모 예약</strong></p>
+<p>·  자동 예약문자를 쓰지 않는 병원의 예약</p>
+<p>·  문자와 상관없는 모든 업무(고객·수납·차트 등)</p>
+<div>
+<div>
+<p><img loading="lazy" src="../img/2026/10/dajung3.png" alt="" width="352" height="176" /></p>
+</div>
+</div>
+
+
+<div>
+<div>
+<h2><span lang="EN-US">5 인증번호 규칙</span></h2>
+
+<table>
+<tbody>
+<tr>
+<td width="163">
+<p><strong>유효 시간</strong></p>
+</td>
+<td width="510">
+<p>3분 — 창에 남은 시간이 표시됩니다.</p>
+</td>
+</tr>
+<tr>
+<td width="163">
+<p><strong>잘못 입력</strong></p>
+</td>
+<td width="510">
+<p>5번 틀리면 그 번호는 못 씁니다. 「인증번호 다시 받기」를 눌러 주세요.</p>
+</td>
+</tr>
+<tr>
+<td width="163">
+<p><strong>다시 받기</strong></p>
+</td>
+<td width="510">
+<p>받은 뒤 30초가 지나야 다시 받을 수 있습니다.</p>
+</td>
+</tr>
+<tr>
+<td width="163">
+<p><strong>하루 횟수</strong></p>
+</td>
+<td width="510">
+<p>하루 10번까지. 넘으면 병원 관리자가 그 계정을 열어 저장하면 다시 받을 수 있습니다.</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+
+<div>
+<div>
+<h2>6 비밀번호를 3번 틀리면</h2>
+
+<p>모든 계정에 적용됩니다. 틀릴 때마다 (1/3), (2/3) 안내가 나오고, <strong>3</strong><strong>번 연속 틀리면 계정이 잠겨</strong> 맞는 비밀번호로도 들어갈 수 없습니다.</p>
+<p>병원 관리자가 계정 수정 화면의 「계정잠금」을 <strong>비활성화</strong>로 바꿔 저장하면 다시 로그인할 수 있습니다.</p>
+
+<p><img loading="lazy" src="../img/2026/10/dajung3.png" alt="" width="352" height="176" /></p>
+</div>
+</div>
+
+
+
+
+<div>
+<div>
+<h3>아래 관련 정부지침 참고 자료 입니다. </h3>
+</div>
+
+</div>
+<div><img loading="lazy" aria-describedby="caption-attachment-6243" src="../img/2026/10/dj7-1-1030x778.jpeg" alt="" width="1030" height="778" /><p>Screenshot</p></div>
+
+<div><img loading="lazy" aria-describedby="caption-attachment-6241" src="../img/2026/10/dj8-1030x648.jpeg" alt="" width="1030" height="648" /><p>Screenshot</p></div>
+
+
+
+<div>
+<div>
+<div><img loading="lazy" aria-describedby="caption-attachment-6234" src="../img/2026/10/dj01-724x1030.jpeg" alt="" width="724" height="1030" /><p>Screenshot</p></div>
+<div><img loading="lazy" aria-describedby="caption-attachment-6233" src="../img/2026/10/dj2-727x1030.jpeg" alt="" width="727" height="1030" /><p>Screenshot</p></div>
+<div><img loading="lazy" aria-describedby="caption-attachment-6232" src="../img/2026/10/dj3-723x1030.jpeg" alt="" width="723" height="1030" /><p>Screenshot</p></div>
+<div><img loading="lazy" aria-describedby="caption-attachment-6231" src="../img/2026/10/dj4-726x1030.jpeg" alt="" width="726" height="1030" /><p>Screenshot</p></div>
+<div><img loading="lazy" aria-describedby="caption-attachment-6230" src="../img/2026/10/dj5-724x1030.jpeg" alt="" width="724" height="1030" /><p>Screenshot</p></div>
+<div><img loading="lazy" aria-describedby="caption-attachment-6229" src="../img/2026/10/dj6-723x1030.jpeg" alt="" width="723" height="1030" /><p>Screenshot</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</div></div></article>
+<div class="help">잘 안 되시면 고객지원 <b>02-511-7223</b>으로 전화 주세요. 이 페이지 주소를 알려 주시면 더 빨리 도와드립니다.</div>
+<div class="foot"><a class="btn g" href="../index.html">← 매뉴얼 목록</a></div></main>
+<footer class="ft"><div class="in">(주)인에이블소프트 · 퍼스트CRM 고객지원 02-511-7223 · 평일 09:00~18:00</div></footer>
+</body></html>

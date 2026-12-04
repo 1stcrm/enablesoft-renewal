@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>수납관리 – 매일의 수입금액을 입력, 발생을 예측 하는 메뉴 – 퍼스트CRM 매뉴얼</title><meta name="description" content="수납관리 – 매일의 수입금액을 입력, 발생을 예측 하는 메뉴">
+<style>*{box-sizing:border-box}:root{--blue:#0C4FFE;--deep:#0A3FCB;--pale:#EEF3FF;--ink:#1d2230;--sub:#5F6B7A;--line:#e3e8f2}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#333;line-height:1.7;word-break:keep-all;background:#fff}
+a{color:var(--blue)}.hd{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hd .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.hd img{height:26px;width:auto}.hd b{font-size:15px;color:var(--ink)}.hd .sp{flex:1}.hd a.home{font-size:14px;color:var(--sub);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.35;color:var(--ink);margin:6px 0 10px}
+.meta{color:var(--sub);font-size:14px;margin-bottom:24px}.tag{display:inline-block;background:var(--pale);color:var(--deep);border-radius:999px;padding:2px 10px;font-size:12.5px;margin:0 4px 4px 0}
+.crumb{font-size:14px;color:var(--sub)}.crumb a{color:var(--sub)}
+article img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:8px}
+article iframe{max-width:100%;aspect-ratio:16/9;width:100%;height:auto;border:0;border-radius:8px}
+article table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}article td{border:1px solid var(--line);padding:6px 8px}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px}.btn.g{background:var(--pale);color:var(--deep)}
+.help{background:var(--pale);border-radius:10px;padding:14px 18px;margin-top:28px;font-size:15px}
+.search{width:100%;padding:14px 16px;font-size:16px;border:2px solid var(--line);border-radius:10px;margin:8px 0 14px}.search:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{border-bottom:1px solid var(--line)}ul.list a{display:flex;gap:12px;padding:14px 4px;text-decoration:none;color:var(--ink);align-items:baseline}
+ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{font-size:12.5px;color:var(--deep);background:var(--pale);border-radius:999px;padding:1px 9px;white-space:nowrap}ul.list .d{font-size:13px;color:var(--sub);white-space:nowrap}
+.lead{color:var(--sub);margin:0 0 6px}.cnt{font-size:14px;color:var(--sub)}
+.ft{background:#2E3442;color:#C5CCD8;font-size:13px}.ft .in{max-width:980px;margin:0 auto;padding:24px 20px}
+@media(max-width:640px){h1{font-size:23px}ul.list a{flex-wrap:wrap}ul.list .t{flex-basis:100%}}</style></head><body>
+<header class="hd"><div class="in"><a href="../index.html"><img src="../../img/1stcrm-logo.png" alt="1stCRM" width="119" height="26"></a><b>사용 매뉴얼</b><span class="sp"></span><a class="home" href="../../index.html">홈페이지</a></div></header>
+<main><div class="crumb"><a href="../index.html">매뉴얼</a> › 수납관리</div>
+<h1>수납관리 – 매일의 수입금액을 입력, 발생을 예측 하는 메뉴</h1>
+<div class="meta">2015-05-20 · <span class="tag">수납관리</span><span class="tag">수입관리</span></div>
+<article><p>매일의 수입금액을 입력하고 연말까지 얼마의 수입금액이 발생 할 것인지를 예측 해 보는 메뉴입니다.<br />
+필요에 따라서 수입금액을 별도로 관리 할 수도 있고, 의사별 진료 유형별 수입에 관한 통계를 내 볼 수 있는 메뉴입니다.</p>
+<div></div>
+<div>
+<p>(예약)접수 메뉴에서 수납 기능을 선택하면 수납관리 메뉴로 이동합니다. 각각의 수납입력 내용은 일일결산메뉴와 연동합니다.</p>
+</div>
+<div></div>
+<p><img loading="lazy" src="../img/2014/09/9.47.12.png" alt="9.47.12" width="740" height="440" /><br />
+의사별로 내원 환자별 진료유형을 선택하고 결제 수단별로 수입금액을 입력합니다.<br />
+진료일을 선택하고, 담당의사가 어떤 환자에게 어떤 진료를 했는지 대분류/소분류 진료유형을 선택합니다.<br />
+진료금액은 카드, 현금영수증, 현금, 통장입금, 할인금액을 각각 기록합니다.</p>
+<p>줄추가 – 입력란의 수를 늘릴 수 있습니다.</p>
+<p>편집 – 입력한 자료 중 별도로 관리를 하고 싶은 항목은 선택 박스를 체크한 후 편집 버튼을 누릅니다.</p>
+<p>* 체크된 수입은 수입관리/검색 메뉴에서 하단에 따로 표시되며 나중에 합산이 가능합니다.</p>
+<p>삭제 – 잘 못 입력한 내용을 삭제하려면 선택 박스 체크 후 삭제버튼을 클릭하시면 됩니다.</p>
+<p>수납반영 체크창 – 일반진료와 보험진료를 같이받는 환자의 경우 보험보인 부담금을 할인 하는 경우 있는 것이 현실 입니다. 엄밀하게 이야기 하면 이는 의료법을 위반 할 뿐아니라, 세무적으로도 인정을 받을 수 없습니다. 따라서, 마이티프로에서는 이런 부분을 해결하기 위하여 ‘수납반영체크창’을 만들었습니다.</p>
+<p>체크창을 선택하면 일반진료 금액을 자동상계하여 세무관리에 반영됩니다. 일일결산이나 검색에서 제외현황을 빼고 결산이 가능합니다.</p>
+<p>예) 일반 진료가 100만원이고 보험청구가 5천원인 경우</p>
+<p>1. 보험청구 프로그램에서 정상적으로 해당 보험금액(5천원)을 입력</p>
+<p>2. 마이티프로에 해당 일반진료 금액을 입력(100만원)</p>
+<p>3. 보험청구 프로그램으로부터 자동으로 업로드 된, 보험진료 금액(5천원) 레코드를 찾아</p>
+<p>(대부분 오늘 일자) 소분류 옆 ‘수납반영체크창’을 선택</p>
+<p>위와 같이 업무를 수행하게 되면 모든 상계되는 부분은 시스템이 자동 반영하므로, 데스크에서는 보험금액을 일반진료금액에서 빼는 등의 부가작업이 불필요하고, 상계 할 필요가 없게 됩니다.</p></article>
+<div class="help">잘 안 되시면 고객지원 <b>02-511-7223</b>으로 전화 주세요. 이 페이지 주소를 알려 주시면 더 빨리 도와드립니다.</div>
+<div class="foot"><a class="btn g" href="../index.html">← 매뉴얼 목록</a></div></main>
+<footer class="ft"><div class="in">(주)인에이블소프트 · 퍼스트CRM 고객지원 02-511-7223 · 평일 09:00~18:00</div></footer>
+</body></html>

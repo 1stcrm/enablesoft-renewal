@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>인터넷전화 Call API 설치 – 퍼스트CRM 매뉴얼</title><meta name="description" content="인터넷전화 Call API 설치">
+<style>*{box-sizing:border-box}:root{--blue:#0C4FFE;--deep:#0A3FCB;--pale:#EEF3FF;--ink:#1d2230;--sub:#5F6B7A;--line:#e3e8f2}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#333;line-height:1.7;word-break:keep-all;background:#fff}
+a{color:var(--blue)}.hd{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.hd .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.hd img{height:26px;width:auto}.hd b{font-size:15px;color:var(--ink)}.hd .sp{flex:1}.hd a.home{font-size:14px;color:var(--sub);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.35;color:var(--ink);margin:6px 0 10px}
+.meta{color:var(--sub);font-size:14px;margin-bottom:24px}.tag{display:inline-block;background:var(--pale);color:var(--deep);border-radius:999px;padding:2px 10px;font-size:12.5px;margin:0 4px 4px 0}
+.crumb{font-size:14px;color:var(--sub)}.crumb a{color:var(--sub)}
+article img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:8px}
+article iframe{max-width:100%;aspect-ratio:16/9;width:100%;height:auto;border:0;border-radius:8px}
+article table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}article td{border:1px solid var(--line);padding:6px 8px}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px}.btn.g{background:var(--pale);color:var(--deep)}
+.help{background:var(--pale);border-radius:10px;padding:14px 18px;margin-top:28px;font-size:15px}
+.search{width:100%;padding:14px 16px;font-size:16px;border:2px solid var(--line);border-radius:10px;margin:8px 0 14px}.search:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{border-bottom:1px solid var(--line)}ul.list a{display:flex;gap:12px;padding:14px 4px;text-decoration:none;color:var(--ink);align-items:baseline}
+ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{font-size:12.5px;color:var(--deep);background:var(--pale);border-radius:999px;padding:1px 9px;white-space:nowrap}ul.list .d{font-size:13px;color:var(--sub);white-space:nowrap}
+.lead{color:var(--sub);margin:0 0 6px}.cnt{font-size:14px;color:var(--sub)}
+.ft{background:#2E3442;color:#C5CCD8;font-size:13px}.ft .in{max-width:980px;margin:0 auto;padding:24px 20px}
+@media(max-width:640px){h1{font-size:23px}ul.list a{flex-wrap:wrap}ul.list .t{flex-basis:100%}}</style></head><body>
+<header class="hd"><div class="in"><a href="../index.html"><img src="../../img/1stcrm-logo.png" alt="1stCRM" width="119" height="26"></a><b>사용 매뉴얼</b><span class="sp"></span><a class="home" href="../../index.html">홈페이지</a></div></header>
+<main><div class="crumb"><a href="../index.html">매뉴얼</a> › 예약접수</div>
+<h1>인터넷전화 Call API 설치</h1>
+<div class="meta">2015-06-08 · <span class="tag">CID</span><span class="tag">예약접수</span><span class="tag">발신표시</span></div>
+<article><p>폐사는 KT개발 업체로 등록하여 KT 협력업체에서 제공하는 API소스를 기반으로  Web과 연동되는 API APP을 자체 개발하여 제공하고 있습니다. 이 프로그램이 Web상에서 전화번호 정보와 일치하는 정보를 불러오는 역활을 합니다.</p>
+<p><a target="_blank" rel="noopener" href="http://goodsystems.co.kr/?portfolio=cid-%EC%86%8C%EA%B0%9C">링크된 동영상을 참고 바랍니다. </a></p>
+<p>KT 인터넷 전화를 이용한 CID / Click to call 을 지원하는 Client APP 설치 관련 업무의 진행 순서는 아래 그림과 같습니다.</p>
+<p><a><img loading="lazy" src="../img/2015/05/2015-06-08-16.19.44-1030x620.png" alt="2015-06-08 16.19.44" width="1030" height="620" /></a></p>
+<p><span><span>마이티프로의 KT 인터넷 전화 API CP 코드는 없으며, 필요한 부가서비스는 Call API Basic 입니다.</span></span></p>
+<p><span>모든 번호에 무료부가서비스 &#8220;발신번호지정&#8221;를 추가 해 달라고 합니다. </span></p>
+<p>&#8220;발신번호지정&#8221;는 옆자리의 전화를 당겨 받은 경우에 관련 정보까지 당겨 올 수 있는 부가서비스 기능입니다.</p>
+<h3><span>CID 기능과 Click to call 기능을 사용하는 자리는 별도의 접속 아이디가 필요합니다.</span></h3>
+<h3><span>-&gt; 아이디별로 Click to call 기능 사용시 연결하는 전화번호가 저장되기 때문</span></h3>
+<h3></h3>
+<p>API프로그램의 설치</p>
+<p><span>윈도우 7 이상이 필요합니다.</span></p>
+<p><a><img loading="lazy" src="../img/2015/05/install-1030x720.png" alt="install" width="1030" height="720" /></a></p>
+<p>파란 박스 처럼 PC 옆에 연결할 전화의 번호를 저장 합니다.  빨간 박스안의 콜프로그램 설치하기 버튼을 누릅니다.</p>
+<p>이후 왼쪽 하단의 보라색 박스처럼 다운된 프로그램을 실행 시키면 보안 경고가 뜨는데 실행을 선택하면 설치가 마무리 됩니다.</p>
+<div></div>
+<div></div>
+<p>윈도우 8 환경에서 설치를 할 경우에는 아래 화면이 나타 날 수 있습니다.  빨간색 박스 안의 <span>추가정보</span>를 선택하고, 실행을 선택하시면 됩니다.</p>
+<p><a><img loading="lazy" src="../img/2015/05/2015-06-26-15.41.35-1030x496.png" alt="2015-06-26 15.41.35" width="1030" height="496" /></a></p>
+<p>CID  Client  APP이 설치되면, 아래 그림처럼 필요한 사항을 입력해 줍니다.</p>
+<p>맨 윗칸에는 통계관리 &#8211; 통화목록 메뉴에서 Call API용 기관KEY 메뉴를 선택하면 빨간색 박스처럼 기관키가 보여지게 됩니다. 이 것을 복사하기 붙여넣기 하면 됩니다.</p>
+<p>전화번호는 실제 전화번호를 입력하면 됩니다. 아이디는 지역번호를 제외한 전화번호를 입력합니다. 그리고 비밀번호는 &#8221; 1234 &#8220;를 입력합니다.</p>
+<p><a><img loading="lazy" src="../img/2015/05/2015-06-08-15.50.56-1030x684.png" alt="2015-06-08 15.50.56" width="1030" height="684" /></a></p>
+<p>CID와 Click to call 서비스를 이용하기 위해서는 Client APP이 항상 실행중이어야 합니다. 그리고 퇴근이후에도 부재중 전화를 확인하고 싶다면, 해당 PC가 항상 켜져있어야 합니다.</p>
+<p><a><img loading="lazy" src="../img/2015/05/2015-06-08-15.53.28-1030x543.png" alt="2015-06-08 15.53.28" width="1030" height="543" /></a></p>
+<h4></h4>
+<h4></h4>
+<h4><span><a target="_blank" rel="noopener" href="http://goodsystems.co.kr/?kboard_content_redirect=212">PC가 부팅할 때 mytcall 이 자동으로 실행되게 하려면, 시작프로그램으로 등록해주면 됩니다. 등록하는 방법은 이 링크를 참고 바랍니다. </a></span></h4>
+<p>Click to call 기능을 이용하기 위해서는</p>
+<p>환경설정 &#8211; 전화관리 메뉴에서 등록되어 있는 전화번호중 자신 PC 옆에 있는 전화번호를 입력하고 저장해야 합니다.</p>
+<p><a><img loading="lazy" src="../img/2015/05/2015-06-15-15.51.10-1030x441.png" alt="2015-06-15 15.51.10" width="1030" height="441" /></a></p></article>
+<div class="help">잘 안 되시면 고객지원 <b>02-511-7223</b>으로 전화 주세요. 이 페이지 주소를 알려 주시면 더 빨리 도와드립니다.</div>
+<div class="foot"><a class="btn g" href="../index.html">← 매뉴얼 목록</a></div></main>
+<footer class="ft"><div class="in">(주)인에이블소프트 · 퍼스트CRM 고객지원 02-511-7223 · 평일 09:00~18:00</div></footer>
+</body></html>
