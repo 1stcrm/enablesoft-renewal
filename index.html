@@ -99,13 +99,24 @@ h1{font-size:clamp(32px,4.4vw,52px);line-height:1.18;letter-spacing:-.02em;color
 h2{font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;color:var(--ink);font-weight:900;margin:0 0 16px;text-wrap:balance}
 .lead{font-size:18px;color:var(--sub);max-width:40em;margin:0 0 36px}
 /* 고민 */
-.shift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
-.era{background:#fff;border-radius:16px;padding:26px;border:1px solid var(--line)}
-.era h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.shift{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;list-style:none;margin:0;padding:0;counter-reset:none;position:relative}
+.era{background:#fff;border-radius:16px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;position:relative}
+.era:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:30px;width:14px;text-align:center;color:var(--blue);font-weight:900;font-size:18px}
+.era .st{font-weight:900;color:var(--blue);font-size:14px;font-family:Roboto,"Noto Sans KR",sans-serif}
+.era h3{margin:0;font-size:20px;line-height:1.35;color:var(--ink)}
 .era p{margin:0;color:var(--sub);font-size:15px}
-.meter{height:16px;border-radius:8px;background:#edf0f6;margin:18px 0 8px;overflow:hidden;display:flex}
+.meter{height:14px;border-radius:7px;background:#edf0f6;margin:12px 0 6px;overflow:hidden;display:flex}
 .meter i{display:block;height:100%}
-.era .big{font-size:44px;font-weight:900;color:var(--red);line-height:1;font-family:Roboto,sans-serif}
+.ans{margin-top:auto;background:var(--pale);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.ans b{display:block;color:var(--blue);font-size:13px;margin-bottom:2px}
+.era.next3{background:var(--blue);border-color:var(--blue);box-shadow:0 20px 44px -18px rgba(12,79,254,.55)}
+.era.next3 .st,.era.next3 h3{color:#fff}
+.era.next3 p{color:#dbe5ff}
+.era.next3 .ans{background:rgba(255,255,255,.14);color:#fff}
+.era.next3 .ans b{color:#fff}
+.era.next3 .btn{margin-top:10px;align-self:flex-start}
+.ring3{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.ring3 span{border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
 .src{font-size:13px;color:var(--sub);margin-top:14px}
 /* 기능 */
 .tabs{display:flex;gap:8px;margin:0 0 24px;flex-wrap:wrap}
@@ -199,7 +210,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(
 .ft a{color:#fff}
 .ft .lk{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-weight:700}
 @media(max-width:1000px){.gnb{display:none}.util .hide{display:none}.menu-t{display:block}.gnb.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#fff;padding:12px max(4vw,16px) 20px;border-bottom:1px solid var(--line);gap:4px;margin:0}.gnb.open a{padding:10px 0}}
-@media(max-width:900px){.hero .in,.ai,.semi,.co,.final .in,.price{grid-template-columns:minmax(0,1fr)}.feat,.sec3,.res{grid-template-columns:repeat(2,minmax(0,1fr))}.trust .in{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(3){border-left:0}.trust div{border-top:1px solid var(--line)}.check{position:static}.hero{padding-top:40px}}
+@media(max-width:900px){.hero .in,.ai,.semi,.co,.final .in,.price{grid-template-columns:minmax(0,1fr)}.feat,.sec3,.res{grid-template-columns:repeat(2,minmax(0,1fr))}.trust .in{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(3){border-left:0}.trust div{border-top:1px solid var(--line)}.check{position:static}.shift{grid-template-columns:minmax(0,1fr)}.era:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px}.hero{padding-top:40px}}
 @media(max-width:600px){.feat,.sec3,.res,.shift,.price ul,.pat,.row2{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}.main .pane:last-child{display:none}.app{grid-template-columns:44px minmax(0,1fr)}.side span{width:22px;height:22px}.price .l,.price .r{padding:28px 22px}.ft .in{grid-template-columns:minmax(0,1fr)}.trust div{padding:16px 12px}.trust b{font-size:15px}}
 </style>
 </head>
@@ -264,20 +275,24 @@ input,select{font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(
 <div><b>MS Azure 클라우드</b><span>랜섬웨어 예방 · 기록은 클라우드에</span></div>
 </div></div>
 
-<section class="sec">
+<section class="sec" id="flow">
 <div class="in">
-<p class="kick">원장님의 고민</p>
-<h2>광고비는 오르는데, 문의는 어디로 새고 있을까요?</h2>
-<p class="lead">예전엔 문의가 대부분 전화로 왔습니다. 지금은 홈페이지로 더 많이 옵니다. 들어온 길이 달라도, 상담실에서는 한곳에서 보여야 예약으로 이어집니다.</p>
-<div class="shift">
-<div class="era"><h3>예전</h3><p>문의는 대부분 전화. 전화만 잘 받으면 됐습니다.</p>
+<p class="kick">병원 마케팅의 흐름</p>
+<h2>예전엔 전화, 지금은 홈페이지, 앞으로는 이미 온 환자입니다</h2>
+<p class="lead">문의가 들어오는 길이 바뀌면 상담실이 준비할 것도 바뀝니다. 퍼스트CRM은 그 흐름에 맞춰 함께 바뀌어 왔습니다.</p>
+<ol class="shift">
+<li class="era"><span class="st">1 · 예전</span><h3>문의는 대부분 전화</h3><p>전화를 놓치지 않고, 받는 순간 누구인지 아는 것이 중요했습니다.</p>
 <div class="meter" aria-hidden="true"><i style="width:90%;background:var(--light)"></i></div>
-<p>전화 · 방문 위주</p></div>
-<div class="era"><h3>지금</h3><p>문의의 약 <span class="num" style="color:var(--red);font-weight:900">70%</span>가 홈페이지(채팅·문의 글)로 들어옵니다.</p>
+<div class="ans"><b>퍼스트CRM의 답</b>통신사 CTI 직접 연동(특허). 전화가 울리면 고객 정보가 먼저 뜨고, 새 번호는 자동으로 등록됩니다.</div></li>
+<li class="era"><span class="st">2 · 지금</span><h3>문의의 약 <span class="num" style="color:var(--red);font-weight:900">70%</span>가 홈페이지</h3><p>채팅·문의 글로 들어온 환자를 상담실이 바로 알아보고 응대해야 예약으로 이어집니다.</p>
 <div class="meter" aria-hidden="true"><i style="width:70%;background:var(--blue)"></i><i style="width:30%;background:var(--light)"></i></div>
-<p>홈페이지 약 70% · 그 밖에 전화 등</p>
-<p class="src">마케팅을 잘하는 병원 인터뷰 기준, 인에이블소프트 2026</p></div>
-</div>
+<div class="ans"><b>퍼스트CRM의 답</b>홈페이지 문의 정보가 실시간으로 쌓입니다. 채팅까지 CRM으로 바로 이어지도록 만들고 있습니다.</div>
+<p class="src">약 70%: 마케팅을 잘하는 병원 인터뷰 기준, 인에이블소프트 2026</p></li>
+<li class="era next3"><span class="st">3 · 앞으로</span><h3>광고비는 오르는데, 환자는 그대로?</h3><p>광고는 멈추면 효과도 멈춥니다. 앞으로의 병원 마케팅은 이미 우리 병원을 찾은 환자에게서 시작합니다.</p>
+<div class="ring3" aria-hidden="true"><span>문자</span><span>홈페이지</span><span>SNS</span></div>
+<div class="ans"><b>퍼스트CRM의 답</b>CRM에 쌓인 고객 정보를 바탕으로 AI가 문자·홈페이지·SNS를 돕도록 만들고 있습니다. 시연에서 먼저 보여 드립니다.</div>
+<a class="btn white" href="#ai">AI 마케팅 자세히 보기</a></li>
+</ol>
 </div>
 </section>
 
