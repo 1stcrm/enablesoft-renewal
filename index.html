@@ -118,6 +118,71 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;color
 .ring3{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
 .ring3 span{border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
 .src{font-size:13px;color:var(--sub);margin-top:14px}
+.ftabs{display:inline-flex;gap:4px;background:var(--pale);border-radius:14px;padding:5px;margin:0 0 22px;flex-wrap:wrap}
+.ftabs button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--sub);cursor:pointer;display:flex;align-items:center;gap:8px}
+.ftabs button span{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:13px;font-family:Roboto,sans-serif}
+.ftabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.ftabs button[aria-selected=true] span{color:var(--blue)}
+.fpanel{border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,28px);background:#fff}
+.fd{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.fd h4{margin:0 0 10px;font-size:14px;color:var(--blue)}
+.far{display:flex;align-items:center;justify-content:center}
+.far::before{content:"";width:22px;height:22px;background:var(--blue);clip-path:polygon(0 35%,55% 35%,55% 10%,100% 50%,55% 90%,55% 65%,0 65%)}
+.fcol{background:var(--pale);border-radius:14px;padding:16px}
+.src2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.src2 li{background:#fff;border-radius:10px;padding:9px 12px;font-size:15px;color:var(--ink)}
+.src2 em,.hin em{font-style:normal;font-size:12px;font-weight:700;color:var(--blue);margin-left:4px}
+.fhome{background:var(--blue);color:#fff;border-radius:14px;padding:18px}
+.fhome h4{color:#dbe5ff}
+.fbig{background:#fff;color:var(--ink);border-radius:10px;padding:14px;font-weight:900;font-size:19px;line-height:1.35;margin-bottom:10px}
+.fbig .num{color:var(--red);font-size:26px}
+.fhome p{margin:0;font-size:14px;color:#dbe5ff}
+.hin{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hin li{background:#fff;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:500}
+.hin li.dim{background:rgba(255,255,255,.18);color:#fff}
+.hin li.hl{color:var(--blue);font-weight:700}
+.fcrm{border:1.5px solid var(--light);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.funnel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.funnel li{background:var(--pale);border-radius:10px;padding:14px 6px;text-align:center;font-weight:700;color:var(--ink);font-size:15px;position:relative}
+.keep{margin:12px 0 0;font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:10px}
+.fsay{margin-top:18px;background:var(--pale);border-radius:14px;padding:18px 20px}
+.fsay b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.fsay p{margin:0;color:var(--body);max-width:62em}
+.fsay .src{margin-top:8px;font-size:13px;color:var(--sub)}
+.fsay .btn{margin-top:14px}
+.f3{grid-template-columns:minmax(0,.62fr) 28px minmax(0,3fr)}
+.fme{background:var(--pale);border-radius:14px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.bub{background:#fff;color:var(--blue);font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.who2{width:72px;height:72px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.who2 svg{width:36px;height:36px;fill:#fff}
+.fme b{font-size:20px;color:var(--ink)}
+.fme span{font-size:13px;color:var(--sub)}
+.fbox{position:relative;border:2px solid var(--blue);border-radius:18px;padding:22px 14px 14px;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.7fr);gap:10px;background:#f7f9ff}
+.ftag{position:absolute;top:-14px;right:16px;background:var(--blue);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px}
+.flink{align-self:center;background:var(--deep);color:#fff;border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;line-height:1.3}
+.flink b{display:block;font-size:14px}
+.fcrm2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:10px}
+.fcrm2 h4{grid-column:1/-1;margin:0;background:var(--deep);color:#fff;border-radius:10px;padding:9px 12px;font-size:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fcrm2 h4 small{font-weight:400;color:#dbe5ff;font-size:12px}
+.qa{display:flex;gap:6px;flex-wrap:wrap;grid-column:1}
+.qa span{background:var(--blue);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
+.crmi{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-column:1}
+.crmi li{background:var(--pale);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--sub)}
+.crmi b{display:block;color:var(--ink);font-size:14px}
+.db{grid-column:2;grid-row:2/4;background:var(--pale);border-radius:12px;padding:12px;font-size:13px;color:var(--blue)}
+.db b{display:block;font-size:17px;color:var(--ink)}
+.db ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.db li{background:#fff;border:1px solid var(--light);border-radius:8px;padding:6px;text-align:center;color:var(--ink);font-weight:700}
+.loop{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border:2px solid var(--blue);border-radius:999px;padding:10px 16px;position:relative}
+.loop .lbl{font-size:13px;font-weight:700;color:var(--blue)}
+.loop .lbl:first-child::before{content:"← "}
+.loop .lbl:nth-of-type(2)::after{content:" →"}
+.ch{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ch span{background:var(--pale);color:var(--deep);font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
+.dev{position:absolute;top:-12px;right:24px;background:var(--deep);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.big3b b{font-size:20px}
+@media(max-width:900px){.fd,.f3,.fbox,.fcrm2{grid-template-columns:minmax(0,1fr)}.far{height:26px}.far::before{transform:rotate(90deg)}.flink{justify-self:center;padding:6px 14px}.flink b{display:inline;margin-right:4px}.db,.qa,.crmi{grid-column:auto;grid-row:auto}.fme{flex-direction:row;flex-wrap:wrap;justify-content:center}.who2{width:48px;height:48px}.who2 svg{width:26px;height:26px}.loop{border-radius:18px}}
+
 /* 기능 */
 .tabs{display:flex;gap:8px;margin:0 0 24px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--sub);cursor:pointer}
@@ -278,21 +343,54 @@ input,select{font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(
 <section class="sec" id="flow">
 <div class="in">
 <p class="kick">병원 마케팅의 흐름</p>
-<h2>예전엔 전화, 지금은 홈페이지, 앞으로는 이미 온 환자입니다</h2>
-<p class="lead">문의가 들어오는 길이 바뀌면 상담실이 준비할 것도 바뀝니다. 퍼스트CRM은 그 흐름에 맞춰 함께 바뀌어 왔습니다.</p>
-<ol class="shift">
-<li class="era"><span class="st">1 · 예전</span><h3>문의는 대부분 전화</h3><p>전화를 놓치지 않고, 받는 순간 누구인지 아는 것이 중요했습니다.</p>
-<div class="meter" aria-hidden="true"><i style="width:90%;background:var(--light)"></i></div>
-<div class="ans"><b>퍼스트CRM의 답</b>통신사 CTI 직접 연동(특허). 전화가 울리면 고객 정보가 먼저 뜨고, 새 번호는 자동으로 등록됩니다.</div></li>
-<li class="era"><span class="st">2 · 지금</span><h3>문의의 약 <span class="num" style="color:var(--red);font-weight:900">70%</span>가 홈페이지</h3><p>채팅·문의 글로 들어온 환자를 상담실이 바로 알아보고 응대해야 예약으로 이어집니다.</p>
-<div class="meter" aria-hidden="true"><i style="width:70%;background:var(--blue)"></i><i style="width:30%;background:var(--light)"></i></div>
-<div class="ans"><b>퍼스트CRM의 답</b>홈페이지 문의 정보가 실시간으로 쌓입니다. 채팅까지 CRM으로 바로 이어지도록 만들고 있습니다.</div>
-<p class="src">약 70%: 마케팅을 잘하는 병원 인터뷰 기준, 인에이블소프트 2026</p></li>
-<li class="era next3"><span class="st">3 · 앞으로</span><h3>광고비는 오르는데, 환자는 그대로?</h3><p>광고는 멈추면 효과도 멈춥니다. 앞으로의 병원 마케팅은 이미 우리 병원을 찾은 환자에게서 시작합니다.</p>
-<div class="ring3" aria-hidden="true"><span>문자</span><span>홈페이지</span><span>SNS</span></div>
-<div class="ans"><b>퍼스트CRM의 답</b>CRM에 쌓인 고객 정보를 바탕으로 AI가 문자·홈페이지·SNS를 돕도록 만들고 있습니다. 시연에서 먼저 보여 드립니다.</div>
-<a class="btn white" href="#ai">AI 마케팅 자세히 보기</a></li>
-</ol>
+<h2>예전엔 전화, 지금은 홈페이지, 앞으로는 홈페이지와 CRM이 하나로</h2>
+<p class="lead">문의가 들어오는 길이 바뀌면 상담실이 준비할 것도 바뀝니다. 단계를 눌러 흐름을 비교해 보세요.</p>
+<div class="ftabs" role="tablist" aria-label="마케팅 흐름 단계">
+<button role="tab" id="fb1" aria-controls="fp1" aria-selected="false" data-f="1"><span>1</span>예전</button>
+<button role="tab" id="fb2" aria-controls="fp2" aria-selected="false" data-f="2"><span>2</span>지금</button>
+<button role="tab" id="fb3" aria-controls="fp3" aria-selected="true" data-f="3"><span>3</span>앞으로</button>
+</div>
+
+<div class="fpanel" id="fp1" role="tabpanel" aria-labelledby="fb1" hidden>
+<div class="fd">
+<div class="fcol"><h4>외부 마케팅</h4><ul class="src2"><li>네이버 검색</li><li>SNS 광고</li><li>블로그</li><li>카페·커뮤니티</li><li>배너·플랫폼 광고</li></ul></div>
+<div class="far" aria-hidden="true"></div>
+<div class="fhome"><h4>병원 홈페이지</h4><div class="fbig">전화 문의가 대부분</div><p>홈페이지를 보고 전화로 문의했습니다. 온라인 상담·예약은 아주 적었습니다.</p></div>
+<div class="far" aria-hidden="true"></div>
+<div class="fcrm"><h4>병원 안 · 상담실</h4><ol class="funnel"><li>문의·예약</li><li>내원 상담</li><li>수술·시술</li></ol><p class="keep">오지 않은 고객, 상담만 받은 고객도 CRM에 남아 다시 연락할 수 있습니다.</p></div>
+</div>
+<div class="fsay"><b>그때 가장 중요했던 것: 전화</b><p>전화를 놓치지 않고, 받는 순간 누구인지 아는 것이 핵심이었습니다. 그래서 퍼스트CRM은 통신사 CTI와 직접 연결해, 전화가 울리면 고객 정보가 먼저 뜨고 새 번호는 자동으로 등록되게 만들었습니다(특허).</p></div>
+</div>
+
+<div class="fpanel" id="fp2" role="tabpanel" aria-labelledby="fb2" hidden>
+<div class="fd">
+<div class="fcol"><h4>외부 마케팅</h4><ul class="src2"><li><b>검색 · AI 검색</b> <em>SEO·GEO·AEO</em></li><li>SNS 광고</li><li>블로그</li><li>카페·커뮤니티</li><li>배너·플랫폼 광고</li></ul></div>
+<div class="far" aria-hidden="true"></div>
+<div class="fhome"><h4>병원 홈페이지</h4><div class="fbig">문의의 약 <span class="num">70%</span>가 온라인</div><ul class="hin"><li>온라인 상담·챗봇</li><li>온라인 예약 신청</li><li class="dim">전화 문의</li></ul></div>
+<div class="far" aria-hidden="true"></div>
+<div class="fcrm"><h4>병원 안 · 상담실</h4><ol class="funnel"><li>문의·예약</li><li>내원 상담</li><li>수술·시술</li></ol><p class="keep">홈페이지로 들어온 문의도 상담실이 바로 알아보고 응대해야 예약으로 이어집니다.</p></div>
+</div>
+<div class="fsay"><b>지금 중요한 것: 홈페이지로 들어온 문의</b><p>환자는 전화 대신 홈페이지에서 바로 상담하고 예약합니다. 상담실은 전화 문의처럼 홈페이지 문의도 바로 알아보고 응대해야 합니다. 퍼스트CRM은 홈페이지 문의도 전화 문의와 함께 한곳에서 보이도록 만들고 있습니다.</p><p class="src">약 70%: 마케팅을 잘하는 병원 인터뷰 기준(인에이블소프트 조사)</p></div>
+</div>
+
+<div class="fpanel" id="fp3" role="tabpanel" aria-labelledby="fb3">
+<div class="fd f3">
+<div class="fme"><div class="bub">상담받고 싶어요</div><div class="who2" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>고객</b><span>상담·예약을 원하는 분</span></div>
+<div class="far" aria-hidden="true"></div>
+<div class="fbox">
+<span class="ftag">홈페이지 + CRM 하나로</span>
+<div class="fhome"><h4>병원 홈페이지</h4><ul class="hin"><li class="hl">AI 검색에 잘 보이게 <em>SEO·GEO·AEO</em></li><li>온라인 상담·챗봇</li><li>온라인 예약 신청</li><li>전화 문의</li></ul></div>
+<div class="flink"><b>실시간</b>자동 연결</div>
+<div class="fcrm2"><h4>퍼스트CRM <small>직원은 이 화면 하나만 봅니다</small></h4>
+<div class="qa"><span>바로 상담 응대</span><span>예약 잡기</span></div>
+<ul class="crmi"><li><b>CRM 상담 차트</b>홈페이지 상담이 CRM에서 바로 채팅으로</li><li><b>CRM 예약</b>온라인 예약을 승인하면 바로 예약</li><li><b>CTI 연동</b>전화 문의 자동 등록</li></ul>
+<div class="db"><b>고객 DB</b>문의할 때마다 계속 쌓이고, 아는 환자는 기존 기록과 연결됩니다<ol><li>맞춤 문자·다시 연락</li><li>내원 상담</li><li>수술·시술</li></ol></div>
+</div>
+</div>
+</div>
+<div class="loop"><span class="lbl">고객과 직접</span><div class="ch"><span>양방향 채널톡</span><span>양방향 문자</span><span>양방향 RCS</span></div><span class="lbl">CRM에서 바로</span><span class="dev">개발 중</span></div>
+<div class="fsay big3b"><b>앞으로: 홈페이지와 CRM이 하나로 움직입니다</b><p>고객이 홈페이지에 남긴 상담·예약이 퍼스트CRM에 실시간으로 쌓이고, 직원은 CRM 화면에서 채널톡·문자·RCS로 고객에게 바로 답합니다. 쌓인 고객 정보를 바탕으로 AI가 다시 연락할 문자, 검색에 잘 보이는 홈페이지, SNS 콘텐츠를 돕습니다.</p><p class="src">홈페이지와 CRM의 실시간 연결, 양방향 채널톡·문자·RCS, AI 기능은 만들고 있으며 시연에서 먼저 보여 드립니다.</p><a class="btn" href="#ai">AI 마케팅 자세히 보기</a></div>
+</div>
 </div>
 </section>
 
@@ -505,6 +603,8 @@ const f=document.getElementById("f"),m=document.getElementById("msg");
 f.addEventListener("submit",e=>{e.preventDefault();m.classList.add("on");
 if(!f.checkValidity()){m.textContent="병원 이름, 성함, 연락처를 적고 개인정보 수집에 동의해 주세요.";return;}
 m.textContent="시안 페이지라 실제로 접수되지는 않습니다. 실제 사이트에서는 담당자가 확인 후 연락드립니다.";});
+const fbs=document.querySelectorAll(".ftabs button");
+fbs.forEach(b=>b.addEventListener("click",()=>{fbs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById("fp"+x.dataset.f).hidden=!on;});}));
 const t=document.getElementById("menuT"),g=document.getElementById("gnb");
 t.addEventListener("click",()=>{const o=g.classList.toggle("open");t.setAttribute("aria-expanded",o);});
 g.addEventListener("click",e=>{if(e.target.tagName==="A"){g.classList.remove("open");t.setAttribute("aria-expanded","false");}});
