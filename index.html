@@ -253,6 +253,7 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;color
 .price ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
 .price li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--ink)}
 .price li svg{flex:none;width:22px;height:22px;margin-top:2px}
+.price li:last-child:nth-child(odd){grid-column:1/-1}
 .price .r p{font-size:13px;color:var(--sub);margin:22px 0 0}
 /* 보안 */
 .sec3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
@@ -666,7 +667,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-select
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.k)));
 show("ps");
 const ok='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#EEF3FF"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0C4FFE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-document.getElementById("incl").innerHTML=["업계 유일 서버 투 서버 CTI 지원","고객 사진 무제한","사용자 ID 20개 지원","펜차트·전자동의서 무제한","네이버·카카오 예약 연동","홈페이지와 CRM을 챗봇으로 연결","사용 설명서(e-manual)"].map(t=>`<li>${ok}<span>${t}</span></li>`).join("");
+document.getElementById("incl").innerHTML=["서버 투 서버 CTI 지원","고객 사진 무제한","사용자 ID 20개 지원","펜차트·전자동의서 무제한","네이버·카카오 예약 연동","사용 설명서(e-manual)","홈페이지와 CRM을 챗봇으로 연결"].map(t=>`<li>${ok}<span>${t}</span></li>`).join("");
 document.getElementById("secu").innerHTML=[["cloud","Microsoft Azure 클라우드","Microsoft Azure 클라우드 위에서 운영합니다. 병원 PC가 고장 나도 기록은 클라우드에 남습니다."],["shield","랜섬웨어 걱정을 덜어 드립니다","원내 PC에 기록을 두지 않아, PC가 감염돼도 환자 기록은 클라우드에 남습니다."],["lock","접속 위치 관리","병원에서 허락한 곳에서만 열리도록 접속을 제한할 수 있습니다."]].map(([i,h,p])=>`<div class="card">${ic(i)}<h3>${h}</h3><p>${p}</p></div>`).join("");
 document.getElementById("tl").innerHTML=[["2026","원장님 대상 AI 마케팅 자동화 시연회"],["2015~2020","고객초청 세미나 · 전화 응대, 내부 마케팅, 문자 마케팅, SNS 마케팅"],["2015~2020","병원 경영 세미나 · 성형외과 세무관리, 회계·인사관리"]].map(([y,t])=>`<li><span class="y">${y}</span><span class="t">${t}</span></li>`).join("");
 document.getElementById("res").innerHTML=[["play","기능 영상","퍼스트CRM 기능을 영상으로 봅니다.","video/"],["book","사용 설명서(e-manual)","상담실장님을 위한 기능별 설명서와 오류 해결 방법.","manual/"],["qa","대표 칼럼","월간치과계 등 의료 매체에 연재한 세무·경영 칼럼.","column/"]].map(([i,h,p,u])=>`<a class="card" href="${u}">${ic(i)}<h3>${h}</h3><p>${p}</p></a>`).join("");
