@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var m=location.search.match(/[?&]p=(\d+)/);if(m)location.replace("manual/"+m[1]+"/");})();</script>
 <title>퍼스트CRM | 성형외과·피부과 클라우드 CRM</title>
-<meta name="description" content="의료법에 맞게 개발된 국내 최초 클라우드 CRM, 퍼스트CRM. 전화 문의는 자동으로 고객 등록, 상담·예약·펜차트를 한 화면에서. 월 20만원(VAT 별도), 가입비 없음, 모든 기능 무제한.">
+<meta name="description" content="의료법에 맞게 개발된 국내 최초 클라우드 CRM, 퍼스트CRM. 전화 문의는 자동으로 고객 등록, 상담·예약·펜차트를 한 화면에서. 월 20만원(VAT 별도), 가입비 없음, 전화 회선·고객 사진 무제한.">
 <meta property="og:title" content="퍼스트CRM | 성형외과·피부과 클라우드 CRM">
 <meta property="og:description" content="전화 문의도, 홈페이지 문의도 한 화면에서. 월 20만원(VAT 별도), 가입비 없음.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -369,7 +369,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 <div class="trust"><div class="in">
 <div><b class="num">since 2012</b><span>성형외과·피부과와 함께해 온 시간</span></div>
 <div><b>의료법에 맞게 개발된</b><b>국내 최초 클라우드 CRM</b></div>
-<div><b>월 20만원 · 무제한</b><span>VAT 별도 · 가입비 없음</span></div>
+<div><b>월 20만원 · 하나의 요금제</b><span>VAT 별도 · 가입비 없음</span></div>
 <div><b>MS Azure 클라우드</b><span>랜섬웨어 예방 · 기록은 클라우드에</span></div>
 </div></div>
 
@@ -512,8 +512,8 @@ input::placeholder{color:#B8BFCA;opacity:1}
 <section class="sec pale" id="price">
 <div class="in">
 <p class="kick">요금</p>
-<h2>요금제는 하나, 기능은 모두 무제한</h2>
-<p class="lead">직원이 늘어도, 전화 회선이 늘어도 요금은 그대로입니다.</p>
+<h2>요금제는 하나, 전화 회선과 사진은 무제한</h2>
+<p class="lead">전화 회선이 늘어도, 고객 사진이 쌓여도 요금은 그대로입니다.</p>
 <div class="price">
 <div class="l"><h3>퍼스트CRM</h3><div class="amt">월 <span style="color:#fff">20</span>만원<small>VAT 별도</small></div><p>가입비 없음 · 도입 방법은 시연 때 병원 상황에 맞춰 안내해 드립니다.</p><a class="btn white" href="#apply">무료 시연 신청</a></div>
 <div class="r"><ul id="incl"></ul><p>※ 요금은 예고 없이 변경될 수 있습니다. 문자·알림톡 발송 비용은 별도입니다. 홈페이지·AI 마케팅 자동화의 요금과 제공 범위는 시연 때 안내해 드립니다.</p></div>
@@ -568,7 +568,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 <h3 style="margin-top:28px">대표 송철수</h3>
 <ul class="bio">
 <li>병원 회계·인사관리 교육과 경영 컨설팅</li>
-<li>월간치과계 세무 칼럼 5년 연재 (2010~2014) 등 의료 매체 기고 70여 편</li>
+<li>월간치과계 세무 칼럼 10년 연재 (2010~2020) 등 의료 매체 기고 130여 편</li>
 <li>성형외과 마케팅 코치, 원장님 대상 세미나 진행</li>
 </ul>
 <h3>보유 특허·등록 (확인 중)</h3>
@@ -669,12 +669,12 @@ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-select
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.k)));
 show("ps");
 const ok='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#EEF3FF"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0C4FFE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-document.getElementById("incl").innerHTML=["CTI 전화 회선 무제한","사용자 ID 무제한","고객 사진 무제한","펜차트·전자동의서 무제한","예약·상담·고객 관리 전 기능","네이버 예약 연동","홈페이지 문의 연동","사용 설명서(e-manual)"].map(t=>`<li>${ok}<span>${t}</span></li>`).join("");
+document.getElementById("incl").innerHTML=["CTI 전화 회선 무제한","고객 사진 무제한","사용자 ID 20개 지원","펜차트·전자동의서 무제한","네이버 예약 연동","홈페이지와 CRM을 챗봇으로 연결","사용 설명서(e-manual)"].map(t=>`<li>${ok}<span>${t}</span></li>`).join("");
 document.getElementById("secu").innerHTML=[["cloud","Microsoft Azure 클라우드","Microsoft Azure 클라우드 위에서 운영합니다. 병원 PC가 고장 나도 기록은 클라우드에 남습니다."],["shield","랜섬웨어 걱정을 덜어 드립니다","원내 PC에 기록을 두지 않아, PC가 감염돼도 환자 기록은 클라우드에 남습니다."],["lock","접속 위치 관리","병원에서 허락한 곳에서만 열리도록 접속을 제한할 수 있습니다."]].map(([i,h,p])=>`<div class="card">${ic(i)}<h3>${h}</h3><p>${p}</p></div>`).join("");
 document.getElementById("tl").innerHTML=[["2026","원장님 대상 AI 마케팅 자동화 시연회"],["2015~2020","고객초청 세미나 · 전화 응대, 내부 마케팅, 문자 마케팅, SNS 마케팅"],["2015~2020","병원 경영 세미나 · 성형외과 세무관리, 회계·인사관리"]].map(([y,t])=>`<li><span class="y">${y}</span><span class="t">${t}</span></li>`).join("");
-document.getElementById("res").innerHTML=[["play","기능 영상","퍼스트CRM 기능을 영상으로 봅니다.","video/"],["book","사용 설명서(e-manual)","상담실장님을 위한 기능별 설명서와 오류 해결 방법.","manual/"],["qa","대표 칼럼","의료 매체에 연재한 세무·경영 칼럼 70편.","column/"]].map(([i,h,p,u])=>`<a class="card" href="${u}">${ic(i)}<h3>${h}</h3><p>${p}</p></a>`).join("");
+document.getElementById("res").innerHTML=[["play","기능 영상","퍼스트CRM 기능을 영상으로 봅니다.","video/"],["book","사용 설명서(e-manual)","상담실장님을 위한 기능별 설명서와 오류 해결 방법.","manual/"],["qa","대표 칼럼","월간치과계 등 의료 매체에 연재한 세무·경영 칼럼.","column/"]].map(([i,h,p,u])=>`<a class="card" href="${u}">${ic(i)}<h3>${h}</h3><p>${p}</p></a>`).join("");
 document.getElementById("pat").innerHTML=["전화 수신 고객 자동 등록","보안 접속 인증","스마트 기기 전자차트","급여·시급 자동 계산","실시간 손익 요약"].map(t=>`<div>${t}</div>`).join("");
-document.getElementById("faqs").innerHTML=[["지금 쓰는 프로그램의 고객 정보를 옮길 수 있나요?","지금 쓰시는 프로그램과 자료 형태에 따라 다릅니다. 시연 때 병원 상황을 보고 옮기는 방법을 안내해 드립니다."],["직원이 늘면 요금도 오르나요?","아니요. 사용자 ID, 전화 회선, 사진, 펜차트 모두 무제한이고 월 20만원(VAT 별도)으로 같습니다."],["설치해야 하나요?","인터넷 브라우저(크롬)에서 씁니다. 전화 연동과 태블릿 펜차트 준비 방법은 시연 때 병원 환경에 맞춰 안내해 드립니다."],["직원 교육도 해 주나요?","기능별 사용 설명서(e-manual)가 있고, 궁금한 점은 카카오 채널로 문의하실 수 있습니다. 처음 도입할 때 도와 드리는 범위는 시연 때 안내해 드립니다."]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+document.getElementById("faqs").innerHTML=[["지금 쓰는 프로그램의 고객 정보를 옮길 수 있나요?","지금 쓰시는 프로그램과 자료 형태에 따라 다릅니다. 시연 때 병원 상황을 보고 옮기는 방법을 안내해 드립니다."],["직원이 늘면 요금도 오르나요?","아니요. 사용자 ID는 20개까지 지원하고, 전화 회선·고객 사진·펜차트는 무제한이며 요금은 월 20만원(VAT 별도)으로 같습니다."],["설치해야 하나요?","인터넷 브라우저(크롬)에서 씁니다. 전화 연동과 태블릿 펜차트 준비 방법은 시연 때 병원 환경에 맞춰 안내해 드립니다."],["직원 교육도 해 주나요?","기능별 사용 설명서(e-manual)가 있고, 궁금한 점은 카카오 채널로 문의하실 수 있습니다. 처음 도입할 때 도와 드리는 범위는 시연 때 안내해 드립니다."]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 const f=document.getElementById("f"),m=document.getElementById("msg"),ph=document.getElementById("ph");
 ph.addEventListener("input",()=>{const d=ph.value.replace(/\D/g,"").slice(0,11);ph.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);});
 f.addEventListener("submit",e=>{e.preventDefault();m.classList.add("on");
