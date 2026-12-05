@@ -330,6 +330,11 @@ input::placeholder{color:#B8BFCA;opacity:1}
 .cL .ln i{left:24px}
 @media(max-width:900px){.loop2{display:block}.cL,.cR{display:none}.cM{display:block;padding:0}.loop2 .loop .lbl{display:inline}.loop2 .ch{flex-wrap:wrap}}
 .devnote{margin:6px 4px 0;text-align:right;font-size:12px;color:var(--sub)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.vgrid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.vgrid h3{font-size:17px;margin:12px 0 0;color:var(--ink)}
+.colm{margin-top:18px}.colm .card{display:block;text-decoration:none}
+@media(max-width:700px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -339,7 +344,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 <div class="in">
 <a class="logo" href="#top" aria-label="퍼스트CRM 처음으로"><img src="img/1stcrm-logo.png" alt="1stCRM" width="137" height="30"></a>
 <nav class="gnb" id="gnb" aria-label="주 메뉴">
-<a href="#product">제품</a><a href="#ai">홈페이지·AI</a><a href="#price">요금</a><a href="#seminar">세미나·자료</a><a href="#company">회사소개</a><a class="mo" href="manual/">고객지원</a>
+<a href="#ai">홈페이지·AI</a><a href="#product">제품</a><a href="#video">기능 영상</a><a href="#price">요금</a><a href="#seminar">세미나</a><a href="#company">회사소개</a><a class="mo" href="manual/">고객지원</a>
 </nav>
 <div class="util">
 <a class="hide" href="manual/">고객지원</a>
@@ -453,21 +458,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 </div>
 </section>
 
-<section class="sec pale" id="product">
-<div class="in">
-<p class="kick">제품</p>
-<h2>상담실장님이 하루 종일 보는 화면, 하나로</h2>
-<p class="lead">성형외과·피부과 현장에서 매일 쓰는 기능만 골라 담았습니다.</p>
-<div class="tabs" role="tablist" aria-label="진료과 선택">
-<button role="tab" id="tPs" aria-selected="true" data-k="ps">성형외과</button>
-<button role="tab" id="tDm" aria-selected="false" data-k="dm">피부과</button>
-<button role="tab" id="tCo" aria-selected="false" data-k="co">상담실장님</button>
-</div>
-<div class="feat" id="feat"></div>
-</div>
-</section>
-
-<section class="sec" id="ai">
+<section class="sec pale" id="ai">
 <div class="in ai">
 <div>
 <p class="kick">홈페이지·AI</p>
@@ -514,7 +505,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 </div>
 </section>
 
-<section class="sec pale" id="cofoundary">
+<section class="sec" id="cofoundary">
 <div class="in">
 <p class="kick">1stCRM, AI powered by Cofoundary</p>
 <h2>CRM을 만드는 회사와 AI 전문 회사가 처음부터 함께 만듭니다</h2>
@@ -532,6 +523,34 @@ input::placeholder{color:#B8BFCA;opacity:1}
 </div>
 <div class="cta"><a class="btn" href="https://1stcrm-check.vercel.app/" target="_blank" rel="noopener">홈페이지 AI 검색 진단해 보기</a><a class="btn line" href="https://www.cofoundary.com" target="_blank" rel="noopener">Cofoundary 알아보기</a></div>
 <p class="src">AI 기능은 만들고 있으며 시연에서 먼저 보여 드립니다.</p>
+</div>
+</section>
+
+<section class="sec pale" id="product">
+<div class="in">
+<p class="kick">제품</p>
+<h2>상담실장님이 하루 종일 보는 화면, 하나로</h2>
+<p class="lead">성형외과·피부과 현장에서 매일 쓰는 기능만 골라 담았습니다.</p>
+<div class="tabs" role="tablist" aria-label="진료과 선택">
+<button role="tab" id="tPs" aria-selected="true" data-k="ps">성형외과</button>
+<button role="tab" id="tDm" aria-selected="false" data-k="dm">피부과</button>
+<button role="tab" id="tCo" aria-selected="false" data-k="co">상담실장님</button>
+</div>
+<div class="feat" id="feat"></div>
+</div>
+</section>
+
+<section class="sec" id="video">
+<div class="in">
+<p class="kick">기능 소개 영상</p>
+<h2>퍼스트CRM 기능을 영상으로 확인하세요</h2>
+<p class="lead">화면은 촬영 당시 기준이라 지금 CRM과 조금 다를 수 있습니다. 직접 보고 싶으시면 무료 시연을 신청해 주세요.</p>
+<div class="vgrid">
+<div><iframe src="https://www.youtube-nocookie.com/embed/N5XIZcK-Ni0" title="퍼스트CRM이 꼭 필요한 이유" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><h3>퍼스트CRM이 꼭 필요한 이유</h3></div>
+<div><iframe src="https://www.youtube-nocookie.com/embed/rXcJQPSmoM8" title="전화(CTI) 기능 설명" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><h3>전화(CTI) 기능 설명</h3></div>
+<div><iframe src="https://www.youtube-nocookie.com/embed/vOxBXvCumJo" title="치료계획·서비스계획" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><h3>치료계획·서비스계획</h3></div>
+<div><iframe src="https://www.youtube-nocookie.com/embed/IqJPdQcHIgo" title="통화 녹취 기능" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><h3>통화 녹취 기능</h3></div>
+</div>
 </div>
 </section>
 
@@ -558,7 +577,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 
 <section class="sec pale" id="seminar">
 <div class="in">
-<p class="kick">세미나·자료</p>
+<p class="kick">세미나</p>
 <h2>원장님 앞에서 직접 설명하는 회사입니다</h2>
 <p class="lead">2015년부터 원장님과 상담실장님을 모시고 마케팅·상담·세무 세미나를 열어 왔고, 2026년에는 AI 마케팅 자동화 시연회를 열었습니다.</p>
 <p class="powered" style="margin-top:-8px;margin-bottom:20px">AI 마케팅 자동화 시연회 · 1stCRM, <a class="aipb" href="#cofoundary"><span>AI</span> powered by Cofoundary</a></p>
@@ -573,7 +592,6 @@ input::placeholder{color:#B8BFCA;opacity:1}
 <ol class="tl" id="tl"></ol>
 </div>
 </div>
-<div class="res" id="res"></div>
 </div>
 </section>
 
@@ -606,6 +624,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 <a class="btn line" href="https://map.naver.com/p/search/%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C4%EA%B8%B8%2015">네이버 지도에서 보기</a>
 <p style="font-size:13px;color:var(--sub);margin:14px 0 0">실제 사이트에는 지도와 지하철 출구 안내를 함께 넣습니다.</p></div>
 </div>
+<div class="colm" id="colm"></div>
 </div>
 </div>
 </section>
@@ -695,7 +714,7 @@ const ok='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r=
 document.getElementById("incl").innerHTML=["서버 투 서버 CTI 지원","고객 사진 무제한","사용자 ID 20개 지원","펜차트·전자동의서 무제한","네이버·카카오 예약 연동","사용 설명서(e-manual)","홈페이지와 CRM을 챗봇으로 연결"].map(t=>`<li>${ok}<span>${t}</span></li>`).join("");
 document.getElementById("secu").innerHTML=[["cloud","Microsoft Azure 클라우드","Microsoft Azure 클라우드 위에서 운영합니다. 병원 PC가 고장 나도 기록은 클라우드에 남습니다."],["shield","랜섬웨어 걱정을 덜어 드립니다","원내 PC에 기록을 두지 않아, PC가 감염돼도 환자 기록은 클라우드에 남습니다."],["lock","접속 위치 관리","병원에서 허락한 곳에서만 열리도록 접속을 제한할 수 있습니다."]].map(([i,h,p])=>`<div class="card">${ic(i)}<h3>${h}</h3><p>${p}</p></div>`).join("");
 document.getElementById("tl").innerHTML=[["2026","원장님 대상 AI 마케팅 자동화 시연회"],["2015~2020","고객초청 세미나 · 전화 응대, 내부 마케팅, 문자 마케팅, SNS 마케팅"],["2015~2020","병원 경영 세미나 · 성형외과 세무관리, 회계·인사관리"]].map(([y,t])=>`<li><span class="y">${y}</span><span class="t">${t}</span></li>`).join("");
-document.getElementById("res").innerHTML=[["play","기능 영상","퍼스트CRM 기능을 영상으로 봅니다.","video/"],["book","사용 설명서(e-manual)","상담실장님을 위한 기능별 설명서와 오류 해결 방법.","manual/"],["qa","대표 칼럼","월간치과계 등 의료 매체에 연재한 세무·경영 칼럼.","column/"]].map(([i,h,p,u])=>`<a class="card" href="${u}">${ic(i)}<h3>${h}</h3><p>${p}</p></a>`).join("");
+document.getElementById("colm").innerHTML=`<a class="card" href="column/">${ic("qa")}<h3>대표 칼럼</h3><p>월간치과계 등 의료 매체에 연재한 세무·경영 칼럼을 모았습니다.</p></a>`;
 document.getElementById("faqs").innerHTML=[["지금 쓰는 프로그램의 고객 정보를 옮길 수 있나요?","지금 쓰시는 프로그램과 자료 형태에 따라 다릅니다. 시연 때 병원 상황을 보고 옮기는 방법을 안내해 드립니다."],["직원이 늘면 요금도 오르나요?","아니요. 사용자 ID는 20개까지 지원하고, 전화 회선·고객 사진·펜차트는 무제한이며 요금은 월 20만원(VAT 별도)으로 같습니다."],["설치해야 하나요?","인터넷 브라우저(크롬)에서 씁니다. 전화 연동과 태블릿 펜차트 준비 방법은 시연 때 병원 환경에 맞춰 안내해 드립니다."],["직원 교육도 해 주나요?","기능별 사용 설명서(e-manual)가 있고, 궁금한 점은 카카오 채널로 문의하실 수 있습니다. 처음 도입할 때 도와 드리는 범위는 시연 때 안내해 드립니다."]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 const f=document.getElementById("f"),m=document.getElementById("msg"),ph=document.getElementById("ph");
 ph.addEventListener("input",()=>{const d=ph.value.replace(/\D/g,"").slice(0,11);ph.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);});
