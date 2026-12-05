@@ -36,6 +36,6 @@ ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{f
 const q=document.getElementById("q"),L=[...document.querySelectorAll("#list li")],B=[...document.querySelectorAll("#chips button")],C=document.getElementById("cnt");let g="";
 function f(){const s=q.value.trim().toLowerCase();let n=0;L.forEach(li=>{const ok=(!g||li.dataset.g===g)&&(!s||li.dataset.s.includes(s));li.hidden=!ok;if(ok)n++;});C.textContent=n+"개";}
 q.addEventListener("input",f);B.forEach(b=>b.addEventListener("click",()=>{g=b.dataset.g;B.forEach(x=>x.setAttribute("aria-pressed",x===b));f();}));f();
-</script></main>
+</script><p style="margin:40px 0 0;text-align:left;font-size:14px"><a href="old/" style="color:#5F6B7A">이전 매뉴얼 →</a></p></main>
 <footer class="ft"><div class="in">(주)인에이블소프트 · 퍼스트CRM 고객지원 02-511-7223 · 평일 09:00~18:00</div></footer>
 </body></html>
