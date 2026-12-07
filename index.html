@@ -340,7 +340,6 @@ input::placeholder{color:#B8BFCA;opacity:1}
 </style>
 </head>
 <body id="top">
-<div class="draft"><b>리뉴얼 시안</b> · 인에이블소프트 내부 검토용 페이지입니다. 신청서는 실제로 접수되지 않습니다.</div>
 
 <header class="hd">
 <div class="in">
@@ -388,7 +387,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 </div>
 <div class="call" aria-hidden="true"><div class="ring"><i></i>전화 수신 중</div><div class="nm">정○○ 고객님</div><div class="ds">기존 고객 · 지난 상담 11/20 · 예약 13:30</div></div>
 </div>
-<p class="cap">화면 예시 · 가상 데이터 (시안에서는 그림, 실제 사이트는 퍼스트CRM 화면 캡처로 바꿉니다)</p>
+<p class="cap">화면 예시 · 가상 데이터</p>
 </div>
 </div>
 </section>
@@ -726,7 +725,7 @@ ph.addEventListener("input",()=>{const d=ph.value.replace(/\D/g,"").slice(0,11);
 f.addEventListener("submit",e=>{e.preventDefault();m.classList.add("on");
 if(!f.checkValidity()){m.textContent="병원 이름, 성함, 휴대폰 번호를 적고 개인정보 수집에 동의해 주세요.";return;}
 if(!/^01[016789]\d{7,8}$/.test(ph.value.replace(/\D/g,""))){m.textContent="신청 확인 문자를 보내 드릴 수 있도록 휴대폰 번호(010으로 시작)를 넣어 주세요.";ph.focus();return;}
-m.textContent="시안 페이지라 실제로 접수되지는 않습니다. 실제 사이트에서는 담당자가 확인 후 연락드립니다.";});
+m.textContent="온라인 신청 접수를 준비하고 있습니다. 지금은 02-511-7223으로 전화 주시면 바로 일정을 잡아 드립니다.";});
 const fbs=document.querySelectorAll(".ftabs button");
 fbs.forEach(b=>b.addEventListener("click",()=>{fbs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById("fp"+x.dataset.f).hidden=!on;});}));
 const t=document.getElementById("menuT"),g=document.getElementById("gnb");
