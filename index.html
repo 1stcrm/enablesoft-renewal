@@ -649,8 +649,9 @@ input::placeholder{color:#B8BFCA;opacity:1}
 <label for="ph">휴대폰 번호<input id="ph" name="ph" type="tel" autocomplete="tel" inputmode="numeric" placeholder="010-1234-5678" maxlength="13" required></label>
 </div>
 <label for="want">신청 내용<select id="want" name="want"><option>시연 신청</option><option>세미나 알림 신청</option><option>홈페이지 AI 진단 상담</option></select></label>
-<label class="agree" for="ok"><input id="ok" type="checkbox" required>(필수) 개인정보 수집·이용 동의: 병원 이름·성함·휴대폰 번호를 상담 연락과 신청 확인 문자 발송 목적으로 받으며, 보유 기간은 개인정보처리방침에 따릅니다. 동의하지 않으실 수 있으나 이 경우 신청이 어렵습니다.</label>
+<label class="agree" for="ok"><input id="ok" type="checkbox" required>(필수) 개인정보 수집·이용 동의: 병원 이름·성함·휴대폰 번호를 상담 연락과 일정 안내 목적으로 받으며, 보유 기간은 개인정보처리방침에 따릅니다. 동의하지 않으실 수 있으나 이 경우 신청이 어렵습니다.</label>
 <label class="agree" for="ad"><input id="ad" type="checkbox">(선택) 세미나·행사 안내 문자 수신 동의</label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button class="btn" type="submit">신청하기</button>
 <p class="msg" id="msg" role="status"></p>
 </form>
@@ -724,8 +725,16 @@ const f=document.getElementById("f"),m=document.getElementById("msg"),ph=documen
 ph.addEventListener("input",()=>{const d=ph.value.replace(/\D/g,"").slice(0,11);ph.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);});
 f.addEventListener("submit",e=>{e.preventDefault();m.classList.add("on");
 if(!f.checkValidity()){m.textContent="병원 이름, 성함, 휴대폰 번호를 적고 개인정보 수집에 동의해 주세요.";return;}
-if(!/^01[016789]\d{7,8}$/.test(ph.value.replace(/\D/g,""))){m.textContent="신청 확인 문자를 보내 드릴 수 있도록 휴대폰 번호(010으로 시작)를 넣어 주세요.";ph.focus();return;}
-m.textContent="온라인 신청 접수를 준비하고 있습니다. 지금은 02-511-7223으로 전화 주시면 바로 일정을 잡아 드립니다.";});
+if(!/^01[016789]\d{7,8}$/.test(ph.value.replace(/\D/g,""))){m.textContent="담당자가 연락드릴 수 있도록 휴대폰 번호(010으로 시작)를 넣어 주세요.";ph.focus();return;}
+const EP="https://script.google.com/macros/s/AKfycbyyiWEqaI3Z4DQgRYALYDYLK2f8yr_CThOLk3g89akmOx0jlgwr7F9MDeShS8yCag_O/exec";/* 구글 앱스 스크립트 웹 앱 주소 (신청접수/Code.gs 배포 후 넣기) */
+if(!EP){m.textContent="온라인 신청 접수를 준비하고 있습니다. 지금은 02-511-7223으로 전화 주시면 바로 일정을 잡아 드립니다.";return;}
+const bt=f.querySelector("button[type=submit]");bt.disabled=true;m.textContent="보내는 중입니다…";
+const v=k=>f.elements[k].value;
+const body=new URLSearchParams({hos:v("hos"),dep:v("dep"),nm:v("nm"),ph:v("ph"),want:v("want"),ok:document.getElementById("ok").checked?"1":"",ad:document.getElementById("ad").checked?"1":"",website:v("website")});
+const w=v("want");
+fetch(EP,{method:"POST",body}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;f.reset();m.textContent=w==="세미나 알림 신청"?"신청되었습니다. 다음 세미나가 잡히면 알려 드리겠습니다.":"신청되었습니다. 담당자가 확인 후 곧 연락드리겠습니다.";})
+.catch(()=>{m.textContent="신청이 전달되지 않았습니다. 02-511-7223으로 전화 주시면 바로 도와 드리겠습니다.";}).finally(()=>{bt.disabled=false;});
+});
 const fbs=document.querySelectorAll(".ftabs button");
 fbs.forEach(b=>b.addEventListener("click",()=>{fbs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById("fp"+x.dataset.f).hidden=!on;});}));
 const t=document.getElementById("menuT"),g=document.getElementById("gnb");
