@@ -1,7 +1,7 @@
 /* 방문 분석: 구글 애널리틱스 + 메타 픽셀. 번호를 바꾸려면 이 파일만 고치면 됩니다. */
 (function(){
   var GA_ID = "G-PVMB4ZQWED";
-  var META_PIXEL_ID = ""; // 메타 픽셀 번호를 만들면 여기에 넣습니다.
+  var META_PIXEL_ID = "2410453229727868";
   if (location.hostname !== "enablesoft.co.kr" && location.hostname !== "www.enablesoft.co.kr") return;
   var s = document.createElement("script"); s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
