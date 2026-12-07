@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://enablesoft.co.kr/sitemap.xml
