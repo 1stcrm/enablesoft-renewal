@@ -24,7 +24,8 @@ ul.list{list-style:none;padding:0;margin:0}ul.list li{border-bottom:1px solid va
 ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{font-size:12.5px;color:var(--deep);background:var(--pale);border-radius:999px;padding:1px 9px;white-space:nowrap}ul.list .d{font-size:13px;color:var(--sub);white-space:nowrap}
 .lead{color:var(--sub);margin:0 0 6px}.cnt{font-size:14px;color:var(--sub)}
 .ft{background:#2E3442;color:#C5CCD8;font-size:13px}.ft .in{max-width:980px;margin:0 auto;padding:24px 20px}
-@media(max-width:640px){h1{font-size:23px}ul.list a{flex-wrap:wrap}ul.list .t{flex-basis:100%}}</style></head><body>
+@media(max-width:640px){h1{font-size:23px}ul.list a{flex-wrap:wrap}ul.list .t{flex-basis:100%}}
+/* PDF에서 옮긴 매뉴얼 */.pm h2{font-size:22px;color:#1d3a8a;margin:36px 0 12px;padding-top:8px;border-top:1px solid var(--line)}.pm h2.pm-title{border-top:0;font-size:24px}.pm h2 small{display:block;font-size:13px;color:var(--sub);font-weight:400;margin-top:4px}.pm h3{font-size:18px;color:var(--ink);margin:26px 0 10px}.pm p{margin:10px 0}.pm p.pm-sub{color:var(--sub);margin-top:-4px}.pm h4{font-size:16.5px;color:var(--ink);margin:22px 0 8px}.pm-steps li>div>b{display:block;color:var(--ink)}.pm-steps li>div>p{margin:2px 0 4px}article .pm img.pm-fig{margin:16px auto;max-width:min(100%,760px)}.pm-steps{list-style:none;padding:0;margin:12px 0}.pm-steps li{display:flex;gap:10px;align-items:flex-start;margin:7px 0}.pm-n{flex:0 0 22px;height:22px;border-radius:50%;background:#E52B1E;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}.pm-bul{margin:10px 0;padding-left:22px}.pm-bul li{margin:5px 0}.pm-call{display:flex;gap:10px;align-items:flex-start;background:#EEF3FF;border-left:4px solid #3B82F6;border-radius:6px;padding:10px 14px;margin:12px 0;color:#1d3a8a}.pm-call b{flex:0 0 auto;background:#2563EB;color:#fff;font-size:12px;border-radius:4px;padding:1px 7px;margin-top:3px}.pm-call.warn{background:#FFF6EC;border-left-color:#F59E0B}.pm-call.warn b{background:#EA8A0C}.pm-qa{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #2563EB;border-radius:6px;padding:10px 14px;margin:10px 0}.pm-qa b{color:#1d3a8a;display:block}.pm .pm-qa p{margin:4px 0 0}article .pm table.pm-tbl{display:table;border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}.pm-tbl th{background:#F3F4F6;text-align:left;font-weight:700;border:1px solid #D1D5DB;padding:7px 10px}.pm-tbl td{border:1px solid #D1D5DB;padding:7px 10px}@media(max-width:640px){article .pm table.pm-tbl{display:block;overflow-x:auto}}</style></head><body>
 <header class="hd"><div class="in"><a href="../../index.html"><img src="../../img/1stcrm-logo.png" alt="1stCRM" width="119" height="26"></a><b>사용 매뉴얼</b><span class="sp"></span><a class="home" href="../../index.html">홈페이지</a></div></header>
 <main><div class="crumb"><a href="../index.html">사용 매뉴얼</a> › 기타</div>
 <h1>DUR 처방전 발행  (26.11.24)</h1>
@@ -75,7 +76,43 @@ ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{f
 <p>&gt;  기존 처방전 묶음 처방 불로오기 안됩니다. 다시 등록 하셔야 합니다.  </p>
 
 
-<p><img loading="lazy" fetchpriority="high" src="../img/2026/11/DUR2_01-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_02-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_03-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_04-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_05-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_06-728x1030.png" alt="" width="728" height="1030" /></p>
+<div class="pm">
+<h2 class="pm-title">DUR 처방전 사용법 <small>사용자 매뉴얼 · 버전 1.8 · 2026-11-24</small></h2>
+<!--page 2-->
+<h2>1. DUR 기능은</h2>
+<p>1stCRM 안에서 처방전을 작성하고 심평원 DUR(의약품 안심서비스) 점검을 받아 발행할 수 있어요. 약을 넣으면 금기·중복·주의 의약품을 점검하고, 발행한 처방전은 목록에서 찾아보고, 인쇄하고, 수정하거나 취소할 수 있어요.</p>
+<table class="pm-tbl"><thead><tr><th>할 일</th><th>볼 곳</th></tr></thead><tbody><tr><td>처음 한 번 병원·의료인 등록</td><td>2장</td></tr><tr><td>처방전 작성·발행</td><td>3장</td></tr><tr><td>묶음처방(자주 쓰는 약 묶음) 만들기</td><td>4장</td></tr><tr><td>처방전 찾기·인쇄·수정·취소·삭제</td><td>5장</td></tr><tr><td>심평원에 안 간 처방전 다시 보내기</td><td>6장</td></tr><tr><td>고객 상세에서 DUR 보기</td><td>7장</td></tr><tr><td>감염병 정보제공 안내</td><td>3-6</td></tr><tr><td>처방전 삭제</td><td>5-5</td></tr><tr><td>DUR 공지(알리미)</td><td>8장</td></tr><tr><td>이럴 땐</td><td>9장</td></tr><tr><td>자주 묻는 질문</td><td>10장</td></tr></tbody></table>
+<h3>먼저 알아 두세요</h3>
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>DUR은 1stCRM과 별도 시스템이에요. 심평원 인증을 받아야 하고, 이후 청구 기능 인증도 따로 있기 때문이에요.</div></li><li><span class="pm-n">2</span><div>병원·의사·환자 정보는 1stCRM에 있는 정보를 DUR이 자동으로 불러와요. 다만 DUR에서 입력한 정보는 1stCRM에 저장되지 않아요(개인정보 보호 때문이에요).</div></li><li><span class="pm-n">3</span><div>의사(처방전을 내는 의료인) 1명은 ID 1개만 써야 해요. 심평원 보안 기준이고, 다른 청구 프로그램도 같은 기준을 따라요.</div></li><li><span class="pm-n">4</span><div>약 검색은 기존 1stCRM 처방전이 아니라, 꼭 DUR 메뉴 안에서 하세요.</div></li></ol>
+<div class="pm-call tip"><b>TIP</b><span>사진 속 빨간 번호는 아래 설명의 단계 번호와 같아요. 번호 순서대로 누르면 돼요.</span></div>
+<!--page 3-->
+<h2>2. 처음 시작할 때 — 병원·의료인 등록</h2>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-01.png" alt="" width="708" height="656">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>왼쪽 메뉴에서 DUR을 누르세요.</div></li></ol>
+<div class="pm-call tip"><b>TIP</b><span>DUR 메뉴는 처방전 메뉴를 쓸 수 있는 계정에만 보여요.</span></div>
+<p>처음 들어가면 병원 정보 등록 → 계정 정보 등록 화면이 차례로 나와요. 두 가지를 다 마쳐야 처방전 목록으로 들어갈 수 있어요. 입력 항목은 아래 2-3의 DUR 설정 창과 같아요.</p>
+<h3>2-1. 병원 정보</h3>
+<table class="pm-tbl"><thead><tr><th>항목</th><th>필수</th><th>설명</th></tr></thead><tbody><tr><td>처방기관기호</td><td>●</td><td>요양기관기호 8자리</td></tr><tr><td>처방기관명</td><td>●</td><td>병원 이름</td></tr><tr><td>처방기관 전화번호</td><td>●</td><td>&#x27;-&#x27; 없이 숫자만</td></tr><tr><td>처방기관 팩스번호</td><td></td><td>&#x27;-&#x27; 없이 숫자만</td></tr></tbody></table>
+<h3>2-2. 처방 의료인</h3>
+<ul class="pm-bul"><li>처음 등록할 때는 의료인 선택에서 처방할 의사를 고르면 성명·면허번호가 자동으로 채워져요.</li><li>처방면허종별구분(기본 &quot;의사&quot;)과 처방진료과목코드를 고르세요.</li><li>처방전에 찍을 도장 이미지를 올리세요(jpg·jpeg·png).</li></ul>
+<div class="pm-call warn"><b>주의</b><span>성명·면허번호는 설정 &gt; 직원 &gt; 설정하기에서 바꿔 주세요. 면허번호는 숫자 4~6자리만 쓸 수 있어요.</span></div>
+<!--page 4-->
+<div class="pm-call warn"><b>주의</b><span>의사 1명은 ID 1개로만 등록할 수 있어요. 같은 의사를 여러 계정에 등록하면 &quot;해당 의사 정보는 이미 사용 중입니다.&quot;가 떠요.</span></div>
+<div class="pm-call tip"><b>TIP</b><span>도장 이미지는 처음 의료인을 등록할 때만 직원 정보에서 가져와요. 의료인 선택에서 직원(의사)을 고르면 그 직원의 성명·면허번호·도장이 함께 들어와요. 그 뒤에 직원 설정에서 도장을 바꿔도 DUR에는 따라오지 않아요. 바꾸려면 DUR 설정 &gt; 처방 의료인에서 도장 수정을 눌러 파일을 직접 올리세요(2-3).</span></div>
+<div class="pm-call tip"><b>TIP</b><span>원무·상담 직원처럼 처방하지 않는 계정이면 처방용 계정 아님을 누르세요. 이 계정은 처방전을 볼 수만 있고 발행·수정·삭제·취소는 할 수 없어요.</span></div>
+<div class="pm-call warn"><b>주의</b><span>처방용 계정 아님을 누르면 되돌리기 단추는 없어요. 되돌리려면 DUR 설정 &gt; 처방 의료인에서 의료인 정보를 다시 넣고 저장하세요. 자세한 방법은 2-3의 &quot;처방용 계정 아님을 풀려면&quot;을 보세요.</span></div>
+<h3>2-3. 나중에 정보를 바꿀 때 — DUR 설정</h3>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-02.png" alt="" width="708" height="304">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>DUR 화면 오른쪽 위 톱니 단추를 누르세요.</div></li><li><span class="pm-n">2</span><div>병원 정보 · 처방 의료인 · DUR 공지 중 바꿀 곳을 고르세요. DUR 설정 창이 그 탭으로 열려요.</div></li></ol>
+<div class="pm-call tip"><b>TIP</b><span>설정 &gt; DUR 설정을 눌러도 같은 창이 열려요.</span></div>
+<!--page 5-->
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-03.png" alt="" width="1200" height="1479">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>병원 정보 탭에서 고칠 칸을 바꾸고</div></li><li><span class="pm-n">2</span><div>저장을 누르면 &quot;저장이 완료되었습니다.&quot;가 떠요.</div></li></ol>
+<!--page 6-->
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-04.png" alt="" width="1200" height="1479">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방 의료인 탭을 누르세요.</div></li><li><span class="pm-n">2</span><div>도장을 바꾸려면 도장 이미지 변경(처음이면 도장 이미지 등록)을 눌러 파일을 고르세요.</div></li><li><span class="pm-n">3</span><div>저장을 누르세요. 도장 파일은 저장할 때 함께 올라가요.</div></li></ol>
+</div>
+
 <p>설정&gt; 직원 에 저장된 정보와 도장 이미지는 </p>
 <h4>처음 의료인을 등록할 때만 가져옵니다.</h4>
 <h4>의료인 선택에서 직원(의사)을 고르면 그 직원의 성명·면허번호·도장이 같이 들어와요</h4>
@@ -87,7 +124,147 @@ ul.list a:hover{background:#f7f9ff}ul.list .t{flex:1;font-size:16px}ul.list .g{f
 </li>
 </ul>
 
-<p><img loading="lazy" src="../img/2026/11/DUR2_07-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_08-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_09-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_10-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_11-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_12-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_13-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_14-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_15-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_16-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_17-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_18-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_19-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_20-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_21-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_22-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_23-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_24-728x1030.png" alt="" width="728" height="1030" /> <img loading="lazy" src="../img/2026/11/DUR2_25-728x1030.png" alt="" width="728" height="1030" /></p></article>
+<div class="pm">
+<h3>처방용 계정 아님을 풀려면</h3>
+<p>처방용 계정 아님을 누른 뒤에는 면허번호 칸에 &quot;--------&quot;가 들어가고, 발행·수정·삭제·취소가 막혀요. 이때 &quot;이후 의사 정보를 입력하시면 해당 기능을 이용하실 수 있습니다&quot;라는 안내가 떠요.</p>
+<!--page 7-->
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방 화면의 톱니 단추 &gt; DUR 설정 &gt; 처방 의료인 탭을 여세요(설정 &gt; DUR 설정으로도 들어가요).</div></li><li><span class="pm-n">2</span><div>면허번호 칸의 &quot;--------&quot;를 지우고 숫자 4~6자리 면허번호를 넣으세요.</div></li><li><span class="pm-n">3</span><div>성명 · 면허종별 · 진료과목을 맞추고 저장을 누르세요. 발행·수정·삭제·취소가 다시 돼요.</div></li></ol>
+<h2>3. 처방전 작성·발행</h2>
+<h3>3-1. 고객 고르기</h3>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-05.png" alt="" width="1286" height="396">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>DUR 처방전 목록 위쪽의 처방전등록을 누르세요.</div></li></ol>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-06.png" alt="" width="1286" height="424">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방 대상 고객 선택 창에서 고객 이름을 입력하고</div></li><li><span class="pm-n">2</span><div>검색을 누른 뒤</div></li><li><span class="pm-n">3</span><div>처방할 고객을 누르세요. DUR 처방전 등록 창이 열려요.</div></li></ol>
+<div class="pm-call tip"><b>TIP</b><span>고객 상세 창의 DUR 탭에서 등록을 눌러도 그 고객의 처방전을 바로 쓸 수 있어요(7장).</span></div>
+<div class="pm-call warn"><b>주의</b><span>병원·의료인 정보에 빈 칸이 있으면 &quot;처방을 이어가기 전에 확인할 것이 있습니다.&quot;가 떠요. DUR 설정 열기를 눌러 빈 칸을 채운 뒤 다시 진행하세요.</span></div>
+<!--page 8-->
+<h3>3-2. ① 처방 정보</h3>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-07.png" alt="" width="1286" height="625">
+<p>고객 정보(이름·주민등록번호·전화번호)는 고객 기록에서 자동으로 채워져요. 빈 칸만 확인하세요.</p>
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>보험자 구분을 고르세요(건강보험·의료급여·보훈·자동차보험·일반·산업재해보험).</div></li><li><span class="pm-n">2</span><div>처방주상병코드 옆 조회를 누르세요.</div></li><li><span class="pm-n">3</span><div>다 채웠으면 다음 · 의약품 추가를 누르세요.</div></li></ol>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-08.png" alt="" width="1286" height="728">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방주상병코드 조회 창에서 코드나 병명을 입력하고</div></li><li><span class="pm-n">2</span><div>검색을 누른 뒤</div></li><li><span class="pm-n">3</span><div>원하는 줄을 누르면 코드가 들어가요.</div></li></ol>
+<!--page 9-->
+<div class="pm-call tip"><b>TIP</b><span>파란 글씨 줄은 분류 제목이라 고를 수 없어요.</span></div>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-09.png" alt="" width="1286" height="624">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방주상병코드가 들어갔으면 다음 · 의약품 추가를 누르세요. 빠진 칸이 있으면 한 번에 모아서 알려 줘요.</div></li></ol>
+<table class="pm-tbl"><thead><tr><th>항목</th><th>필수</th><th>설명</th></tr></thead><tbody><tr><td>이름 · 주민등록번호 · 전화번호</td><td>●</td><td>고객 기록에서 자동 입력 (주민등록번호 13자리)</td></tr><tr><td>보험자 구분</td><td>●</td><td>고객 기록에 있으면 자동 입력</td></tr><tr><td>임신여부</td><td>●</td><td>기본 &quot;아니오&quot; (남성은 &quot;예&quot;를 고를 수 없어요)</td></tr><tr><td>처방조제구분 · 처방일자</td><td>●</td><td>자동 입력(처방 · 지금 시각)</td></tr><tr><td>처방주상병코드</td><td>●</td><td>조회로 고르기</td></tr><tr><td>처방종별코드</td><td>●</td><td>기본 &quot;외래 원외처방&quot;</td></tr><tr><td>처방전사용일수 · 처방특정기호</td><td></td><td>2자리까지 · 입력하면 4자리</td></tr><tr><td>처방조제참고사항 · 처방주사제처방내역 · 처방용법</td><td></td><td>70자 · 70자 · 35자까지</td></tr></tbody></table>
+<div class="pm-call tip"><b>TIP</b><span>성형외과 일반 진료는 주상병 코드를 조회에서 &quot;성형&quot;으로 검색하세요. 미용 목적 성형수술이면 Z411을 쓰세요.</span></div>
+<div class="pm-call warn"><b>주의</b><span>외국인 환자는 이름 칸에 괄호 같은 특수문자를 넣으면 오류가 나요. 한글이나 영어로만 입력하세요. 주민등록번호 칸에는 생년월일 6자리 - 6000000(6 다음에 0이 6개)을 넣으세요. 예) 830316-6000000</span></div>
+<p>마약류 주사를 원내에서 처방할 때</p>
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방주상병코드는 Z4111을 고르세요.</div></li></ol>
+<!--page 10-->
+<ol class="pm-steps"><li><span class="pm-n">2</span><div>처방종별코드는 외래 원내처방을 고르세요.</div></li></ol>
+<h3>3-3. ② 의약품 추가</h3>
+<div class="pm-call warn"><b>주의</b><span>약 검색은 기존 1stCRM 처방전이 아니라 꼭 이 DUR 화면에서 하세요.</span></div>
+<p>처음 넘어오면 의약품 추가 창이 자동으로 열려요.</p>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-10.png" alt="" width="1286" height="1199">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>의약품 이름을 입력하고</div></li><li><span class="pm-n">2</span><div>검색을 누르세요.</div></li><li><span class="pm-n">3</span><div>넣을 약을 누르세요. 여러 개를 고를 수 있어요.</div></li><li><span class="pm-n">4</span><div>추가를 누르세요.</div></li></ol>
+<!--page 11-->
+<div class="pm-call tip"><b>TIP</b><span>자주 쓰는 약 묶음이 있으면 위쪽 묶음처방 목록에서 하나를 고르고 추가하세요(두 번 누르면 바로 들어가요). 묶음은 4장에서 만들어요.</span></div>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-11.png" alt="" width="1286" height="807">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>약마다 보험 청구코드 · 분류 유형코드 · 원내외코드를 확인하세요. 보통 기본값이 맞게 들어가 있어요.</div></li><li><span class="pm-n">2</span><div>1회 투여량 · 1일 투여량 · 총 투여일수를 입력하세요(기본 1).</div></li><li><span class="pm-n">3</span><div>처방전 발행을 누르세요.</div></li></ol>
+<div class="pm-call tip"><b>TIP</b><span>약을 빼려면 약 이름 오른쪽 제거, ①로 돌아가 고치려면 처방전 정보 수정을 누르세요.</span></div>
+<h3>3-4. 점검 결과 보고 사유 적기</h3>
+<p>발행을 누르면 심평원 점검 결과가 나와요. 결과는 색으로 나뉘어요.</p>
+<!--page 12-->
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-12.png" alt="" width="1287" height="175">
+<table class="pm-tbl"><thead><tr><th>색</th><th>뜻</th><th>할 일</th></tr></thead><tbody><tr><td>빨강</td><td>사용중지(처방·조제 불가)</td><td>그 약을 빼고 다른 약으로 바꾸세요</td></tr><tr><td>노랑</td><td>금기·중복 의약품</td><td>예외사유코드를 꼭 고르세요</td></tr><tr><td>파랑</td><td>주의 의약품(임부금기 2등급 포함)</td><td>확인 후 필요하면 사유를 고르세요</td></tr><tr><td>초록</td><td>약품 상세정보(상병) 확인 필요</td><td>내용을 확인하세요</td></tr></tbody></table>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-13.png" alt="" width="1287" height="1230">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>노란색 금기·중복의약품(사유기재) 카드에서 점검 내용을 확인하고</div></li><li><span class="pm-n">2</span><div>그 카드 아래 예외사유코드를 누르세요.</div></li></ol>
+<!--page 13-->
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-14.png" alt="" width="1286" height="1200">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>상황에 맞는 사유를 고르세요. &quot;T&quot;를 고르면 예외사유내용을 70자 이내로 적어요.</div></li></ol>
+<div class="pm-call warn"><b>주의</b><span>사유는 뜻이 있는 문장으로 적어 주세요. 숫자만, 영어만, 기호만, &quot;ㅋㅋ&quot;처럼 자음·모음만 쓴 사유는 심평원이 받지 않아요.</span></div>
+<!--page 14-->
+<h3>3-5. 발행하기</h3>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-15.png" alt="" width="1286" height="1200">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>노란색 카드마다 예외사유코드가 들어갔는지 확인하고</div></li><li><span class="pm-n">2</span><div>처방전 발행을 다시 누르세요.</div></li></ol>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-16.png" alt="" width="708" height="324">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>&quot;처방전 발행이 완료되었습니다.&quot;가 뜨면 확인을 누르세요. 목록에 &quot;완료&quot;로 보여요.</div></li></ol>
+<p>이럴 때는</p>
+<!--page 15-->
+<ul class="pm-bul"><li>&quot;사용(급여)중지의약품으로 처방조제할 수 없음&quot; → 그 약을 빼고 다시 발행하세요.</li><li>&quot;복용일이 지난 처방이라 심평원 DUR 점검 없이 저장했습니다.&quot; → 처방일자가 오래된 경우예요. 처방전은 그대로 쓸 수 있어요.</li><li>&quot;심평원과 연결되지 않아 처방전을 보내지 못했습니다.&quot; → 처방전은 저장만 되고 &quot;전송 실패(미전송)&quot;로 남아요. 연결이 돌아오면 6장대로 다시 보내세요.</li></ul>
+<h3>3-6. 감염병 정보제공 안내</h3>
+<p>처방할 고객이 질병관리청의 감염병 관리 대상(예: 메르스 발생지역 입국자)이면, 처방전 등록 창을 열 때 맨 위에 주황색 감염병 정보제공 안내가 떠요.</p>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-17.png" alt="" width="1286" height="827">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>안내 제목과 내용을 꼭 읽고, 적힌 대로 조치하세요. 예를 들어 의심 증상이 있으면 ☎1339 또는 관할 보건소에 신고하고, 환자를 독립된 공간에 대기시키세요.</div></li></ol>
+<ul class="pm-bul"><li>안내 오른쪽 위 화살표를 누르면 접거나 펼칠 수 있어요.</li><li>안내가 떠도 처방은 그대로 이어서 쓸 수 있어요. 처방을 막지 않아요.</li><li>해당 고객이 아니면 아무것도 뜨지 않아요.</li><li>예약현황에서 고객을 접수할 때도 담당의사가 지정돼 있으면 같은 내용의 감염병 정보제공 창이 떠요. 내용을 확인하고 확인을 누르세요.</li></ul>
+<div class="pm-call warn"><b>주의</b><span>감염병 안내는 환자 개인정보예요. 다른 사람에게 알리거나 진료를 거부하는 데 쓰면 안 돼요.</span></div>
+<!--page 16-->
+<h2>4. 묶음처방 만들기</h2>
+<p>자주 함께 쓰는 약을 묶어 두면 처방할 때 한 번에 넣을 수 있어요. 처방전 목록 위쪽의 묶음처방을 누르세요.</p>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-18.png" alt="" width="1286" height="761">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방 묶음 선택에서 &quot;새로 입력&quot;을 고르세요. 기존 묶음을 고치려면 그 이름을 고르세요.</div></li><li><span class="pm-n">2</span><div>묶음처방 이름을 적으세요(필수). 필요하면 처방전사용일수·처방주상병코드·처방용법 등도 채우세요.</div></li><li><span class="pm-n">3</span><div>의약품 추가로 약을 넣고, 약마다 코드와 투여량·일수를 적으세요.</div></li><li><span class="pm-n">4</span><div>저장을 누르면 &quot;해당 묶음처방이 저장되었습니다.&quot;가 떠요.</div></li></ol>
+<div class="pm-call tip"><b>TIP</b><span>&quot;DUR 사용여부&quot;가 확인이 필요합니다로 나온 약은 이름이 주황색이에요. 이름을 누르면 같은 이름으로 검색되니, 검색 결과에서 다시 추가하고 주황색 약은 묶음에서 빼 주세요. DUR 대상이 아닌 약이면 DUR대상아님을 누르세요.</span></div>
+<div class="pm-call tip"><b>TIP</b><span>묶음처방은 DUR에서 만든 것만 불러와요. 1stCRM 처방전의 기존 묶음처방은 불러오지 않아요. 필요한 묶음은 위 방법대로 DUR에서 직접 새로 등록해 주세요. 다만 기존 DUR에서 쓰던 묶음처방은 그대로 불러오니 다시 만들 필요가 없어요.</span></div>
+<div class="pm-call tip"><b>TIP</b><span>처방할 때 묶음을 불러온 뒤 바꾼 내용은 그 처방전에만 적용돼요. 묶음을 지우려면 그 묶음을 고르고 삭제를 누르세요.</span></div>
+<!--page 17-->
+<h2>5. 처방전 찾기·관리</h2>
+<h3>5-1. 처방전 찾기</h3>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-19.png" alt="" width="1286" height="394">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>조회일자로 기간을 정하세요(기본 오늘 · 최대 1년).</div></li><li><span class="pm-n">2</span><div>기간선택으로 이번주·이번달·지난달·최근1년 등을 바로 고를 수 있어요.</div></li><li><span class="pm-n">3</span><div>고객명으로 찾을 수 있어요.</div></li><li><span class="pm-n">4</span><div>의사를 눌러 처방 의료인을 고를 수 있어요(여러 명 가능).</div></li><li><span class="pm-n">5</span><div>상태로 거를 수 있어요(고르는 즉시 적용).</div></li><li><span class="pm-n">6</span><div>검색을 누르세요. 초기화는 조건을 처음으로 되돌려요.</div></li></ol>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-20.png" alt="" width="1286" height="780">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방약현황보기를 켜면 줄마다 약 이름·투여량·횟수·일수가 펼쳐져요.</div></li><li><span class="pm-n">2</span><div>DUR 처방약 통계 엑셀저장은 조회 기간의 처방약 통계를 엑셀로 받아요(받는 사유를 입력해요).</div></li></ol>
+<!--page 18-->
+<ol class="pm-steps"><li><span class="pm-n">3</span><div>문자는 고른 처방전의 고객에게 문자를 보내요.</div></li></ol>
+<h3>5-2. 상태 보는 법</h3>
+<table class="pm-tbl"><thead><tr><th>상태</th><th>뜻</th></tr></thead><tbody><tr><td>완료</td><td>심평원에 보내고 끝난 처방전</td></tr><tr><td>사유 미기재(처방전 내)</td><td>아직 안 보냄 · 처방전 안의 사유를 적는 중</td></tr><tr><td>사유 미기재(처방전 간)</td><td>다른 처방과의 점검 결과에 사유를 적어야 함</td></tr><tr><td>전송 실패(미전송)</td><td>저장은 됐지만 심평원에 안 간 처방전 → 6장</td></tr><tr><td>취소요청</td><td>취소를 보냈지만 결과를 확인하지 못함 → 6장</td></tr><tr><td>취소완료 · 삭제완료</td><td>취소·삭제된 처방전</td></tr></tbody></table>
+<h3>5-3. 상세 보기·인쇄·수정</h3>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-21.png" alt="" width="1286" height="394">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>목록에서 처방교부번호를 누르면 처방전 상세 창이 열려요.</div></li></ol>
+<!--page 19-->
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-22.png" alt="" width="1286" height="939">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방전 인쇄 — 처방전을 인쇄해요.</div></li><li><span class="pm-n">2</span><div>처방전 수정 — ② 의약품 단계로 바로 열려요.</div></li><li><span class="pm-n">3</span><div>처방전 취소 — 5-4로 가세요.</div></li></ol>
+<table class="pm-tbl"><thead><tr><th>단추</th><th>쓸 수 있는 상태</th></tr></thead><tbody><tr><td>처방전 인쇄</td><td>모두</td></tr><tr><td>처방전 수정</td><td>완료 · 사유 미기재 · 전송 실패</td></tr><tr><td>처방전 삭제</td><td>전송 실패 · 사유 미기재(처방전 내) — 심평원에 보낸 적 없는 처방전만 (5-5)</td></tr><tr><td>처방전 취소</td><td>완료</td></tr></tbody></table>
+<!--page 20-->
+<h3>5-4. 처방전 취소</h3>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-23.png" alt="" width="1286" height="367">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>처방전 취소 사유 기재 창에서 취소 사유를 고르세요(주민등록번호 착오입력, 약품 착오입력 등). &quot;기타&quot;를 고르면 사유를 70자 이내로 적어요.</div></li><li><span class="pm-n">2</span><div>기재완료를 누르세요.</div></li></ol>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-24.png" alt="" width="708" height="324">
+<p>&quot;취소가 완료되었습니다.&quot;가 뜨면 끝이에요. 목록에 &quot;취소완료&quot;로 보여요.</p>
+<ul class="pm-bul"><li>&quot;심평원과 연결되지 않아 취소하지 못했습니다. 처방전 상태는 바뀌지 않았습니다.&quot; → 잠시 뒤 다시 취소하세요.</li><li>&quot;심평원 전송 결과를 확인하지 못했습니다.&quot; → 상태가 &quot;취소요청&quot;으로 남아요. 6장대로 취소 재시도를 하세요.</li></ul>
+<h3>5-5. 처방전 삭제</h3>
+<p>심평원에 한 번도 보내지 않은 처방전만 삭제할 수 있어요. 목록 상태가 &quot;전송 실패(미전송)&quot;인 처방전이 여기에 해당해요.</p>
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>목록에서 처방교부번호를 눌러 처방전 상세 창을 여세요.</div></li><li><span class="pm-n">2</span><div>위쪽 처방전 삭제를 누르세요. 단추는 처방전 수정 옆에 있고, 삭제할 수 있는 처방전에만 보여요.</div></li><li><span class="pm-n">3</span><div>&quot;해당 처방전을 삭제하시겠습니까?&quot;가 뜨면 확인을 누르세요.</div></li><li><span class="pm-n">4</span><div>&quot;삭제가 완료되었습니다.&quot;가 뜨면 끝이에요. 목록에 &quot;삭제완료&quot;로 보여요.</div></li></ol>
+<div class="pm-call warn"><b>주의</b><span>이미 심평원에 보낸 처방전(&quot;완료&quot; 등)은 삭제할 수 없어요. &quot;서버에 보낸 처방전은 삭제 불가&quot;가 뜨면 5-4의 처방전 취소로 처리하세요.</span></div>
+<!--page 21-->
+<div class="pm-call tip"><b>TIP</b><span>목록 화면에서는 삭제할 수 없어요. 꼭 상세 창에서 삭제하세요.</span></div>
+<h2>6. 심평원에 안 간 처방전 다시 보내기</h2>
+<p>인터넷이나 심평원 장애로 전송이 안 된 처방전은 목록에서 다시 보낼 수 있어요.</p>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-25.png" alt="" width="1286" height="361">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>목록의 상태를 누르고 &quot;전송 실패(미전송)&quot;를 고르세요. 전송 실패·사유 미기재(처방전 간)·취소요청이 함께 보여요.</div></li></ol>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-26.png" alt="" width="1286" height="253">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>다시 보낼 처방전을 체크하세요.</div></li><li><span class="pm-n">2</span><div>다시 보내기 칸이 &quot;재전송&quot; 또는 &quot;취소 재시도&quot;인 것만 보낼 수 있어요.</div></li><li><span class="pm-n">3</span><div>위쪽 재전송(또는 취소 재시도)을 누르고 확인하세요. &quot;N건을 보냈습니다.&quot;가 뜨고 줄마다 결과가 보여요.</div></li></ol>
+<table class="pm-tbl"><thead><tr><th>다시 보내기 칸</th><th>뜻</th></tr></thead><tbody><tr><td>재전송 / 취소 재시도</td><td>다시 보낼 수 있어요</td></tr><tr><td>보낼 수 없음(사유 미입력)</td><td>상세에서 사유를 먼저 적어 주세요</td></tr><tr><td>보낼 수 없음(7일 지남)</td><td>처방 후 7일이 지나 다시 보낼 수 없어요 → 고객센터 문의</td></tr></tbody></table>
+<div class="pm-call warn"><b>주의</b><span>다시 보내기는 처방일로부터 7일 안에만 돼요. 전송 실패를 보면 미루지 말고 바로 다시 보내 주세요.</span></div>
+<div class="pm-call tip"><b>TIP</b><span>&quot;현재 심평원서버가 점검중입니다&quot;가 뜨면 잠시 뒤 다시 해 주세요.</span></div>
+<!--page 22-->
+<h2>7. 고객 상세의 DUR 탭</h2>
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-27.png" alt="" width="1286" height="1059">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>고객 상세 창에서 DUR 탭을 누르면 그 고객의 처방전만 모아 보여요.</div></li><li><span class="pm-n">2</span><div>상태로 거를 수 있어요. &quot;전송 실패(미전송)&quot;를 고르면 여기서도 재전송·취소 재시도를 할 수 있어요.</div></li><li><span class="pm-n">3</span><div>등록을 누르면 이 고객의 새 처방전을 바로 써요(3-2부터 같아요).</div></li></ol>
+<p>처방교부번호를 누르면 상세·수정·취소를 목록과 똑같이 할 수 있어요.</p>
+<div class="pm-call warn"><b>주의</b><span>&quot;DUR 최초 등록이 아직 끝나지 않았습니다.&quot;가 보이면 DUR 등록 화면으로 가기를 눌러 2장의 등록을 먼저 마쳐 주세요.</span></div>
+<h2>8. DUR 공지(알리미)</h2>
+<p>심평원의 의약품 안전·처방 공지가 있으면 처방전 목록에 들어갈 때 DUR 알리미 창이 떠요. 화살표로 넘겨 보고 닫기를 누르세요. 다시 보지 않으려면 이 팝업을 다시 표시하지 않음을 체크하세요.</p>
+<!--page 23-->
+<img class="pm-fig" loading="lazy" src="../img/2026/12/dur-v2-28.png" alt="" width="1200" height="1479">
+<ol class="pm-steps"><li><span class="pm-n">1</span><div>지난 공지는 DUR 설정 &gt; DUR 공지 탭에서 언제든 볼 수 있어요. 줄을 누르면 내용이 펼쳐져요.</div></li><li><span class="pm-n">2</span><div>숨긴 공지 다시 표시를 누르면 숨긴 공지가 다시 팝업으로 떠요.</div></li></ol>
+<!--page 24-->
+<h2>9. 이럴 땐</h2>
+<table class="pm-tbl"><thead><tr><th>상황</th><th>해결</th></tr></thead><tbody><tr><td>왼쪽 메뉴에 DUR이 없어요</td><td>처방전 메뉴 권한이 있는 계정인지 관리자에게 확인해 주세요</td></tr><tr><td>&quot;처방용 계정이 아니어서 처방전을 등록할 수 없습니다.&quot;</td><td>DUR 설정 &gt; 처방 의료인에서 의사 정보를 등록하세요</td></tr><tr><td>&quot;처방을 위한 의사 면허 번호가 없습니다.&quot;</td><td>설정 &gt; 직원 &gt; 설정하기에서 면허번호(숫자 4~6자리)를 입력하세요. 처방하지 않는 계정이면 처방용 계정 아님을 누르세요</td></tr><tr><td>&quot;해당 의사 정보는 이미 사용 중입니다.&quot;</td><td>의사 1명은 ID 1개만 쓸 수 있어요(심평원 보안 기준). 다른 계정이 같은 의사로 등록돼 있다는 뜻이에요. 계속하려면 확인</td></tr><tr><td>처방용 계정 아님을 잘못 눌렀어요</td><td>DUR 설정 &gt; 처방 의료인에서 면허번호 칸의 &quot;--------&quot;를 지우고 면허번호 (4~6자리)·성명·면허종별·진료과목을 넣어 저장하세요(2-3)</td></tr><tr><td>직원 설정에서 도장을 바꿨는데 DUR 처방전에는 그대로예요</td><td>DUR에는 따라오지 않아요. DUR 설정 &gt; 처방 의료인에서 도장 수정으로 파일을 직접 올리세요</td></tr><tr><td>외국인 환자 등록에서 오류가 나요</td><td>이름은 한글·영어만, 주민등록번호는 &quot;생년월일6자리-6000000&quot;으로 넣으세요 (3-2)</td></tr><tr><td>DUR에 입력한 내용이 1stCRM에 안 보여요</td><td>정상이에요. DUR에서 입력한 정보는 1stCRM에 저장되지 않아요</td></tr><tr><td>&quot;처방기관기호 8자리를 입력해주세요.&quot;</td><td>요양기관기호 8자리를 정확히 입력하세요</td></tr><tr><td>&quot;사유 입력이 안된 점검항목이 있습니다.&quot;</td><td>노란색 점검 결과에 예외사유코드를 고르세요</td></tr><tr><td>&quot;해당 의약품의 처방 사유 내용이 적절하지 않습니다.&quot;</td><td>사유를 뜻이 있는 문장으로 다시 적어 주세요</td></tr><tr><td>&quot;심평원과 연결되지 않아 처방전을 보내지 못했습니다.&quot;</td><td>처방전은 저장돼 있어요. 연결이 돌아오면 6장대로 재전송하세요</td></tr><tr><td>&quot;심평원에 보냈지만 답을 못 받았습니다.&quot;</td><td>접수됐을 수 있어요. 목록에서 상태를 먼저 확인하고, 안 됐을 때만 다시 등록하세요</td></tr><tr><td>&quot;서버에 보낸 처방전은 삭제 불가&quot;</td><td>이미 보낸 처방전은 처방전 취소로 처리하세요</td></tr><tr><td>조회 기간 오류</td><td>기간은 최대 1년이에요. &quot;전체&quot;를 고른 뒤에는 기간을 직접 정해 주세요</td></tr></tbody></table>
+<!--page 25-->
+<h2>10. 자주 묻는 질문</h2>
+<div class="pm-qa"><b>Q. DUR은 왜 1stCRM과 따로 쓰나요? DUR에 입력한 내용은 1stCRM에 저장되나요?</b><p>DUR은 심평원 인증을 받아야 하고 이후 청구 기능 인증도 따로 있어서 1stCRM과 별도 시스템이에요. 병원·의사·환자 정보는 1stCRM에 있는 것을 자동으로 불러오지만, DUR에 입력한 정보는 1stCRM에 저장되지 않아요(개인정보 보호 때문이에요).</p></div>
+<div class="pm-qa"><b>Q. 한 의사가 여러 ID로 DUR을 쓸 수 있나요?</b><p>안 돼요. 심평원 보안 기준에 따라 의사(처방전을 내는 의료인) 1명은 ID 1개만 써야 해요. 다른 청구 프로그램도 같은 기준이에요(2-2).</p></div>
+<div class="pm-qa"><b>Q. 약은 어디서 검색하나요?</b><p>1stCRM 처방전이 아니라 반드시 DUR 메뉴 안(③ 의약품 추가 창)에서 검색하세요(3-3).</p></div>
+<div class="pm-qa"><b>Q. 기존 1stCRM 처방전의 묶음처방도 불러와지나요? 기존 DUR 묶음처방은요?</b><p>1stCRM 처방전의 묶음처방은 불러오지 않고, DUR에서 만든 묶음처방만 불러와요. 자주 쓰던 묶음이 있으면 DUR에서 직접 등록해야 해요(4장). 기존 DUR에서 쓰던 묶음처방은 그대로 불러와요(4장).</p></div>
+<div class="pm-qa"><b>Q. 처방용 계정 아님을 눌렀어요. 되돌릴 수 있나요?</b><p>되돌리기 단추는 없어요. DUR 설정 &gt; 처방 의료인에서 면허번호 칸의 &quot;--------&quot;를 지우고 면허번호(숫자 4~6자리)를 넣은 뒤 성명·면허종별·진료과목을 맞춰 저장하면 풀려요(2-3).</p></div>
+<div class="pm-qa"><b>Q. 도장 이미지는 직원 설정에서도 불러오나요? 직원 설정에서 도장을 바꾸면 DUR에도 바뀌나요?</b><p>처음 의료인을 등록할 때만 직원(의사)의 성명·면허번호·도장을 가져와요. 그 뒤에 직원 설정에서 도장을 바꿔도 DUR에는 따라오지 않아요. DUR 설정 &gt; 처방 의료인에서 도장 수정으로 파일을 직접 올리세요. 기존 DUR 도장은 그대로 옮겨져 있어요.</p></div>
+<div class="pm-qa"><b>Q. 성형외과에서는 주상병 코드를 어떻게 고르나요?</b><p>일반 진료는 조회에서 &quot;성형&quot;으로 검색하세요. 미용 목적 성형수술은 Z411이에요(3-2).</p></div>
+<div class="pm-qa"><b>Q. 마약류 주사를 원내에서 처방하려면 어떻게 설정하나요?</b><p>처방주상병코드 Z4111, 처방종별코드 외래 원내처방을 고르세요(3-2).</p></div>
+<div class="pm-qa"><b>Q. 외국인 환자는 어떻게 입력하나요?</b><p>이름은 한글이나 영어로만 쓰세요(괄호 같은 특수문자는 오류가 나요). 주민등록번호 칸에는 생년월일 6자리 뒤에 -6000000(6 다음 0이 6개)을 넣으세요. 예) 830316-6000000(3-2).</p></div>
+</div></article>
 <div class="foot"><a class="btn g" href="../index.html">← 매뉴얼 목록</a></div></main>
 <footer class="ft"><div class="in">(주)인에이블소프트 · 퍼스트CRM 고객지원 · <a href="https://pf.kakao.com/_pxkjaC/chat" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">카카오 채널로 문의하기</a> · 평일 09:00~18:00<a class="adm" href="../admin/" style="float:right;color:#C5CCD8;text-decoration:none">관리자</a></div></footer>
 </body></html>
