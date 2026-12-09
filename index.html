@@ -328,6 +328,11 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;color
 @media (prefers-reduced-motion:reduce){.stx .btn,.stx .tier{transition:none}.stx .btn.primary:hover,.stx .tier:hover{transform:none}}
 /* 보안 */
 .sec3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.news{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;background:#FFF4F3;border:1px solid #F7C9C5;border-radius:12px;padding:12px 16px;margin:0 0 28px;font-size:15.5px;color:var(--ink);text-decoration:none}
+.news .tag{background:#E52B1E;color:#fff;font-size:12.5px;font-weight:700;border-radius:4px;padding:2px 8px}
+.news b{font-weight:700}.news .src{color:var(--sub);font-size:14px}
+.news .go{margin-left:auto;color:#E52B1E;font-weight:700;font-size:14.5px;white-space:nowrap}
+.news:hover{background:#FFECEA}
 /* 세미나 */
 .semi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 .semph{margin:0 0 28px}.semph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 60%;border-radius:16px}.semph figcaption{margin-top:8px;font-size:14px;color:var(--sub)}
@@ -705,9 +710,10 @@ input::placeholder{color:#B8BFCA;opacity:1}
 
 <section class="sec" style="border-top:1px solid #E5E8EB">
 <div class="in">
+<a class="news" href="https://youtu.be/H4Xzm8oQ9no" target="_blank" rel="noopener"><span class="tag">뉴스</span><b>“연 매출 10% 내놔라” 동네병원 노린 랜섬웨어 확산</b><span class="src">KBS 2026.12.08</span><span class="go">뉴스 보기 ▶</span></a>
 <p class="kick">보안</p>
 <h2>환자 정보는 병원 PC가 아니라 클라우드에</h2>
-<p class="lead">원내 PC에 깔린 프로그램은 랜섬웨어 한 번에 멈출 수 있습니다. 퍼스트CRM은 클라우드에서 운영합니다.</p>
+<p class="lead">병원 PC에 설치하는 프로그램을 노린 랜섬웨어가 다시 늘고 있습니다. 해커는 병원 DB를 잠그고 풀어 주는 대가로 비트코인을 요구하거나, 환자 사진 같은 민감한 자료를 공개하겠다고 협박합니다.</p>
 <div class="sec3" id="secu"></div>
 </div>
 </section>
@@ -851,7 +857,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 show("ps");
 const ok='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#EEF3FF"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0C4FFE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 document.getElementById("incl").innerHTML=["서버 투 서버 CTI 지원","고객 사진 무제한","사용자 ID 20개 지원","펜차트·전자동의서 무제한","네이버·카카오 예약 연동","사용 설명서(e-manual)","홈페이지와 CRM을 챗봇으로 연결"].map(t=>`<li>${ok}<span>${t}</span></li>`).join("");
-document.getElementById("secu").innerHTML=[["cloud","Microsoft Azure 클라우드","Microsoft Azure 클라우드 위에서 운영합니다. 병원 PC가 고장 나도 기록은 클라우드에 남습니다."],["shield","랜섬웨어 걱정을 덜어 드립니다","원내 PC에 기록을 두지 않아, PC가 감염돼도 환자 기록은 클라우드에 남습니다."],["lock","접속 위치 관리","병원에서 허락한 곳에서만 열리도록 접속을 제한할 수 있습니다."]].map(([i,h,p])=>`<div class="card">${ic(i)}<h3>${h}</h3><p>${p}</p></div>`).join("");
+document.getElementById("secu").innerHTML=[["cloud","Microsoft Azure 클라우드","해킹에 대비한 장비와 전산 인력을 병원이 직접 갖추기는 부담이 큽니다. 퍼스트CRM은 마이크로소프트가 관리하는 Azure 클라우드에서 운영합니다."],["shield","랜섬웨어 걱정을 덜어 드립니다","원내 PC에 기록을 두지 않아, PC가 감염돼도 환자 기록은 클라우드에 남습니다."],["lock","접속 위치 관리","병원에서 허락한 곳에서만 열리도록 접속을 제한할 수 있습니다."]].map(([i,h,p])=>`<div class="card">${ic(i)}<h3>${h}</h3><p>${p}</p></div>`).join("");
 document.getElementById("tl").innerHTML=[["2026","원장님 대상 AI 마케팅 자동화 시연회"],["2015~2020","고객초청 세미나 · 전화 응대, 내부 마케팅, 문자 마케팅, SNS 마케팅"],["2015~2020","병원 경영 세미나 · 성형외과 세무관리, 회계·인사관리"]].map(([y,t])=>`<li><span class="y">${y}</span><span class="t">${t}</span></li>`).join("");
 document.getElementById("colm").innerHTML=`<a class="card" href="column/">${ic("mic")}<h3>대표 칼럼</h3><p>2003~2020년 18년 동안 건치신문·월간치과계(2010~2020)·PRS-Korea 등에 기고한 병원 경영·세무관리 칼럼을 모았습니다.</p></a><a class="card" href="archive/" style="margin-top:12px">${ic("book")}<h3>이전 홍보 자료</h3><p>예전 홈페이지에 올렸던 홍보자료 36편과 세미나 안내·후기 42편을 모았습니다.</p></a>`;
 document.getElementById("faqs").innerHTML=[["지금 쓰는 프로그램의 고객 정보를 옮길 수 있나요?","지금 쓰시는 프로그램과 자료 형태에 따라 다릅니다. 시연 때 병원 상황을 보고 옮기는 방법을 안내해 드립니다."],["직원이 늘면 요금도 오르나요?","아니요. 사용자 ID는 20개까지 지원하고, 전화 회선·고객 사진·펜차트는 무제한이며 요금은 월 20만원(VAT 별도)으로 같습니다."],["설치해야 하나요?","인터넷 브라우저(크롬)에서 씁니다. 전화 연동과 태블릿 펜차트 준비 방법은 시연 때 병원 환경에 맞춰 안내해 드립니다."],["직원 교육도 해 주나요?","기능별 사용 설명서(e-manual)가 있고, 궁금한 점은 카카오 채널로 문의하실 수 있습니다. 처음 도입할 때 도와 드리는 범위는 시연 때 안내해 드립니다."]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
