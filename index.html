@@ -255,6 +255,77 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;color
 .price li svg{flex:none;width:22px;height:22px;margin-top:2px}
 .price li:last-child:nth-child(odd){grid-column:1/-1}
 .price .r p{font-size:13px;color:var(--sub);margin:22px 0 0}
+/* 홈페이지 제작비: studio.1stcrm.co.kr 「등급별 제작비」와 같은 모양 (.stx 안에서만 적용) */
+.stx{--paper:#F5F7FB;--surface:#FFFFFF;--ink:#191F28;--body:#333D4B;--muted:#4E5968;--faint:#8B95A1;--line:#E8ECF3;--line2:#D5DCE7;--blue:#3D7BFF;--blue-d:#2462F0;--blue-t:#1F5BE0;--tint:#EEF4FF;--fill:#2E6BFF;--fill-h:#1F58E6;--lav:#EDF3FF;--on-blue:#FFFFFF;--glow:0 8px 20px rgba(46,107,255,.28);--shadow:0 2px 6px rgba(30,60,140,.05),0 20px 44px rgba(30,60,140,.10);--shadow-s:0 1px 2px rgba(30,60,140,.04),0 8px 22px rgba(30,60,140,.06);--sans:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;--r:12px;--rl:20px;--ease:cubic-bezier(.2,.7,.2,1);
+  display:flex;flex-direction:column;gap:24px;font-family:var(--sans);font-size:16.5px;line-height:1.7;color:var(--body);word-break:keep-all;-webkit-font-smoothing:antialiased;color-scheme:light;text-align:left}
+.stx *{box-sizing:border-box}
+.stx p,.stx li,.stx small,.stx .d,.stx span{text-wrap:pretty}
+.stx x-nw{white-space:nowrap}
+.stx x-s{display:inline-block;max-width:100%;text-wrap:balance}
+.stx h3{color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.02em}
+.stx p{margin:0}
+.stx ul{margin:0;padding:0;list-style:none}
+.stx a{color:var(--blue-t)}
+.stx a:focus-visible{outline:2px solid var(--blue-t);outline-offset:3px}
+.stx .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:var(--surface);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s}
+.stx .btn:hover{border-color:var(--blue);color:var(--blue-t)}
+.stx .btn.primary{background:var(--fill);border-color:var(--fill);color:var(--on-blue);box-shadow:var(--glow)}
+.stx .btn.primary:hover{background:var(--fill-h);border-color:var(--fill-h);color:var(--on-blue);transform:translateY(-1px)}
+.stx .ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;max-width:44em}
+.stx .ticks li{position:relative;padding-left:26px;font-size:15.5px;color:var(--ink);min-width:0}
+.stx .ticks li::before{content:"";position:absolute;left:0;top:.36em;width:17px;height:17px;border-radius:50%;background:var(--tint)}
+.stx .ticks li::after{content:"";position:absolute;left:6.5px;top:calc(.36em + 3.5px);width:3.5px;height:7px;border:solid var(--blue-t);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.stx .tiers-wrap{display:flex;flex-direction:column;gap:20px;min-width:0}
+.stx .tiers-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.stx .th-r{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.stx .btn.more{min-height:40px;padding:0 18px;font-size:14.5px;border-color:var(--blue);color:var(--blue-t)}
+.stx .btn.more:hover{background:var(--tint)}
+.stx .tiers-h h3{font-size:22px;font-weight:800}
+.stx .tiers-h p{font-size:15px;color:var(--muted)}
+.stx .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;min-width:0}
+.stx .tier{background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);padding:26px 22px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:var(--shadow-s)}
+.stx .tier.pick{border:2px solid var(--blue);padding:25px 21px;box-shadow:0 0 0 5px var(--tint),var(--shadow)}
+.stx .tier .top{display:flex;align-items:flex-start;gap:8px}
+.stx .tier .top>div{display:flex;flex-direction:column;gap:2px;margin-right:auto;min-width:0}
+.stx .tier h3{font-size:20px;font-weight:800}
+.stx .tier .d{font-size:14px;color:var(--muted)}
+.stx .tag{font-size:12px;font-weight:700;color:var(--on-blue);background:var(--fill);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.stx .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.stx .price b{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.stx .price span{font-size:17px;color:var(--muted)}
+.stx .spec{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.stx .spec li{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--body)}
+.stx .spec li b{color:var(--ink);font-weight:700;text-align:right}
+.stx .spec li.no b{color:var(--faint);font-weight:500}
+.stx .spec li.hi b{color:var(--blue-t)}
+.stx .card-cta{align-self:stretch;margin-top:auto;min-height:46px}
+.stx .tier .feat{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.stx .tier .feat li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:22px;font-size:14px;color:var(--ink)}
+.stx .tier .feat li::before{content:"";position:absolute;left:4px;top:calc(50% - 7px);width:5px;height:9px;border:solid var(--blue-t);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stx .tier .feat li.no{color:var(--faint)}
+.stx .tier .feat li.no::before{transform:none;border:0;top:calc(50% - 1px);width:9px;height:2px;background:var(--line2)}
+.stx .tier .feat em{font-style:normal;font-size:12px;font-weight:700;color:var(--blue-t);background:var(--tint);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.stx .tier .feat li.no em{color:var(--faint);background:var(--paper)}
+.stx .addon{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border:1px dashed var(--line2);border-radius:16px;padding:18px 22px;background:var(--surface)}
+.stx .addon p{margin:0;font-size:15px;color:var(--body)}
+.stx .addon p b{color:var(--ink)}
+.stx .addon .won{font-size:18px;font-weight:800;color:var(--ink);white-space:nowrap}
+.stx .tiers-note{margin:0;font-size:14px;color:var(--muted)}
+.stx .home-foot{display:flex;flex-direction:column;gap:24px;min-width:0}
+.stx .upkeep{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 40px;align-items:center;border:0;border-radius:var(--rl);background:linear-gradient(120deg,var(--tint),var(--lav));padding:28px 30px}
+.stx .upkeep-l{display:flex;flex-direction:column;gap:6px;min-width:0}
+.stx .common{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--blue-t);background:var(--surface);border:1px solid var(--blue);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.stx .upkeep h3{font-size:18px;font-weight:800}
+.stx .upkeep .won{font-size:28px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.stx .upkeep .won small{font-size:15px;font-weight:500;color:var(--muted);margin-left:4px}
+.stx .upkeep-l p{font-size:14.5px;color:var(--body)}
+.stx .upkeep .ticks{grid-template-columns:1fr;gap:8px}
+.stx .upkeep .ticks li::before{background:var(--surface)}
+@media (hover:hover) and (pointer:fine){.stx .tier{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}.stx .tier:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(25,31,40,.1)}}
+@media (max-width:960px){.stx .tiers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stx .tier{padding:24px 22px}.stx .tier.pick{padding:23px 21px}.stx .upkeep{grid-template-columns:1fr;gap:18px;padding:24px 22px}}
+@media (max-width:760px){.stx .ticks{grid-template-columns:1fr}}
+@media (max-width:640px){.stx .tiers{grid-template-columns:1fr}.stx{margin-top:40px}}
+@media (prefers-reduced-motion:reduce){.stx .btn,.stx .tier{transition:none}.stx .btn.primary:hover,.stx .tier:hover{transform:none}}
 /* 보안 */
 .sec3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
 /* 세미나 */
@@ -345,6 +416,7 @@ input::placeholder{color:#B8BFCA;opacity:1}
 .intg2 .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--ink);font-weight:600}
 .intg2 .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
 <body id="top">
 
@@ -574,17 +646,64 @@ input::placeholder{color:#B8BFCA;opacity:1}
 
 <section class="sec pale" id="price">
 <div class="in">
-<p class="kick">요금</p>
-<h2>요금제는 하나, 전화 회선과 사진은 무제한</h2>
+<p class="kick">CRM 요금</p>
+<h2>퍼스트CRM 요금제는 하나, 전화 회선과 사진은 무제한</h2>
 <p class="lead">전화 회선이 늘어도, 고객 사진이 쌓여도 요금은 그대로입니다.</p>
 <div class="price">
 <div class="l"><h3>퍼스트CRM</h3><div class="amt">월 <span style="color:#fff">20</span>만원<small>VAT 별도</small></div><p>가입비 없음 · 도입 방법은 시연 때 병원 상황에 맞춰 안내해 드립니다.</p><a class="btn white" href="#apply">시연 신청</a></div>
-<div class="r"><ul id="incl"></ul><p>※ 요금은 예고 없이 변경될 수 있습니다. 문자·알림톡 발송 비용은 별도입니다. 홈페이지·AI 마케팅 자동화의 요금과 제공 범위는 시연 때 안내해 드립니다.</p></div>
+<div class="r"><ul id="incl"></ul><p>※ 요금은 예고 없이 변경될 수 있습니다. 문자·알림톡 발송 비용은 별도입니다. AI 마케팅 자동화의 요금과 제공 범위는 시연 때 안내해 드립니다.</p></div>
 </div>
 </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="webprice-sec">
+<div class="in">
+<p class="kick">홈페이지 제작</p>
+<h2>CRM과 연동되는 홈페이지 등급별 제작비</h2>
+<p class="lead">퍼스트CRM 요금과는 별도로, 홈페이지를 만들 때 한 번 내는 제작비입니다.</p>
+<div class="stx" id="webprice">
+<div class="tiers-wrap">
+      <div class="tiers-h"><h3>홈페이지 등급별 제작비</h3><div class="th-r"><a class="btn more" href="https://studio.1stcrm.co.kr/#part-home" target="_blank" rel="noopener">홈페이지 제작 자세히 보기 →</a></div></div>
+      <div class="tiers">
+        <article class="tier">
+          <div class="top"><div><h3>베이직</h3><p class="d">홈페이지를 먼저 만들 때</p></div></div>
+          <p class="price"><b>500만</b><span>원</span></p>
+          <ul class="spec"><li><span>페이지</span><b>50페이지 이하</b></li><li><span>기본 언어</span><b>1개</b></li><li class="no"><span>AI 영상</span><b>없음</b></li></ul>
+          <a class="btn card-cta" href="https://studio.1stcrm.co.kr/seminar/?grade=basic">베이직&nbsp;등급으로 상담&nbsp;신청</a>
+          <ul class="feat"><li class="no"><span>차트⁠·⁠CRM 연동</span><em>없음</em></li><li class="no"><span><x-nw>앤서미(AI 상담봇)</x-nw> 설치</span><em>없음</em></li><li class="no"><span>AI&nbsp;편집기</span><em>없음</em></li></ul>
+        </article>
+        <article class="tier">
+          <div class="top"><div><h3>스탠다드</h3><p class="d">1stCRM&nbsp;차트와 연결</p></div></div>
+          <p class="price"><b>1,000만</b><span>원</span></p>
+          <ul class="spec"><li><span>페이지</span><b>100페이지 내외</b></li><li><span>기본 언어</span><b>1개</b></li><li class="no"><span>AI 영상</span><b>없음</b></li></ul>
+          <a class="btn card-cta" href="https://studio.1stcrm.co.kr/seminar/?grade=link">스탠다드&nbsp;등급으로 상담&nbsp;신청</a>
+          <ul class="feat"><li><span>차트⁠·⁠CRM 연동</span><em>포함</em></li><li><span><x-nw>앤서미(AI 상담봇)</x-nw> 설치</span><em>포함</em></li><li><span>AI&nbsp;편집기</span><em>포함</em></li></ul>
+        </article>
+        <article class="tier pick">
+          <div class="top"><div><h3>프리미엄</h3><p class="d">차트 연결 + 다국어 3개</p></div><span class="tag">추천</span></div>
+          <p class="price"><b>1,500만</b><span>원</span></p>
+          <ul class="spec"><li><span>페이지</span><b>130페이지 내외</b></li><li class="hi"><span>기본 언어</span><b>3개</b></li><li class="no"><span>AI 영상</span><b>없음</b></li></ul>
+          <a class="btn card-cta primary" href="https://studio.1stcrm.co.kr/seminar/?grade=link2">프리미엄&nbsp;등급으로 상담&nbsp;신청</a>
+          <ul class="feat"><li><span>차트⁠·⁠CRM 연동</span><em>포함</em></li><li><span><x-nw>앤서미(AI 상담봇)</x-nw> 설치</span><em>포함</em></li><li><span>AI&nbsp;편집기</span><em>포함</em></li></ul>
+        </article>
+        <article class="tier">
+          <div class="top"><div><h3>글로벌</h3><p class="d">다국어 5개 · AI&nbsp;영상</p></div></div>
+          <p class="price"><b>2,000만</b><span>원</span></p>
+          <ul class="spec"><li><span>페이지</span><b>150페이지 내외</b></li><li class="hi"><span>기본 언어</span><b>5개</b></li><li class="hi"><span>AI 영상 <small>30초</small></span><b>1편 기본 제공</b></li></ul>
+          <a class="btn card-cta" href="https://studio.1stcrm.co.kr/seminar/?grade=global">글로벌&nbsp;등급으로 상담&nbsp;신청</a>
+          <ul class="feat"><li><span>차트⁠·⁠CRM 연동</span><em>포함</em></li><li><span><x-nw>앤서미(AI 상담봇)</x-nw> 설치</span><em>포함</em></li><li><span>AI&nbsp;편집기</span><em>포함</em></li></ul>
+        </article>
+      </div>
+      <div class="addon"><p><x-s><b>선택 추가 · 언어</b> AI 번역 후 원어민이 검수한 외국어 페이지를 더해 드립니다.</x-s> <x-s>원하시는 등급에 언어를 하나씩 더하실&nbsp;수&nbsp;있습니다.</x-s></p><span class="won">1개당&nbsp;150만&nbsp;원 <small>(1회)</small></span></div>
+      <div class="addon"><p><x-s><b>선택 추가 · AI 영상</b> 첫 화면이나 시술&nbsp;소개에 넣는 30초 영상을 AI로 만들어 드립니다.</x-s> <x-s>원하시는 등급에 더하실&nbsp;수&nbsp;있습니다.</x-s></p><span class="won">1편당&nbsp;50만&nbsp;원 <small>(1회)</small></span></div>
+      <p class="tiers-note"><x-s><x-nw>앤서미(AI 상담봇)</x-nw> 설치비는 없습니다.</x-s> <x-s>모든 금액 VAT 별도</x-s> · <x-s>차트⁠·⁠CRM 연동은 1stCRM&nbsp;차트를 쓰는 병원에 제공</x-s> · <x-s>월&nbsp;이용료⁠·⁠도메인⁠·⁠의료광고 심의 수수료⁠·⁠문자 발송비는 별도</x-s></p>
+    </div>
+    
+</div>
+</div>
+</section>
+
+<section class="sec" style="border-top:1px solid #E5E8EB">
 <div class="in">
 <p class="kick">보안</p>
 <h2>환자 정보는 병원 PC가 아니라 클라우드에</h2>
