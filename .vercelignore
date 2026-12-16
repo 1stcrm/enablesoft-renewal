@@ -1,8 +1,8 @@
-legacy
-shots
-brand
-src
-test
-.cache
-README.md
-build.py
+/legacy
+/shots
+/brand
+/src
+/test
+/.cache
+/README.md
+/build.py
