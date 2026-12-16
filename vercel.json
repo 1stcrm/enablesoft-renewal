@@ -1,0 +1,1216 @@
+{
+  "framework": null,
+  "outputDirectory": "site",
+  "redirects": [
+    {
+      "source": "/manual/6315",
+      "destination": "/news/m-6315.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6315/",
+      "destination": "/news/m-6315.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6285",
+      "destination": "/news/m-6285.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6285/",
+      "destination": "/news/m-6285.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6246",
+      "destination": "/news/m-6246.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6246/",
+      "destination": "/news/m-6246.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6211",
+      "destination": "/news/m-6211.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6211/",
+      "destination": "/news/m-6211.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6190",
+      "destination": "/news/m-6190.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6190/",
+      "destination": "/news/m-6190.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6174",
+      "destination": "/news/m-6174.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6174/",
+      "destination": "/news/m-6174.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2606-evelab",
+      "destination": "/news/m-g-2606-evelab.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2606-evelab/",
+      "destination": "/news/m-g-2606-evelab.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6163",
+      "destination": "/news/m-6163.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6163/",
+      "destination": "/news/m-6163.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6152",
+      "destination": "/news/m-6152.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6152/",
+      "destination": "/news/m-6152.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6135",
+      "destination": "/news/m-6135.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6135/",
+      "destination": "/news/m-6135.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6090",
+      "destination": "/news/m-6090.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6090/",
+      "destination": "/news/m-6090.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2406-cti",
+      "destination": "/news/m-g-2406-cti.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2406-cti/",
+      "destination": "/news/m-g-2406-cti.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6039",
+      "destination": "/news/m-6039.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6039/",
+      "destination": "/news/m-6039.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2308-chrome-setting",
+      "destination": "/news/m-g-2308-chrome-setting.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2308-chrome-setting/",
+      "destination": "/news/m-g-2308-chrome-setting.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6023",
+      "destination": "/news/m-6023.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/6023/",
+      "destination": "/news/m-6023.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2204-54611",
+      "destination": "/news/m-g-2204-54611.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2204-54611/",
+      "destination": "/news/m-g-2204-54611.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2202-50",
+      "destination": "/news/m-g-2202-50.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2202-50/",
+      "destination": "/news/m-g-2202-50.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5927",
+      "destination": "/news/m-5927.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5927/",
+      "destination": "/news/m-5927.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2103-50",
+      "destination": "/news/m-g-2103-50.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2103-50/",
+      "destination": "/news/m-g-2103-50.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2102-10",
+      "destination": "/news/m-g-2102-10.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2102-10/",
+      "destination": "/news/m-g-2102-10.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2004-key-requst",
+      "destination": "/news/m-g-2004-key-requst.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2004-key-requst/",
+      "destination": "/news/m-g-2004-key-requst.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2002-alarm",
+      "destination": "/news/m-g-2002-alarm.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2002-alarm/",
+      "destination": "/news/m-g-2002-alarm.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5699",
+      "destination": "/news/m-5699.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5699/",
+      "destination": "/news/m-5699.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-chrome-bookmark",
+      "destination": "/news/m-g-1912-chrome-bookmark.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-chrome-bookmark/",
+      "destination": "/news/m-g-1912-chrome-bookmark.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-ip-address",
+      "destination": "/news/m-g-1912-ip-address.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-ip-address/",
+      "destination": "/news/m-g-1912-ip-address.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-when-tanlet-not-work",
+      "destination": "/news/m-g-1912-when-tanlet-not-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-when-tanlet-not-work/",
+      "destination": "/news/m-g-1912-when-tanlet-not-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-qr-code",
+      "destination": "/news/m-g-1912-qr-code.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-qr-code/",
+      "destination": "/news/m-g-1912-qr-code.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-when-cant-login",
+      "destination": "/news/m-g-1912-when-cant-login.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-when-cant-login/",
+      "destination": "/news/m-g-1912-when-cant-login.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-cti-check-point",
+      "destination": "/news/m-g-1912-cti-check-point.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-cti-check-point/",
+      "destination": "/news/m-g-1912-cti-check-point.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-insstall-1stpen-app",
+      "destination": "/news/m-g-1912-insstall-1stpen-app.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1912-insstall-1stpen-app/",
+      "destination": "/news/m-g-1912-insstall-1stpen-app.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-cti",
+      "destination": "/news/m-g-1911-cti.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-cti/",
+      "destination": "/news/m-g-1911-cti.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-chrome-install",
+      "destination": "/news/m-g-1911-chrome-install.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-chrome-install/",
+      "destination": "/news/m-g-1911-chrome-install.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-kakao-channel",
+      "destination": "/news/m-g-1911-kakao-channel.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-kakao-channel/",
+      "destination": "/news/m-g-1911-kakao-channel.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-chrome-reset",
+      "destination": "/news/m-g-1911-chrome-reset.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-chrome-reset/",
+      "destination": "/news/m-g-1911-chrome-reset.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-cti-log-out",
+      "destination": "/news/m-g-1911-cti-log-out.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-cti-log-out/",
+      "destination": "/news/m-g-1911-cti-log-out.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-in-case-of-something-invisiable",
+      "destination": "/news/m-g-1911-in-case-of-something-invisiable.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-in-case-of-something-invisiable/",
+      "destination": "/news/m-g-1911-in-case-of-something-invisiable.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-access-is-denied",
+      "destination": "/news/m-g-1911-access-is-denied.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-1911-access-is-denied/",
+      "destination": "/news/m-g-1911-access-is-denied.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5676",
+      "destination": "/news/m-5676.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5676/",
+      "destination": "/news/m-5676.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5658",
+      "destination": "/news/m-5658.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5658/",
+      "destination": "/news/m-5658.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5415",
+      "destination": "/news/m-5415.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5415/",
+      "destination": "/news/m-5415.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5395",
+      "destination": "/news/m-5395.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5395/",
+      "destination": "/news/m-5395.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5388",
+      "destination": "/news/m-5388.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5388/",
+      "destination": "/news/m-5388.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5284",
+      "destination": "/news/m-5284.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/5284/",
+      "destination": "/news/m-5284.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3783",
+      "destination": "/news/m-3783.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3783/",
+      "destination": "/news/m-3783.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3987",
+      "destination": "/news/m-3987.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3987/",
+      "destination": "/news/m-3987.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3984",
+      "destination": "/news/m-3984.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3984/",
+      "destination": "/news/m-3984.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4054",
+      "destination": "/news/m-4054.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4054/",
+      "destination": "/news/m-4054.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3978",
+      "destination": "/news/m-3978.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3978/",
+      "destination": "/news/m-3978.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4051",
+      "destination": "/news/m-4051.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4051/",
+      "destination": "/news/m-4051.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4147",
+      "destination": "/news/m-4147.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4147/",
+      "destination": "/news/m-4147.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3975",
+      "destination": "/news/m-3975.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3975/",
+      "destination": "/news/m-3975.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4222",
+      "destination": "/news/m-4222.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4222/",
+      "destination": "/news/m-4222.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4111",
+      "destination": "/news/m-4111.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4111/",
+      "destination": "/news/m-4111.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4283",
+      "destination": "/news/m-4283.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4283/",
+      "destination": "/news/m-4283.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3972",
+      "destination": "/news/m-3972.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3972/",
+      "destination": "/news/m-3972.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3969",
+      "destination": "/news/m-3969.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3969/",
+      "destination": "/news/m-3969.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3963",
+      "destination": "/news/m-3963.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3963/",
+      "destination": "/news/m-3963.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4219",
+      "destination": "/news/m-4219.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4219/",
+      "destination": "/news/m-4219.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3960",
+      "destination": "/news/m-3960.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3960/",
+      "destination": "/news/m-3960.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3957",
+      "destination": "/news/m-3957.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3957/",
+      "destination": "/news/m-3957.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3951",
+      "destination": "/news/m-3951.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3951/",
+      "destination": "/news/m-3951.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3945",
+      "destination": "/news/m-3945.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3945/",
+      "destination": "/news/m-3945.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4216",
+      "destination": "/news/m-4216.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4216/",
+      "destination": "/news/m-4216.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3942",
+      "destination": "/news/m-3942.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3942/",
+      "destination": "/news/m-3942.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4213",
+      "destination": "/news/m-4213.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4213/",
+      "destination": "/news/m-4213.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4138",
+      "destination": "/news/m-4138.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4138/",
+      "destination": "/news/m-4138.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4197",
+      "destination": "/news/m-4197.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4197/",
+      "destination": "/news/m-4197.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4021",
+      "destination": "/news/m-4021.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4021/",
+      "destination": "/news/m-4021.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4135",
+      "destination": "/news/m-4135.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4135/",
+      "destination": "/news/m-4135.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3936",
+      "destination": "/news/m-3936.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3936/",
+      "destination": "/news/m-3936.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4045",
+      "destination": "/news/m-4045.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4045/",
+      "destination": "/news/m-4045.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4093",
+      "destination": "/news/m-4093.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4093/",
+      "destination": "/news/m-4093.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4194",
+      "destination": "/news/m-4194.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4194/",
+      "destination": "/news/m-4194.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4191",
+      "destination": "/news/m-4191.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4191/",
+      "destination": "/news/m-4191.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4188",
+      "destination": "/news/m-4188.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4188/",
+      "destination": "/news/m-4188.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4172",
+      "destination": "/news/m-4172.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4172/",
+      "destination": "/news/m-4172.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4168",
+      "destination": "/news/m-4168.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4168/",
+      "destination": "/news/m-4168.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4165",
+      "destination": "/news/m-4165.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4165/",
+      "destination": "/news/m-4165.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4066",
+      "destination": "/news/m-4066.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4066/",
+      "destination": "/news/m-4066.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3924",
+      "destination": "/news/m-3924.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3924/",
+      "destination": "/news/m-3924.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3909",
+      "destination": "/news/m-3909.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3909/",
+      "destination": "/news/m-3909.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3903",
+      "destination": "/news/m-3903.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3903/",
+      "destination": "/news/m-3903.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3900",
+      "destination": "/news/m-3900.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3900/",
+      "destination": "/news/m-3900.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3887",
+      "destination": "/news/m-3887.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3887/",
+      "destination": "/news/m-3887.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3884",
+      "destination": "/news/m-3884.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3884/",
+      "destination": "/news/m-3884.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3881",
+      "destination": "/news/m-3881.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3881/",
+      "destination": "/news/m-3881.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4159",
+      "destination": "/news/m-4159.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4159/",
+      "destination": "/news/m-4159.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4123",
+      "destination": "/news/m-4123.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4123/",
+      "destination": "/news/m-4123.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4030",
+      "destination": "/news/m-4030.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4030/",
+      "destination": "/news/m-4030.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4090",
+      "destination": "/news/m-4090.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4090/",
+      "destination": "/news/m-4090.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4060",
+      "destination": "/news/m-4060.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4060/",
+      "destination": "/news/m-4060.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3875",
+      "destination": "/news/m-3875.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3875/",
+      "destination": "/news/m-3875.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4114",
+      "destination": "/news/m-4114.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4114/",
+      "destination": "/news/m-4114.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/6007",
+      "destination": "/news/a-6007.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/6007/",
+      "destination": "/news/a-6007.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5936",
+      "destination": "/news/a-5936.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5936/",
+      "destination": "/news/a-5936.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5910",
+      "destination": "/news/a-5910.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5910/",
+      "destination": "/news/a-5910.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5791",
+      "destination": "/news/a-5791.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5791/",
+      "destination": "/news/a-5791.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5681",
+      "destination": "/news/a-5681.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5681/",
+      "destination": "/news/a-5681.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5661",
+      "destination": "/news/a-5661.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5661/",
+      "destination": "/news/a-5661.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5402",
+      "destination": "/news/a-5402.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5402/",
+      "destination": "/news/a-5402.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5378",
+      "destination": "/news/a-5378.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5378/",
+      "destination": "/news/a-5378.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5349",
+      "destination": "/news/a-5349.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5349/",
+      "destination": "/news/a-5349.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5325",
+      "destination": "/news/a-5325.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5325/",
+      "destination": "/news/a-5325.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5311",
+      "destination": "/news/a-5311.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5311/",
+      "destination": "/news/a-5311.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3402",
+      "destination": "/news/m-3402.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3402/",
+      "destination": "/news/m-3402.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3417",
+      "destination": "/news/m-3417.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3417/",
+      "destination": "/news/m-3417.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3423",
+      "destination": "/news/m-3423.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3423/",
+      "destination": "/news/m-3423.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3450",
+      "destination": "/news/m-3450.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3450/",
+      "destination": "/news/m-3450.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3456",
+      "destination": "/news/m-3456.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3456/",
+      "destination": "/news/m-3456.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4069",
+      "destination": "/news/m-4069.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4069/",
+      "destination": "/news/m-4069.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4072",
+      "destination": "/news/m-4072.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4072/",
+      "destination": "/news/m-4072.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4295",
+      "destination": "/news/m-4295.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/4295/",
+      "destination": "/news/m-4295.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2612-account-lock",
+      "destination": "/news/m-g-2612-account-lock.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2612-account-lock/",
+      "destination": "/news/m-g-2612-account-lock.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3716",
+      "destination": "/news/m-3716.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3716/",
+      "destination": "/news/m-3716.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2002-pay-seting",
+      "destination": "/news/m-g-2002-pay-seting.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/g-2002-pay-seting/",
+      "destination": "/news/m-g-2002-pay-seting.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3580",
+      "destination": "/news/m-3580.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3580/",
+      "destination": "/news/m-3580.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3408",
+      "destination": "/news/m-3408.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/3408/",
+      "destination": "/news/m-3408.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual",
+      "destination": "/news.html#manual",
+      "permanent": true
+    },
+    {
+      "source": "/manual/",
+      "destination": "/news.html#manual",
+      "permanent": true
+    },
+    {
+      "source": "/manual/admin",
+      "destination": "/news.html#manual-admin",
+      "permanent": true
+    },
+    {
+      "source": "/manual/admin/",
+      "destination": "/news.html#manual-admin",
+      "permanent": true
+    },
+    {
+      "source": "/archive",
+      "destination": "/news.html#blog",
+      "permanent": true
+    },
+    {
+      "source": "/archive/",
+      "destination": "/news.html#blog",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy.html",
+      "permanent": true
+    }
+  ]
+}

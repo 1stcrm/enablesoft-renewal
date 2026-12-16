@@ -1,0 +1,6 @@
+.cache/
+.seed-backup/
+captures/
+.DS_Store
+.vercel
+.env*

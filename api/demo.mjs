@@ -1,0 +1,114 @@
+// 시연 신청 접수 — Vercel 서버리스 함수. POST /api/demo
+//   폼 입력 → 어시미 “외부 알림” 봇(#39) postback 으로 일감 하나(source landing:demo:<값>)
+//   env: ASSIMI_POSTBACK_TOKEN(필수 · Vercel 환경 변수) · ASSIMI_POSTBACK_URL(선택 · 기본은 아래 주소) · ALLOWED_ORIGINS(선택 · 쉼표)
+// 🔴 fail-closed: 열쇠가 없거나 이상하면 보내지 않고 실패로 돌려준다.
+// 🔴 개인정보(성함·연락처·이메일)는 postback data 에만 싣는다. 로그에는 이유 코드만.
+import { randomBytes } from 'node:crypto';
+
+const DEFAULT_URL = 'https://assimi.cofoundary.com/v1/bots/39/postback';
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+function postbackConfig(env) {
+  const token = (env.ASSIMI_POSTBACK_TOKEN ?? '').trim();
+  if (!token) return { ok: false, reason: 'off' };
+  if (!/^[\x21-\x7e]{16,512}$/.test(token)) return { ok: false, reason: 'bad_token' };
+  let url;
+  try { url = new URL((env.ASSIMI_POSTBACK_URL ?? '').trim() || DEFAULT_URL); } catch { return { ok: false, reason: 'bad_url' }; }
+  const httpsOk = url.protocol === 'https:' || (url.protocol === 'http:' && LOOPBACK.has(url.hostname));
+  if (!httpsOk || url.username || url.password || url.search || url.hash) return { ok: false, reason: 'bad_url' };
+  return { ok: true, cfg: { url, token } };
+}
+
+const clip = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').trim().slice(0, n) : '');
+
+/** 폼 본문 → 일감. 필수가 모자라면 null */
+function buildPostback(b, now = new Date()) {
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
+  const clinic = clip(b.hname, 100), name = clip(b.cname, 50), email = clip(b.cmail, 254);
+  const phone = clip(b.cphone, 30).replace(/[^0-9+-]/g, '');
+  const digits = phone.replace(/\D/g, '');
+  if (!clinic || !name || digits.length < 9 || digits.length > 15 || !clip(b.terms, 200)) return null;
+  const data = {
+    '병원': clinic, '담당자': name, '직책': clip(b.crole, 50), '연락처': phone,
+    '이메일': /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '',
+    '메모': clip(b.memo, 2000), '신청 경로': 'landing',
+    '신청 시각': now.toLocaleString('sv-SE', { timeZone: 'Asia/Seoul', hour12: false }).slice(0, 16),
+    '개인정보 동의': clip(b.terms, 200),
+  };
+  for (const k of Object.keys(data)) if (!data[k]) delete data[k];
+  return {
+    source: `landing:demo:${now.getTime()}-${randomBytes(4).toString('hex')}`,
+    title: Array.from(`${clinic} · 시연 신청`).slice(0, 200).join(''),
+    data,
+  };
+}
+
+/** 한 번 보낸다. 넘겨주기(3xx)는 따라가지 않는다(열쇠가 다른 곳으로 새지 않게). */
+async function sendPostback(cfg, body) {
+  try {
+    const res = await fetch(cfg.url, {
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
+      headers: { authorization: `Bearer ${cfg.token}`, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return { ok: true };
+    return { ok: false, code: `http_${res.status}`, retry: res.status >= 500 || res.status === 429 };
+  } catch { return { ok: false, code: 'network', retry: true }; }
+}
+
+async function deliver(cfg, body) {
+  let r;
+  for (let i = 0; i < 3; i++) {
+    r = await sendPostback(cfg, body);
+    if (r.ok || !r.retry) return r;
+    await new Promise((ok) => setTimeout(ok, 400 * (i + 1)));
+  }
+  return r;
+}
+
+// 허용 출처: 이 함수가 떠 있는 바로 그 도메인(Vercel 주소 · 나중에 붙일 자체 도메인 모두) + ALLOWED_ORIGINS.
+// Origin 이 없으면 Referer 로 본다. 둘 다 없으면 거절.
+function originAllowed(request, env) {
+  const h = request.headers;
+  let origin = h.get('origin') ?? '';
+  if (!origin || origin === 'null') { try { origin = new URL(h.get('referer') ?? '').origin; } catch { return false; } }
+  let host;
+  try { host = new URL(origin).host; } catch { return false; }
+  const own = [h.get('x-forwarded-host'), h.get('host')].filter(Boolean);
+  try { own.push(new URL(request.url).host); } catch { /* 상대 주소면 건너뛴다 */ }
+  if (own.includes(host)) return true;
+  return (env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean).includes(origin);
+}
+
+// 같은 IP 가 10분에 30건 넘게 보내면 막는다(도배 방지 · 함수 인스턴스마다 따로 세는 가벼운 장치)
+const hits = new Map();
+function take(ip, now = Date.now()) {
+  const list = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000);
+  if (list.length >= 30) { hits.set(ip, list); return false; }
+  list.push(now); hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return true;
+}
+
+const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+export async function POST(request) {
+  const env = process.env;
+  if (!originAllowed(request, env)) return json(403, { error: 'origin' });
+  const ip = (request.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+  if (!take(ip)) return json(429, { error: 'rate_limited' });
+
+  const raw = await request.text();
+  if (raw.length > 16 * 1024) return json(413, { error: 'too_large' });
+  let body;
+  try { body = JSON.parse(raw); } catch { return json(400, { error: 'bad_json' }); }
+  if (clip(body?.website, 50)) return json(200, { ok: true });   // 스팸 함정 칸: 받은 척만 한다
+  const pb = buildPostback(body);
+  if (!pb) return json(400, { error: 'invalid' });
+  const conf = postbackConfig(env);
+  if (!conf.ok) { console.error(`demo postback off: ${conf.reason}`); return json(503, { error: 'not_configured' }); }
+  const r = await deliver(conf.cfg, pb);
+  if (!r.ok) { console.error(`demo postback failed: ${r.code}`); return json(502, { error: 'upstream' }); }
+  console.log(`demo request ok ${pb.source}`);   // 개인정보는 찍지 않는다
+  return json(200, { ok: true });
+}
