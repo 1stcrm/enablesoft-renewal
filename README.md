@@ -7,6 +7,8 @@
 - 배포는 Vercel. `main`에 합치기 전까지 GitHub Pages가 옛 사이트를 계속 보여 준다. **도메인을 Vercel로 옮긴 뒤에** `main`에 합친다(먼저 합치면 Pages 화면이 깨진다).
 - 매뉴얼 · 글은 `src/news/posts.json`과 `src/news/titles.py`에서 고치고 `python3 build.py`로 다시 만든다. `site/`나 `legacy/manual/`을 직접 고치지 않는다.
 
+- 저장소 맨 위 `index.html` · `404.html` · `.nojekyll` 은 옛 GitHub Pages 주소(`1stcrm.github.io/enablesoft-renewal/…`)로 들어온 사람을 `enablesoft.co.kr`의 같은 자리로 넘긴다. 1stCRM 공지에 그 주소가 남아 있을 수 있으니 지우지 말 것. Vercel 배포(site/)와는 상관없다.
+
 ## 만들기
 ```
 python3 build.py      # site/ 생성 (Pillow 필요: pip install pillow)
