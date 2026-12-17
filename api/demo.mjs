@@ -1,11 +1,14 @@
 // 시연 신청 접수 — Vercel 서버리스 함수. POST /api/demo
 //   폼 입력 → 어시미 “외부 알림” 봇(#39) postback 으로 일감 하나(source landing:demo:<값>)
 //   env: ASSIMI_POSTBACK_TOKEN(필수 · Vercel 환경 변수) · ASSIMI_POSTBACK_URL(선택 · 기본은 아래 주소) · ALLOWED_ORIGINS(선택 · 쉼표)
+//   + 2026-12-17: 같은 신청을 구글 앱스 스크립트(구글 시트 기록 + 솔라피 카톡·이메일로 대표님 알림)에도 보낸다.
+//     env: APPS_SCRIPT_URL(선택 · 기본은 아래 주소, 'off' 면 안 보냄). 둘 중 한 곳만 받아도 신청은 성공으로 본다.
 // 🔴 fail-closed: 열쇠가 없거나 이상하면 보내지 않고 실패로 돌려준다.
 // 🔴 개인정보(성함·연락처·이메일)는 postback data 에만 싣는다. 로그에는 이유 코드만.
 import { randomBytes } from 'node:crypto';
 
 const DEFAULT_URL = 'https://assimi.cofoundary.com/v1/bots/39/postback';
+const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyyiWEqaI3Z4DQgRYALYDYLK2f8yr_CThOLk3g89akmOx0jlgwr7F9MDeShS8yCag_O/exec';
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 function postbackConfig(env) {
@@ -41,6 +44,30 @@ function buildPostback(b, now = new Date()) {
     title: Array.from(`${clinic} · 시연 신청`).slice(0, 200).join(''),
     data,
   };
+}
+
+/** 구글 앱스 스크립트로 보낼 폼 본문(옛 칸 이름 hos·nm·ph·ok·want + 새 칸 email·role·memo·src) */
+function buildSheetForm(b) {
+  const f = new URLSearchParams({
+    want: '시연 신청', hos: clip(b.hname, 60), nm: clip(b.cname, 30),
+    ph: clip(b.cphone, 30).replace(/\D/g, ''), ok: '1',
+    email: clip(b.cmail, 100), role: clip(b.crole, 50), memo: clip(b.memo, 2000), src: 'enablesoft.co.kr',
+  });
+  return f;
+}
+
+/** 앱스 스크립트로 한 번 보낸다. 구글은 접수 뒤 302로 넘기므로 302도 성공으로 본다(따라가지 않음). */
+async function sendSheet(env, form) {
+  const url = (env.APPS_SCRIPT_URL ?? '').trim() || DEFAULT_APPS_SCRIPT_URL;
+  if (url === 'off') return { ok: false, code: 'off' };
+  try {
+    const res = await fetch(url, {
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
+      headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form.toString(),
+    });
+    if (res.ok || res.status === 302 || res.status === 303) return { ok: true };
+    return { ok: false, code: `http_${res.status}` };
+  } catch { return { ok: false, code: 'network' }; }
 }
 
 /** 한 번 보낸다. 넘겨주기(3xx)는 따라가지 않는다(열쇠가 다른 곳으로 새지 않게). */
@@ -106,9 +133,15 @@ export async function POST(request) {
   const pb = buildPostback(body);
   if (!pb) return json(400, { error: 'invalid' });
   const conf = postbackConfig(env);
-  if (!conf.ok) { console.error(`demo postback off: ${conf.reason}`); return json(503, { error: 'not_configured' }); }
-  const r = await deliver(conf.cfg, pb);
-  if (!r.ok) { console.error(`demo postback failed: ${r.code}`); return json(502, { error: 'upstream' }); }
-  console.log(`demo request ok ${pb.source}`);   // 개인정보는 찍지 않는다
+  if (!conf.ok) console.error(`demo postback off: ${conf.reason}`);
+  // 어시미와 구글 시트(솔라피 알림)로 동시에 보낸다. 한쪽이 실패해도 다른 쪽이 받으면 성공.
+  const [r, s] = await Promise.all([
+    conf.ok ? deliver(conf.cfg, pb) : Promise.resolve({ ok: false, code: conf.reason }),
+    sendSheet(env, buildSheetForm(body)),
+  ]);
+  if (!r.ok) console.error(`demo postback failed: ${r.code}`);
+  if (!s.ok) console.error(`demo sheet failed: ${s.code}`);
+  if (!r.ok && !s.ok) return json(!conf.ok && s.code === 'off' ? 503 : 502, { error: !conf.ok && s.code === 'off' ? 'not_configured' : 'upstream' });
+  console.log(`demo request ok ${pb.source} assimi=${r.ok} sheet=${s.ok}`);   // 개인정보는 찍지 않는다
   return json(200, { ok: true });
 }
