@@ -37,7 +37,7 @@ h1{font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.03em}
 .done .perks{text-align:left;max-width:560px;margin:20px auto 0}
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .svc .opt{padding:14px 16px}
-.svc .opt b::after{content:'2달 무료';display:inline-block;white-space:nowrap;margin-left:8px;font-size:12px;font-weight:500;color:var(--brand);background:var(--brand-s);padding:2px 7px;border-radius:5px;vertical-align:2px}
+
 .q{display:flex;align-items:baseline;gap:10px;font-size:19px;font-weight:700}
 .q .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;display:grid;place-items:center;transform:translateY(-2px)}
 .q small{font-size:14px;color:var(--t3);font-weight:400}
@@ -166,12 +166,11 @@ th{background:var(--bg);color:var(--t2);font-weight:500;position:sticky;top:0}
 </head>
 <body>
 <div class="wrap">
-  <header><a class="crm" href="/" aria-label="firstCRM 홈페이지로 가기"><img src="/brand/wordmark-primary.svg" alt="" width="125" height="30"></a><span class="tag">세미나 신청</span></header>
+  <header><a class="crm" href="/" aria-label="firstCRM 홈페이지로 가기"><img src="/brand/wordmark-primary.svg" alt="" width="125" height="30"></a></header>
 
   <div class="intro">
     <h1>우리 병원 홈페이지 상담 신청</h1>
     <p class="lead"><x-s>아는 만큼만 적어 주세요.</x-s> <x-s>담당자가 확인하고 전화드려요.</x-s></p>
-    <div class="perks" id="perks"></div>
   </div>
 
   <form id="f" novalidate></form>
@@ -267,8 +266,6 @@ const f = $('#f');
 f.innerHTML = SECTIONS.filter(k => SEC[k] && !(k === 'samples' && SECTIONS.includes('plan'))).map(k => `<section class="card" data-sec="${k}">${SEC[k]()}</section>`).join('')
   + `<div class="submit"><p class="pick" id="pick"></p><button class="btn" type="submit" id="go">상담 신청하기</button></div>`;
 $$('.q .n').forEach((n, i) => n.textContent = i + 1);
-const perksHtml = `<p class="k">상담 신청 혜택 · 세미나에서 이번에 신청하신 분만</p><ul>${PERKS.map(p => `<li>${nb(p.t)}</li>`).join('')}</ul>`;
-$('#perks').innerHTML = perksHtml;
 
 /* 칸끼리 이어진 것들 */
 const fd = () => new FormData(f);
@@ -361,13 +358,12 @@ f.addEventListener('submit', async e => {
   $('#go').disabled = false; $('#go').textContent = '상담 신청하기';
 
   $('#sum').innerHTML = FIELDS.filter(([k]) => !['at', 'via', 'terms'].includes(k) && rec[k]).map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(rec[k])}</dd></div>`).join('');
-  $('#sum').insertAdjacentHTML('afterend', `<div class="perks">${perksHtml}</div>`);
   document.body.classList.add('is-done'); scrollTo(0, 0);
   let n = RESET_SEC; const tick = () => { $('#cnt').textContent = `${n}초 뒤 처음 화면으로 돌아가요`; if (n-- <= 0) reset(); else timer = setTimeout(tick, 1000); };
   tick();
 });
 function reset() {
-  clearTimeout(timer); f.reset(); dropDraft(); $$('.done .perks').forEach(x => x.remove());
+  clearTimeout(timer); f.reset(); dropDraft();
   sync(); $('#pick').textContent = '';
   document.body.classList.remove('is-done'); scrollTo(0, 0);
 }
