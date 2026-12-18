@@ -63,7 +63,7 @@ def header(R, cur):
   <div class="mega simple">{rm}</div></li>
  <li><a href="{R}pricing.html"{ac("pricing")}>요금 · 도입</a></li>
  <li><a href="{R}news.html"{ac("news")}>제품소식</a></li>
- <li><a href="/studio/">퍼스트 스튜디오</a></li>
+ <li><a href="/studio/">1stSTUDIO</a></li>
 </ul></nav>
 <div class="right"><a class="kakao" href="{KAKAO}" target="_blank" rel="noopener" aria-label="카카오톡 채널로 문의" title="카카오톡 채널로 문의">{KAKAO_ICO}</a><a class="btn btn-navy btn-sm" href="{R}demo.html">시연 신청</a>
 <button class="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span></button></div>
@@ -71,7 +71,7 @@ def header(R, cur):
 <div class="drawer" aria-label="모바일 메뉴">
  <a href="{R}product/front.html">주요 기능</a>{dg}
  <a href="{R}roles/director.html">직무별 활용</a>{dr}
- <a href="{R}pricing.html">요금 · 도입</a><a href="{R}news.html">제품소식</a><a href="/studio/">퍼스트 스튜디오</a>
+ <a href="{R}pricing.html">요금 · 도입</a><a href="{R}news.html">제품소식</a><a href="/studio/">1stSTUDIO</a>
  <a class="kakao-row" href="{KAKAO}" target="_blank" rel="noopener">{KAKAO_ICO} 카카오톡으로 문의</a>
  <a class="btn btn-navy" href="{R}demo.html">시연 신청</a>
 </div>'''
