@@ -355,7 +355,7 @@
   "kind": "manual",
   "date": "2016-10-18",
   "src": "https://enablesoft.co.kr/manual/3975/",
-  "body": "<p>고객 정보를 입력하는 경우는  2가지 상황이 가능합니다.</p>\n<p>대부분의 경우 예약을 하고 오는 경우가 대 부분일 것이고,</p>\n<p>일부 지나가다 오는 경우도 있을 것입니다.   2가지 상황별 처리 과정을 알아 봅니다.</p>\n<p><strong><span>1.  고객이 예약을 하고 오는 경우</span></strong></p>\n<p>이 경우에는 예약 목록에서 해당 고객을 선택 한 다음 고객정보(고객) 메뉴를 연 다음 테블릿PC를 전달하시면 됩니다.</p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-1.png\" alt=\"2016-10-18-8-56-47\" loading=\"lazy\"></a></p>\n<p>고객 생성 메뉴로 이동한 다음, 테블릿 PC를 고객에서 작성 하도록 안내 합니다.</p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-2.png\" alt=\"9-27-07\" loading=\"lazy\"></a></p>\n<p><img src=\"@@IMG@@m-3975-3.png\" alt=\"2016-10-18-8-57-04\" loading=\"lazy\"></p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-4.png\" alt=\"9-22-57\" loading=\"lazy\"></a></p>\n<p>고객 정보를 등록 하시겠습니까? 예를 누르면, 화면이 잠기게 됩니다.</p>\n<p>고객이 테블릿 PC로 다른 부분 접근을 차단하기 위한 기능 입니다.</p>\n<p>테블릿 PC를 돌려 받은 다음, 패스워드를 입력하고, 계속 업무 진행 하시면 됩니다.</p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-5.png\" alt=\"9-22-50\" loading=\"lazy\"></a></p>\n<p>아래 동영상 참고 바랍니다.</p>\n<p>@@VM:189612563@@</p>\n<p><span><strong>2.   고객이 예약없이 오는 경우</strong></span></p>\n<p>이 경우에는 새로 고객을 생성하면서 고객 정보를 입력하면 됩니다.</p>\n<p>이후 과정은 위 내용과 같습니다.</p>\n<p><img src=\"@@IMG@@m-3975-6.png\" alt=\"2016-10-18-8-56-56\" loading=\"lazy\"></p>\n<p>아래 동영상 참고 바랍니다.</p>\n<p>@@VM:189612705@@</p>\n<p>"
+  "body": "<p>고객 정보를 입력하는 경우는  2가지 상황이 가능합니다.</p>\n<p>대부분의 경우 예약을 하고 오는 경우가 대 부분일 것이고,</p>\n<p>일부 지나가다 오는 경우도 있을 것입니다.   2가지 상황별 처리 과정을 알아 봅니다.</p>\n<p><strong><span>1.  고객이 예약을 하고 오는 경우</span></strong></p>\n<p>이 경우에는 예약 목록에서 해당 고객을 선택 한 다음 고객정보(고객) 메뉴를 연 다음 테블릿PC를 전달하시면 됩니다.</p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-1.png\" alt=\"2016-10-18-8-56-47\" loading=\"lazy\"></a></p>\n<p>고객 생성 메뉴로 이동한 다음, 테블릿 PC를 고객에서 작성 하도록 안내 합니다.</p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-2.png\" alt=\"9-27-07\" loading=\"lazy\"></a></p>\n<p><img src=\"@@IMG@@m-3975-3.png\" alt=\"2016-10-18-8-57-04\" loading=\"lazy\"></p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-4.png\" alt=\"9-22-57\" loading=\"lazy\"></a></p>\n<p>고객 정보를 등록 하시겠습니까? 예를 누르면, 화면이 잠기게 됩니다.</p>\n<p>고객이 테블릿 PC로 다른 부분 접근을 차단하기 위한 기능 입니다.</p>\n<p>테블릿 PC를 돌려 받은 다음, 패스워드를 입력하고, 계속 업무 진행 하시면 됩니다.</p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-3975-5.png\" alt=\"9-22-50\" loading=\"lazy\"></a></p>\n<p>아래 동영상 참고 바랍니다.</p>\n<p>@@YT:Raf8ByguKJo@@</p>\n<p><span><strong>2.   고객이 예약없이 오는 경우</strong></span></p>\n<p>이 경우에는 새로 고객을 생성하면서 고객 정보를 입력하면 됩니다.</p>\n<p>이후 과정은 위 내용과 같습니다.</p>\n<p><img src=\"@@IMG@@m-3975-6.png\" alt=\"2016-10-18-8-56-56\" loading=\"lazy\"></p>\n<p>아래 동영상 참고 바랍니다.</p>\n<p>@@YT:SPxLTf3vVMY@@</p>\n<p>"
  },
  {
   "slug": "m-4222",
@@ -502,7 +502,7 @@
   "kind": "manual",
   "date": "2015-05-25",
   "src": "https://enablesoft.co.kr/manual/4093/",
-  "body": "<p>@@VM:128363836@@</p>\n<p><span>Click to call 기능을 사용하기 위해서는, 아래 그럼처럼  환경설정 &#8211; 전화관리 메뉴에서 아래 빨간색 박스 안에 &#8220;등록 전화번호 현황&#8221;중에서 자기 책상위의 전화번호를 저장해줘야 합니다.</span></p>\n<p><span>이 번호는 아이디별로 저장이 되기 때문에 데스크에 2대의 PC를 사용하는 경우에는 데스크 각각 아이디가 달라야 합니다.</span></p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-4093-1.png\" alt=\"2015-06-29 12.58.34\" loading=\"lazy\"></a></p>"
+  "body": "<p>@@YT:stS3qoEL6L0@@</p>\n<p><span>Click to call 기능을 사용하기 위해서는, 아래 그럼처럼  환경설정 &#8211; 전화관리 메뉴에서 아래 빨간색 박스 안에 &#8220;등록 전화번호 현황&#8221;중에서 자기 책상위의 전화번호를 저장해줘야 합니다.</span></p>\n<p><span>이 번호는 아이디별로 저장이 되기 때문에 데스크에 2대의 PC를 사용하는 경우에는 데스크 각각 아이디가 달라야 합니다.</span></p>\n<p><a target=\"_blank\" rel=\"noopener\"><img src=\"@@IMG@@m-4093-1.png\" alt=\"2015-06-29 12.58.34\" loading=\"lazy\"></a></p>"
  },
  {
   "slug": "m-4194",
@@ -1197,7 +1197,7 @@
   "kind": "manual",
   "date": "2016-01-01",
   "src": "https://enablesoft.co.kr/manual/3408/",
-  "body": "<div>\n<p>세무법인 진명의 병원 전담 관리 세무사 정오현 이사님 ( 010-9688-0617) 으로 부터 세무조사를 어떻게 하면, 대응 할 수 있을지?</p>\n<p>최근 성형외과 조사 대상 선정방법과 대응 방법에 대하여 현실감 있는 설명이 있었습니다.</p>\n\n<p><iframe src=\"https://player.vimeo.com/video/128285560?title=0&amp;byline=0&amp;portrait=0\" width=\"1208\" height=\"680\" frameborder=\"0\" data-mce-fragment=\"1\"></iframe></p>\n\n\n\n<p>이어 김수연 부장님의 스템을 위한 병원 마케팅 강의가 있었습니다.</p>\n\n<p><iframe src=\"https://player.vimeo.com/video/128283226?title=0&amp;byline=0&amp;portrait=0\" width=\"1208\" height=\"680\" frameborder=\"0\" data-mce-fragment=\"1\"></iframe></p>\n</div>",
+  "body": "<div>\n<p>세무법인 진명의 병원 전담 관리 세무사 정오현 이사님 ( 010-9688-0617) 으로 부터 세무조사를 어떻게 하면, 대응 할 수 있을지?</p>\n<p>최근 성형외과 조사 대상 선정방법과 대응 방법에 대하여 현실감 있는 설명이 있었습니다.</p>\n\n<p>@@YT:ErutJVEMb4g@@</p>\n\n\n\n<p>이어 김수연 부장님의 스템을 위한 병원 마케팅 강의가 있었습니다.</p>\n\n<p>@@YT:kDRmSrx2j_Y@@</p>\n</div>",
   "aud": "admin"
  },
  {
