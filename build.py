@@ -85,7 +85,7 @@ def footer(R):
  <div><h4>제품</h4><ul>{p}</ul></div>
  <div><h4>직무별</h4><ul>{r}</ul></div>
  <div><h4>시작하기</h4><ul><li><a href="{R}pricing.html">요금 · 도입</a></li><li><a href="{R}news.html">제품소식</a></li><li><a href="{R}demo.html">시연 신청</a></li></ul></div>
- <div><h4>연동서비스</h4><ul><li><a href="/studio/">firstStudio</a></li></ul></div>
+ <div><h4>연동서비스</h4><ul><li><a href="/studio/">1stSTUDIO</a></li></ul></div>
 </div>
 <div class="bot"><div>(주)인에이블소프트 · 사업자등록번호 613-88-00648 · 서울 강남구 테헤란로4길 15 메가시티오피스텔 1310호 · 대표전화 {TEL}<br>정보보호최고책임자 송철수(대표이사) · <a href="mailto:support@enablesoft.co.kr">support@enablesoft.co.kr</a></div>
 <div><a href="{R}privacy.html">개인정보 처리방침</a></div></div>
