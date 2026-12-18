@@ -26,7 +26,14 @@ const clip = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000B-
 
 // 2026-12-18: /studio/seminar/ 신청서(via:'studio')도 여기로 받는다. 더 받는 칸(등급·서비스·사진·1stCRM 아이디)은 메모 앞에 붙인다.
 const isStudio = (b) => b?.via === 'studio';
-const label = (b) => (isStudio(b) ? '스튜디오 신청' : '시연 신청');
+const label = (b) => (isStudio(b) ? '1stSTUDIO 상담 신청' : '시연 신청');
+// 카톡 알림에는 메모가 안 나오므로, 고른 등급 · 서비스를 「신청 내용」에 짧게 붙인다(60자까지)
+function wantOf(b) {
+  if (!isStudio(b)) return label(b);
+  const grade = clip(b.grade, 20), svc = clip(b.svc, 200);
+  const picks = [['앤서미', '앤서미'], ['문자', '문자'], ['콘텐츠', '콘텐츠']].filter(([k]) => svc.includes(k)).map(([, v]) => v).join('+');
+  return [label(b), grade.startsWith('아직') ? '등급 미정' : grade, picks].filter(Boolean).join(' · ').slice(0, 60);
+}
 function memoOf(b) {
   const extra = isStudio(b) ? [['관심 등급', b.grade], ['관심 서비스', b.svc], ['사진 사용', b.photo], ['1stCRM 아이디', b.crmId]]
     .map(([k, v]) => [k, clip(v, 200)]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`) : [];
@@ -58,7 +65,7 @@ function buildPostback(b, now = new Date()) {
 /** 구글 앱스 스크립트로 보낼 폼 본문(옛 칸 이름 hos·nm·ph·ok·want + 새 칸 email·role·memo·src) */
 function buildSheetForm(b) {
   const f = new URLSearchParams({
-    want: label(b), hos: clip(b.hname, 60), nm: clip(b.cname, 30),
+    want: wantOf(b), hos: clip(b.hname, 60), nm: clip(b.cname, 30),
     ph: clip(b.cphone, 30).replace(/\D/g, ''), ok: '1',
     email: clip(b.cmail, 100), role: clip(b.crole, 50), memo: memoOf(b), src: isStudio(b) ? 'enablesoft.co.kr/studio' : 'enablesoft.co.kr',
   });

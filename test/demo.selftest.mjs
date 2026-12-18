@@ -53,7 +53,7 @@ assert.equal(sheetGot.get('ok'), '1'); assert.equal(sheetGot.get('want'), '시�
 assert.equal(sheetGot.get('role'), '대표원장'); assert.equal(sheetGot.get('memo'), '연락 가능 시간: 오전');
 assert.equal(sheetGot.get('src'), 'enablesoft.co.kr');
 r = await post({ ...form, via: 'studio', grade: '스탠다드', svc: '앤서미(상담봇), 문자 자동화', photo: '모두 써도 돼요', crmId: 'first_admin' }); assert.equal(r.status, 200);
-assert.equal(sheetGot.get('want'), '스튜디오 신청'); assert.equal(sheetGot.get('src'), 'enablesoft.co.kr/studio');
+assert.equal(sheetGot.get('want'), '1stSTUDIO 상담 신청 · 스탠다드 · 앤서미+문자'); assert.equal(sheetGot.get('src'), 'enablesoft.co.kr/studio');
 assert.equal(sheetGot.get('memo'), '관심 등급: 스탠다드\n관심 서비스: 앤서미(상담봇), 문자 자동화\n사진 사용: 모두 써도 돼요\n1stCRM 아이디: first_admin\n연락 가능 시간: 오전');
 sheetMode = 500; r = await post(form); assert.equal(r.status, 502, '둘 다 실패면 실패');
 process.env.APPS_SCRIPT_URL = 'off';
