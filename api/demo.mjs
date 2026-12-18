@@ -24,6 +24,15 @@ function postbackConfig(env) {
 
 const clip = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').trim().slice(0, n) : '');
 
+// 2026-12-18: /studio/seminar/ 신청서(via:'studio')도 여기로 받는다. 더 받는 칸(등급·서비스·사진·1stCRM 아이디)은 메모 앞에 붙인다.
+const isStudio = (b) => b?.via === 'studio';
+const label = (b) => (isStudio(b) ? '스튜디오 신청' : '시연 신청');
+function memoOf(b) {
+  const extra = isStudio(b) ? [['관심 등급', b.grade], ['관심 서비스', b.svc], ['사진 사용', b.photo], ['1stCRM 아이디', b.crmId]]
+    .map(([k, v]) => [k, clip(v, 200)]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`) : [];
+  return [...extra, clip(b.memo, 2000)].filter(Boolean).join('\n').slice(0, 2000);
+}
+
 /** 폼 본문 → 일감. 필수가 모자라면 null */
 function buildPostback(b, now = new Date()) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
@@ -34,14 +43,14 @@ function buildPostback(b, now = new Date()) {
   const data = {
     '병원': clinic, '담당자': name, '직책': clip(b.crole, 50), '연락처': phone,
     '이메일': /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '',
-    '메모': clip(b.memo, 2000), '신청 경로': 'landing',
+    '메모': memoOf(b), '신청 경로': isStudio(b) ? 'studio' : 'landing',
     '신청 시각': now.toLocaleString('sv-SE', { timeZone: 'Asia/Seoul', hour12: false }).slice(0, 16),
     '개인정보 동의': clip(b.terms, 200),
   };
   for (const k of Object.keys(data)) if (!data[k]) delete data[k];
   return {
     source: `landing:demo:${now.getTime()}-${randomBytes(4).toString('hex')}`,
-    title: Array.from(`${clinic} · 시연 신청`).slice(0, 200).join(''),
+    title: Array.from(`${clinic} · ${label(b)}`).slice(0, 200).join(''),
     data,
   };
 }
@@ -49,9 +58,9 @@ function buildPostback(b, now = new Date()) {
 /** 구글 앱스 스크립트로 보낼 폼 본문(옛 칸 이름 hos·nm·ph·ok·want + 새 칸 email·role·memo·src) */
 function buildSheetForm(b) {
   const f = new URLSearchParams({
-    want: '시연 신청', hos: clip(b.hname, 60), nm: clip(b.cname, 30),
+    want: label(b), hos: clip(b.hname, 60), nm: clip(b.cname, 30),
     ph: clip(b.cphone, 30).replace(/\D/g, ''), ok: '1',
-    email: clip(b.cmail, 100), role: clip(b.crole, 50), memo: clip(b.memo, 2000), src: 'enablesoft.co.kr',
+    email: clip(b.cmail, 100), role: clip(b.crole, 50), memo: memoOf(b), src: isStudio(b) ? 'enablesoft.co.kr/studio' : 'enablesoft.co.kr',
   });
   return f;
 }

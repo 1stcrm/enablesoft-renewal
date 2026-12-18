@@ -1212,5 +1212,11 @@
       "destination": "/privacy.html",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/studio/templates/:path*",
+      "destination": "https://studio.1stcrm.co.kr/templates/:path*"
+    }
   ]
 }
