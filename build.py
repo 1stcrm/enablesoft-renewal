@@ -543,7 +543,7 @@ def home():
  </div>
 </section>
 
-<section class="sec ai-sec">
+<section class="sec ai-sec" id="ai">
  <div class="wrap">
   <div class="head rv"><div class="kicker">AI · 2027년 1월 중순 적용 예정</div><span class="soon">2027년 1월 중순 적용 예정</span><h2 class="h2">진료 시간 밖의 일도,<br>AI가 이어받습니다.</h2><p class="lede">AI가 멈추지 않고 콘텐츠를 만들어 사람들을 모으고, 상담사가 없는 시간에도 상담 AI가 신규 환자를 받습니다.<br class="pcbr"> 받은 상담 내역과 예약 일정은 바로 firstCRM에 들어옵니다.</p></div>
   <div class="ai-cards ai-bento rv">
