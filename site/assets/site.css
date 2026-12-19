@@ -1885,3 +1885,5 @@ main{counter-reset:fsec}
 .np-b .lk .note{background:#EEF6FF;border-radius:10px;padding:16px 22px;margin:12px 0;font-size:16.5px;line-height:1.7}
 .np-b .lk .lk-foot{color:#2E8FFF;font-size:16px;line-height:1.7;margin-top:30px}
 @media(max-width:640px){.np-b .lk h2{font-size:18px}.np-b .lk .lk-tag{display:none}.np-b .lk .box{border-width:2px}}
+/* AI 제목 옆 「소개 영상 보기」 */
+.ai-hrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px}.ai-vid{flex:none;margin-bottom:4px}.ai-vid svg{color:var(--blue)}
