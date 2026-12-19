@@ -75,6 +75,7 @@
         if (!r.ok) throw new Error(r.status);
         const m = modal('<div class="dm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="h3">시연 신청이 완료되었습니다</h2><p>영업일 기준 3일 이내에<br>남겨 주신 연락처로 연락드리겠습니다.</p>');
         m.dataset.done = '1'; f.reset();
+        if (window.trackLead) trackLead('시연 신청');   // 방문 분석(track.js): 신청 종류만 보낸다
       } catch (err) {
         modal('<h2 class="h3">접수에 실패했어요</h2><p>잠시 후 다시 시도하시거나<br>대표전화 02-511-7223 · 카카오톡으로 문의해 주세요.</p>');
       } finally { btn.disabled = false; btn.innerHTML = label; }

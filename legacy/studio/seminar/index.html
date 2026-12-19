@@ -5,6 +5,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <meta charset="utf-8">
+<script src="/track.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>1stSTUDIO 홈페이지 상담 신청</title>
 <meta name="robots" content="noindex">
@@ -354,6 +355,7 @@ f.addEventListener('submit', async e => {
     $('#pick').innerHTML = '<span class="e">신청을 보내지 못했어요. 잠시 후 다시 눌러 주세요.</span>';
     return;
   }
+  if (window.trackLead) trackLead('1stSTUDIO 상담 신청');   // 방문 분석(track.js): 신청 종류만 보낸다
   const list = load(); list.push(rec); save(list); dropDraft();
   $('#go').disabled = false; $('#go').textContent = '상담 신청하기';
 

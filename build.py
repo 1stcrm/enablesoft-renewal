@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """firstCRM 사이트 시안 — 정적 페이지 생성기.  python3 -I build.py  →  site/"""
 import time
 VER = str(int(time.time()))
+TRACK = '<script src="/track.js" defer></script>'   # 방문 분석(구글 애널리틱스 · 메타 픽셀). 번호는 legacy/track.js
+NAVER = '<meta name="naver-site-verification" content="7d231cd9fd785ab5529d4d98385677f67e34e7ab">'   # 네이버 서치어드바이저 소유 확인, 지우지 말 것
 import os, shutil, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -154,7 +157,7 @@ def page(path, title, desc, cur, body):
 <title>{title}</title><meta name="description" content="{desc}">
 {meta}
 <link rel="icon" href="{R}brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="{R}brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{R}brand/apple-touch-icon.png">
-<link rel="stylesheet" href="{R}assets/site.css?v={VER}"></head>
+<link rel="stylesheet" href="{R}assets/site.css?v={VER}">{NAVER if path == "index.html" else ""}{TRACK}</head>
 <body>{header(R, cur)}<main>{body.replace("{R}", R)}</main>{footer(R)}
 <script src="{R}assets/site.js?v={VER}"></script></body></html>'''
     html = blue_periods(html)
