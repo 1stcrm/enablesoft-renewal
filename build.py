@@ -86,34 +86,6 @@ AI_LEAD = r'''<section class="sec dark on-dark lp-hero" id="ansermi"><div class=
 </script>
 '''
 
-# 첫 화면 · 문자 큐레이션 광고 도착 자리(#sms). 앤서미 자리(#ansermi) 바로 아래, AI 부분(#ai) 앞. 틀은 앤서미 자리와 같은 것을 쓴다 (2026-12-22)
-SMS_LEAD = r'''<section class="sec dark on-dark lp-hero" id="sms"><div class="wrap"><div class="row">
- <div class="rv">
-  <span class="soon">AI 문자 큐레이션 · 2027년 1월 중순 적용 예정</span>
-  <h2 class="h2">모든 환자에게<br>똑같은 문자를 보내고 있나요?</h2>
-  <p class="lede">휴가 일정이 고민이던 분, 경과 확인을 앞둔 분, 보습법을 물어보신 분. 퍼스트CRM이 차트 기록을 보고 누구에게, 언제, 어떤 문자를 보낼지 제안합니다.</p>
-  <div class="cta"><a class="btn btn-blue" href="{R}demo.html">시연 신청 <svg class="arr" width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a><a class="btn btn-line" href="tel:025117223">02-511-7223</a></div>
-  <p class="note">병원 환경을 듣고, 실제 화면으로 보여 드립니다.</p>
- </div>
- <div class="lp-chat rv"><div class="ai-g lp-sms" role="img" aria-label="환자 세 분의 차트 기록에 맞춰 AI가 서로 다른 문자를 제안하는 예시">
-<div class="chat-top"><span>AI 문자 제안 · 오늘 3명</span><span>승인 전</span></div>
-<div class="ls-r"><b>지우 님</b><small>차트 · 휴가 일정이 고민</small><p>휴가 일정 잡히셨어요?</p><em>오늘 오후 5시</em></div>
-<div class="ls-r"><b>서연 님</b><small>차트 · 이번 주 경과 확인</small><p>이번 주 경과 확인, 어느 날이 편하세요?</p><em>월요일 오전 10시</em></div>
-<div class="ls-r"><b>민지 님</b><small>차트 · 보습법 문의</small><p>알려 드린 보습법, 해 보시니 어떠셨어요?</p><em>내일 낮 12시</em></div>
-<div class="chat-progress"><span class="ok">✓ 세 분 모두 수신 동의</span><small>가상 예시</small></div></div></div>
-</div></div></section>
-
-<section class="sec paper lp-vid lp-b"><div class="wrap"><div class="row">
- <div class="frame rv"><iframe src="https://www.youtube-nocookie.com/embed/7ieCaV_TweQ?rel=0&playsinline=1" title="AI 문자 큐레이션 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
- <div class="rv"><div class="kicker">이렇게 챙깁니다</div><h2 class="h2">차트 기록에서<br>문자 한 통까지<span class="dot">.</span></h2>
-  <ol class="lp-flow">
-   <li><div><b>차트 기록을 봅니다</b><p>상담 때 나눈 이야기와 다음 방문 시기를 보고, 지금 연락드릴 분을 찾습니다.</p></div></li>
-   <li><div><b>AI가 문자를 제안합니다</b><p>받을 분과 보낼 시각, 그분께 맞는 문구를 초안으로 준비합니다.</p></div></li>
-   <li><div><b>확인하고 승인하면 나갑니다</b><p>AI가 마음대로 보내지 않습니다. 실장님이 승인한 문자만, 수신에 동의한 환자에게 나갑니다.</p></div></li>
-  </ol></div>
-</div></div></section>
-'''
-
 def header(R, cur):
     ac = lambda k: ' aria-current="page"' if cur == k else ''
     gm = "".join(f'<a href="{R}product/{g}.html"><b>{n}</b><span>{d}</span></a>' for g,n,d,_ in GROUPS)
@@ -610,7 +582,6 @@ def home():
 </section>
 
 {AI_LEAD}
-{SMS_LEAD}
 <section class="sec ai-sec" id="ai">
  <div class="wrap">
   <div class="head rv"><div class="kicker">AI · 2027년 1월 중순 적용 예정</div><span class="soon">2027년 1월 중순 적용 예정</span><div class="ai-hrow"><h2 class="h2">1년 365일, 24시간<br>AI가 상담합니다.</h2><a class="btn btn-line btn-sm ai-vid" href="https://www.youtube.com/shorts/HJnUVubNYdg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>소개 영상 보기</a></div><p class="lede">AI가 멈추지 않고 콘텐츠를 만들어 사람들을 모으고, 바쁜 진료 시간에도, 모두 퇴근한 밤과 주말에도 상담 AI가 신규 환자를 받습니다.<br class="pcbr"> 받은 상담 내역과 예약 일정은 바로 firstCRM에 들어옵니다.</p></div>
