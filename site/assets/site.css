@@ -1916,3 +1916,4 @@ main{counter-reset:fsec}
 .lp-sms .ls-r b{color:var(--ink);font-size:14.5px}.lp-sms .ls-r small{color:#64748b;font-size:12px;text-align:right}
 .lp-sms .ls-r p{grid-column:1/-1;color:var(--ink);word-break:keep-all}.lp-sms .ls-r em{grid-column:1/-1;font-style:normal;font-size:12px;font-weight:700;color:#1B64DA}
 .lp-sms .chat-progress>.ok{width:auto;height:auto;background:#E6F7F2;border-radius:999px;white-space:nowrap}
+.ai-qsec .ai-quote{margin-top:0}

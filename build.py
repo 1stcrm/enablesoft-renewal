@@ -86,7 +86,7 @@ AI_LEAD = r'''<section class="sec dark on-dark lp-hero" id="ansermi"><div class=
 </script>
 '''
 
-# 첫 화면 · 문자 큐레이션 광고 도착 자리(#sms). 앤서미 자리(#ansermi) 바로 아래, AI 부분(#ai) 앞. 틀은 앤서미 자리와 같은 것을 쓴다 (2026-12-22)
+# 첫 화면 · 문자 큐레이션 광고 도착 자리(#sms). AI 부분(#ai) 카드 4개 아래, 「AI를 CRM 옆에 붙이지 않고」 위(대표님 지시로 옮김). 틀은 앤서미 자리와 같은 것을 쓴다 (2026-12-22)
 SMS_LEAD = r'''<section class="sec dark on-dark lp-hero" id="sms"><div class="wrap"><div class="row">
  <div class="rv">
   <span class="soon">AI 문자 큐레이션 · 2027년 1월 중순 적용 예정</span>
@@ -610,7 +610,6 @@ def home():
 </section>
 
 {AI_LEAD}
-{SMS_LEAD}
 <section class="sec ai-sec" id="ai">
  <div class="wrap">
   <div class="head rv"><div class="kicker">AI · 2027년 1월 중순 적용 예정</div><span class="soon">2027년 1월 중순 적용 예정</span><div class="ai-hrow"><h2 class="h2">1년 365일, 24시간<br>AI가 상담합니다.</h2><a class="btn btn-line btn-sm ai-vid" href="https://www.youtube.com/shorts/HJnUVubNYdg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>소개 영상 보기</a></div><p class="lede">AI가 멈추지 않고 콘텐츠를 만들어 사람들을 모으고, 바쁜 진료 시간에도, 모두 퇴근한 밤과 주말에도 상담 AI가 신규 환자를 받습니다.<br class="pcbr"> 받은 상담 내역과 예약 일정은 바로 firstCRM에 들어옵니다.</p></div>
@@ -639,6 +638,12 @@ def home():
     <ul><li>비슷한 병원보다 낮은 구간을 순위로</li><li>그 고객에게 보낼 문자 초안을 AI가 작성</li><li>받은 뒤 30일 안 예약 · 내원까지 집계</li></ul><span class="go">문자 기능 자세히 {ARR}</span></a>
    </div>
   </div>
+ </div>
+</section>
+
+{SMS_LEAD}
+<section class="sec ai-sec ai-qsec">
+ <div class="wrap">
   <div class="ai-quote rv"><div class="aq-t"><b>AI를 CRM 옆에 붙이지 않고,<br>CRM 안에 넣습니다.</b><p>환자 정보를 다른 회사로 옮기지 않고, firstCRM 안에서 AI가 일합니다.</p><span class="by">1stCRM, AI powered by Cofoundary</span></div><div class="aq-b"><a class="btn aq-w" href="{{R}}demo.html">시연에서 먼저 보기</a><a class="btn btn-blue" href="/studio/">1stSTUDIO에서 AI 연동하기 {ARR}</a></div></div>
  </div>
 </section>
