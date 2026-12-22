@@ -51,6 +51,41 @@ GROUPS = [
 KAKAO = "https://pf.kakao.com/_pxkjaC"
 KAKAO_ICO = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.6c-5 0-9 3.15-9 7.04 0 2.5 1.66 4.7 4.17 5.95l-.85 3.1c-.08.28.24.5.48.34l3.7-2.45c.49.06.99.1 1.5.1 5 0 9-3.15 9-7.04S17 3.6 12 3.6z"/></svg>'
 
+# 첫 화면 · 앤서미 광고 도착 자리(#ansermi). AI 부분(#ai) 바로 앞에 들어간다. 광고 링크: /#ansermi , /?t=global#ansermi , /?t=inside#ansermi (2026-12-22)
+AI_LEAD = r'''<section class="lp-hero" id="ansermi"><div class="wrap"><div class="row">
+ <div class="rv">
+  <span class="soon">앤서미 · 24시간 AI 상담 · 2027년 1월 중순 적용 예정</span>
+  <h2 class="h1" id="lp-h1">밤 11시에 들어온 문의,<br>누가 답하고 있나요?</h2>
+  <p class="lede" id="lp-lede">상담 고민은 퇴근 뒤에 더 많습니다. 홈페이지 상담봇 앤서미가 먼저 답하고, 그 대화는 아침에 퍼스트CRM 차트에 그대로 남습니다.</p>
+  <div class="cta"><a class="btn btn-blue" href="{R}demo.html">시연 신청 <svg class="arr" width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a><a class="btn btn-line" href="tel:025117223">02-511-7223</a></div>
+  <p class="note">병원 환경을 듣고, 실제 화면으로 보여 드립니다.</p>
+ </div>
+ <div class="lp-chat rv"><div class="ai-g bot lp-chatbox" aria-label="한국어 상담과 예약, 영어 및 일본어 상담 예시">
+<div class="chat-top"><span>앤서미 · 24시간 상담</span><span class="chat-language">한국어</span></div>
+<div class="chat-scene"><span class="tm">기본 상담 → 예약</span><p class="q">쌍꺼풀 상담을 예약하고 싶어요.</p><div class="a"><i class="av">A</i><p>토요일 오전 10시 상담 가능해요.<br>이 시간으로 신청해 드릴까요?</p></div><p class="q follow">네, 좋아요!</p><span class="ok">✓ 토요일 10:00 · 예약 신청 접수</span></div>
+<div class="chat-progress"><small>상담 예시</small></div></div></div>
+</div></div></section>
+
+<section class="sec paper lp-vid lp-b"><div class="wrap"><div class="row">
+ <div class="frame rv"><iframe src="https://www.youtube-nocookie.com/embed/HJnUVubNYdg?rel=0&playsinline=1" title="앤서미 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+ <div class="rv"><div class="kicker">이렇게 이어집니다</div><h2 class="h2">문의가 들어온 순간부터<br>차트에 남기까지<span class="dot">.</span></h2>
+  <ol class="lp-flow">
+   <li><div><b>문의가 들어옵니다</b><p>진료 중에도, 모두 퇴근한 밤과 주말에도 병원 홈페이지로 문의가 옵니다.</p></div></li>
+   <li><div><b>앤서미가 바로 답합니다</b><p>병원 홈페이지와 퍼스트CRM에 연동된 정보로 답하고, 원하는 시간에 상담 신청까지 받습니다.</p></div></li>
+   <li><div><b>아침에 차트에 남아 있습니다</b><p>상담 내용과 예약 신청이 퍼스트CRM에 그대로 들어옵니다. 옮겨 적거나 다시 물어볼 일이 없습니다.</p></div></li>
+  </ol></div>
+</div></div></section>
+
+<script>
+/* 광고에 따라 맨 위 문장만 바꿉니다: /?t=global#ansermi / /?t=inside#ansermi (없으면 밤 11시 문의) */
+(function(){var V={
+ global:["외국인 환자 문의,<br>메신저를 늘리지 마세요<span class=\"dot\">.</span>","영어, 일본어 등 외국어 질문에 앤서미가 같은 언어로 답합니다. 메신저를 여러 개 열어 두지 않아도, 대화는 퍼스트CRM 한 곳에 남습니다."],
+ inside:["AI를 붙이는 방식이<br>다릅니다<span class=\"dot\">.</span>","고르실 때 먼저 물어보세요. “우리 병원 환자 정보, 어디로 가나요?” 퍼스트CRM은 AI가 CRM 안에서 일하도록 처음부터 함께 만들고 있습니다."]};
+ var t=new URLSearchParams(location.search).get("t"),v=V[t];if(!v)return;
+ document.getElementById("lp-h1").innerHTML=v[0];document.getElementById("lp-lede").textContent=v[1];})();
+</script>
+'''
+
 def header(R, cur):
     ac = lambda k: ' aria-current="page"' if cur == k else ''
     gm = "".join(f'<a href="{R}product/{g}.html"><b>{n}</b><span>{d}</span></a>' for g,n,d,_ in GROUPS)
@@ -546,6 +581,7 @@ def home():
  </div>
 </section>
 
+{AI_LEAD}
 <section class="sec ai-sec" id="ai">
  <div class="wrap">
   <div class="head rv"><div class="kicker">AI · 2027년 1월 중순 적용 예정</div><span class="soon">2027년 1월 중순 적용 예정</span><div class="ai-hrow"><h2 class="h2">1년 365일, 24시간<br>AI가 상담합니다.</h2><a class="btn btn-line btn-sm ai-vid" href="https://www.youtube.com/shorts/HJnUVubNYdg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>소개 영상 보기</a></div><p class="lede">AI가 멈추지 않고 콘텐츠를 만들어 사람들을 모으고, 바쁜 진료 시간에도, 모두 퇴근한 밤과 주말에도 상담 AI가 신규 환자를 받습니다.<br class="pcbr"> 받은 상담 내역과 예약 일정은 바로 firstCRM에 들어옵니다.</p></div>
