@@ -1909,3 +1909,10 @@ main{counter-reset:fsec}
  .lp-vid .row{grid-template-columns:1fr;gap:36px}.lp-vid .frame{max-width:300px;margin:0 auto}
  .lp-hero .cta .btn{flex:1;justify-content:center}
 }
+
+/* 첫 화면 · 문자 큐레이션 자리(#sms) — 카드 안쪽만 새로, 나머지는 앤서미 자리(.lp-*)와 같음 (2026-12-22) */
+.lp-chat .lp-sms{height:auto;gap:12px}
+.lp-sms .ls-r{background:#fff;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.lp-sms .ls-r b{color:var(--ink);font-size:14.5px}.lp-sms .ls-r small{color:#64748b;font-size:12px;text-align:right}
+.lp-sms .ls-r p{grid-column:1/-1;color:var(--ink);word-break:keep-all}.lp-sms .ls-r em{grid-column:1/-1;font-style:normal;font-size:12px;font-weight:700;color:#1B64DA}
+.lp-sms .chat-progress>.ok{width:auto;height:auto;background:#E6F7F2;border-radius:999px;white-space:nowrap}
