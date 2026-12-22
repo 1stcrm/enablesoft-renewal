@@ -52,10 +52,10 @@ KAKAO = "https://pf.kakao.com/_pxkjaC"
 KAKAO_ICO = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.6c-5 0-9 3.15-9 7.04 0 2.5 1.66 4.7 4.17 5.95l-.85 3.1c-.08.28.24.5.48.34l3.7-2.45c.49.06.99.1 1.5.1 5 0 9-3.15 9-7.04S17 3.6 12 3.6z"/></svg>'
 
 # 첫 화면 · 앤서미 광고 도착 자리(#ansermi). AI 부분(#ai) 바로 앞에 들어간다. 광고 링크: /#ansermi , /?t=global#ansermi , /?t=inside#ansermi (2026-12-22)
-AI_LEAD = r'''<section class="lp-hero" id="ansermi"><div class="wrap"><div class="row">
+AI_LEAD = r'''<section class="sec dark on-dark lp-hero" id="ansermi"><div class="wrap"><div class="row">
  <div class="rv">
-  <span class="soon">앤서미 · 24시간 AI 상담 · 2027년 1월 중순 적용 예정</span>
-  <h2 class="h1" id="lp-h1">밤 11시에 들어온 문의,<br>누가 답하고 있나요?</h2>
+  <span class="soon">앤서미 · 2027년 1월 중순 적용 예정</span>
+  <h2 class="h2" id="lp-h1">밤 11시에 들어온 문의,<br>누가 답하고 있나요?</h2>
   <p class="lede" id="lp-lede">상담 고민은 퇴근 뒤에 더 많습니다. 홈페이지 상담봇 앤서미가 먼저 답하고, 그 대화는 아침에 퍼스트CRM 차트에 그대로 남습니다.</p>
   <div class="cta"><a class="btn btn-blue" href="{R}demo.html">시연 신청 <svg class="arr" width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a><a class="btn btn-line" href="tel:025117223">02-511-7223</a></div>
   <p class="note">병원 환경을 듣고, 실제 화면으로 보여 드립니다.</p>
