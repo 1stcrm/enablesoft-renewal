@@ -114,6 +114,34 @@ SMS_LEAD = r'''<section class="sec dark on-dark lp-hero" id="sms"><div class="wr
 </div></div></section>
 '''
 
+# 첫 화면 · 보험 청구 광고 도착 자리(#claim). 링크: /#claim (2026-12-25)
+CLAIM_LEAD = r'''<section class="sec dark on-dark lp-hero" id="claim"><div class="wrap"><div class="row">
+ <div class="rv">
+  <span class="soon">보험 청구 · 비트플러스 연동</span>
+  <h2 class="h2">보험 청구가 무료라면,<br>사전점검도 무료인가요?</h2>
+  <p class="lede">청구는 보내는 일이고, 사전점검은 보내기 전에 틀린 곳을 찾는 일입니다. 퍼스트CRM은 사전점검까지 되는 비트플러스와 연결됩니다. 가입비 없이 월&nbsp;3만&nbsp;원(VAT&nbsp;별도)입니다.</p>
+  <div class="cta"><a class="btn btn-blue" href="{R}demo.html">시연 신청 <svg class="arr" width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a><a class="btn btn-line" href="tel:025117223">02-511-7223</a></div>
+  <p class="note">비트플러스는 별도 가입 · 별도 요금이며, 요금은 변경될 수 있습니다.</p>
+ </div>
+ <div class="lp-chat rv"><div class="ai-g lp-sms" role="img" aria-label="청구를 보내기 전에 확인할 항목을 먼저 보여 주는 예시">
+<div class="chat-top"><span>청구 사전점검 · 오늘 3건</span><span>보내기 전</span></div>
+<div class="ls-r"><b>명세서 1</b><small>상병 · 처방</small><p>상병과 처방이 맞는지 확인해 주세요</p><em>확인할 항목</em></div>
+<div class="ls-r"><b>명세서 2</b><small>약 사용량</small><p>사용량 기준을 확인해 주세요</p><em>확인할 항목</em></div>
+<div class="ls-r"><b>명세서 3</b><small>기재 내용</small><p>빠진 내용이 없습니다</p><em>이대로 청구</em></div>
+<div class="chat-progress"><span class="ok">✓ 확인하고 청구</span><small>가상 예시</small></div></div></div></div>
+</div></div></section>
+
+<section class="sec paper lp-vid lp-b"><div class="wrap"><div class="row">
+ <div class="frame rv"><iframe src="https://www.youtube-nocookie.com/embed/Nsqdwgf2oGg?rel=0&playsinline=1" title="보험 청구 사전점검 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+ <div class="rv"><div class="kicker">이렇게 이어집니다</div><h2 class="h2">접수에서<br>보험 청구까지<span class="dot">.</span></h2>
+  <ol class="lp-flow">
+   <li><div><b>퍼스트CRM에서 접수합니다</b><p>상담, 예약, 접수는 지금 쓰시는 화면에서 그대로 하시면 됩니다.</p></div></li>
+   <li><div><b>청구 정보가 넘어갑니다</b><p>보험 청구에 필요한 정보가 비트플러스로 자동으로 넘어갑니다.</p></div></li>
+   <li><div><b>보내기 전에 점검합니다</b><p>삭감될 만한 내용을 먼저 확인하고, 고친 다음 청구합니다.</p></div></li>
+  </ol></div>
+</div></div></section>
+'''
+
 def header(R, cur):
     ac = lambda k: ' aria-current="page"' if cur == k else ''
     gm = "".join(f'<a href="{R}product/{g}.html"><b>{n}</b><span>{d}</span></a>' for g,n,d,_ in GROUPS)
@@ -609,6 +637,7 @@ def home():
  </div>
 </section>
 
+{CLAIM_LEAD}
 {AI_LEAD}
 <section class="sec ai-sec" id="ai">
  <div class="wrap">
