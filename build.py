@@ -142,6 +142,34 @@ CLAIM_LEAD = r'''<section class="sec dark on-dark lp-hero" id="claim"><div class
 </div></div></section>
 '''
 
+# 첫 화면 · 의사 편(DB 관리) 광고 도착 자리(#db). 링크: /#db (2026-12-26)
+DB_LEAD = r'''<section class="sec dark on-dark lp-hero" id="db"><div class="wrap"><div class="row">
+ <div class="rv">
+  <span class="soon">상담실장님 다섯 분과 만든 CRM</span>
+  <h2 class="h2">CRM의 본질은,<br>DB 관리입니다</h2>
+  <p class="lede">원장님 생각하고, 실제 환자들이 움직이는 건 다른 경우가 많습니다. 퍼스트CRM은 강남의 상담실장님 다섯 분을 고문으로 위촉해서, 그분들이 만들어 달라는 대로 만들었습니다.</p>
+  <div class="cta"><a class="btn btn-blue" href="{R}demo.html">시연 신청 <svg class="arr" width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></a><a class="btn btn-line" href="tel:025117223">02-511-7223</a></div>
+  <p class="note">병원 환경을 듣고, 실제 화면으로 보여 드립니다.</p>
+ </div>
+ <div class="lp-chat rv"><div class="ai-g lp-sms" role="img" aria-label="들어온 문의가 빠짐없이 한곳에 남는 예시">
+<div class="chat-top"><span>오늘 들어온 문의 · 3건</span><span>모두 등록됨</span></div>
+<div class="ls-r"><b>전화 문의</b><small>신규</small><p>전화가 오면 고객 DB로 남습니다</p><em>상담 내용 기록</em></div>
+<div class="ls-r"><b>홈페이지 문의</b><small>신규</small><p>상담 차트로 넘어오고, 담당자가 압니다</p><em>담당자에게 문자 알림</em></div>
+<div class="ls-r"><b>네이버 예약</b><small>예약</small><p>예약 현황에 함께 보입니다</p><em>다음 주 화요일</em></div>
+<div class="chat-progress"><span class="ok">✓ 빠진 문의 없음</span><small>가상 예시</small></div></div></div></div>
+</div></div></section>
+
+<section class="sec paper lp-vid lp-b"><div class="wrap"><div class="row">
+ <div class="frame rv"><iframe src="https://www.youtube-nocookie.com/embed/zgflUd_JMGM?rel=0&playsinline=1" title="DB 관리 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+ <div class="rv"><div class="kicker">이렇게 챙깁니다</div><h2 class="h2">첫 문의에서<br>병원에 오실 때까지<span class="dot">.</span></h2>
+  <ol class="lp-flow">
+   <li><div><b>DB를 모읍니다</b><p>전화로 온 문의도, 홈페이지 게시판에 남긴 문의도 한곳에 남습니다.</p></div></li>
+   <li><div><b>오실 때까지 챙깁니다</b><p>지난 상담 내용을 차트에서 보고, 누가 받아도 이어서 상담합니다.</p></div></li>
+   <li><div><b>오신 뒤에도 이어집니다</b><p>치료계획에 맞춰 다음 예약을 안내하는 문자가 나갑니다.</p></div></li>
+  </ol></div>
+</div></div></section>
+'''
+
 def header(R, cur):
     ac = lambda k: ' aria-current="page"' if cur == k else ''
     gm = "".join(f'<a href="{R}product/{g}.html"><b>{n}</b><span>{d}</span></a>' for g,n,d,_ in GROUPS)
@@ -637,6 +665,7 @@ def home():
  </div>
 </section>
 
+{DB_LEAD}
 {CLAIM_LEAD}
 {AI_LEAD}
 <section class="sec ai-sec" id="ai">
