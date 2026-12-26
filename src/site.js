@@ -54,9 +54,13 @@
       m.querySelector('.dm-ok').focus();
       return m;
     };
+    const guard = formGuard(f.querySelector('[data-guard]'));   // /guard.js: 「로봇이 아닙니다」
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const btn = f.querySelector('.dm-sub'); if (btn.disabled) return;
+      if (!phoneOk([...f.querySelectorAll('.ph3 input')].map(i => i.value).join(''))) {
+        modal('<h2 class="h3">휴대폰 번호를 확인해 주세요</h2><p>연락드릴 수 있는 번호로<br>다시 적어 주세요.</p>'); return;
+      }
       const F = {};
       f.querySelectorAll('.dfd').forEach(d => {
         const k = d.querySelector('span').childNodes[0].textContent.trim();
@@ -71,6 +75,7 @@
         website: (f.querySelector('[name=website]') || {}).value || '' };
       btn.disabled = true; const label = btn.innerHTML; btn.textContent = '보내는 중…';
       try {
+        Object.assign(data, await guard.take());
         const r = await fetch(DEMO_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
         if (!r.ok) throw new Error(r.status);
         const m = modal('<div class="dm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 class="h3">시연 신청이 완료되었습니다</h2><p>영업일 기준 3일 이내에<br>남겨 주신 연락처로 연락드리겠습니다.</p>');

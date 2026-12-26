@@ -1359,8 +1359,9 @@ def demo():
  <label class="dfd"><span>firstCRM을 알게 된 경로{req}</span><select required><option value="">(선택)</option><option>검색</option><option>지인 추천</option><option>블로그 · SNS</option><option>세미나 · 행사</option><option>1stSTUDIO</option><option>기타</option></select></label>
  <label class="dfd"><span>궁금한 점</span><textarea placeholder="예: 전화 연동, 데이터 이관, AI 고객관리"></textarea></label>
  <label class="cb dm-agree"><input type="checkbox" required><span>개인정보 수집 · 이용에 동의합니다. <a class="link" href="privacy.html" target="_blank" rel="noopener">내용 보기</a></span></label>
+ <label class="cb dm-agree"><input type="checkbox" required data-guard><span>로봇이 아닙니다.</span></label>
  <button class="btn btn-blue dm-sub" type="submit">시연 신청하기 {ARR}</button>
-</form></div></section>'''
+</form></div></section><script src="/guard.js?v=1"></script>'''
     page("demo.html", "시연 신청 — firstCRM", "firstCRM 시연 신청. 병원 환경에 맞춰 실제 화면으로 보여 드립니다.", "demo", body)
 
 # ---------------------------------------------------------------- build

@@ -193,6 +193,7 @@ th{background:var(--bg);color:var(--t2);font-weight:500;position:sticky;top:0}
   </section>
 </div>
 
+<script src="/guard.js?v=1"></script>
 <script src="/studio/seminar/data.js"></script>
 <script>
 /* ── 설정 ─────────────────────────────────────────────
@@ -265,6 +266,7 @@ const SEC = {
 
 const f = $('#f');
 f.innerHTML = SECTIONS.filter(k => SEC[k] && !(k === 'samples' && SECTIONS.includes('plan'))).map(k => `<section class="card" data-sec="${k}">${SEC[k]()}</section>`).join('')
+  + `<section class="card"><label class="check" data-req="guard" style="margin-top:0"><input type="checkbox" id="guard"><span>로봇이 아닙니다. <span style="color:var(--brand);font-size:13px">필수</span></span></label></section>`
   + `<div class="submit"><p class="pick" id="pick"></p><button class="btn" type="submit" id="go">상담 신청하기</button></div>`;
 $$('.q .n').forEach((n, i) => n.textContent = i + 1);
 
@@ -323,16 +325,17 @@ function check() {
   const need = (key, ok, label) => { const el = f.querySelector(`[data-req="${key}"]`); if (!el) return; if (!ok) { el.classList.add('bad'); miss.push([label, el]); } };
   need('hname', (d.get('hname') || '').trim(), '병원 이름');
   need('cname', (d.get('cname') || '').trim(), '담당자 이름');
-  need('cphone', (d.get('cphone') || '').replace(/\D/g, '').length >= 9, '연락처');
+  need('cphone', phoneOk(d.get('cphone')), '연락처');
   const got = new Set(d.getAll('terms'));
   need('terms', TERMS.filter(t => t.req).every(t => got.has(t.id)), '개인정보 동의');
+  need('guard', $('#guard').checked, '로봇이 아닙니다 확인');
   return miss;
 }
 
 /* 신청 */
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
 const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} };
-let timer;
+let timer; const guard = formGuard($('#guard'));   // /guard.js: 「로봇이 아닙니다」
 f.addEventListener('submit', async e => {
   e.preventDefault();
   $$('.bad').forEach(x => x.classList.remove('bad'));
@@ -347,7 +350,7 @@ f.addEventListener('submit', async e => {
   $('#go').disabled = true; $('#go').textContent = '보내는 중…';
   if (SUBMIT_URL) {
     // 같은 도메인이라 응답을 읽을 수 있다 — 서버가 거절하면(4xx·5xx) 「못 보냄」으로 남긴다
-    try { const r = await fetch(SUBMIT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...rec, via: 'studio' }) }); rec.sent = r.ok; }
+    try { const proof = await guard.take(); const r = await fetch(SUBMIT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...rec, ...proof, via: 'studio' }) }); rec.sent = r.ok; }
     catch (err) { rec.sent = false; }   // 못 보내도 이 기기에는 남겨 둔다
   }
   if (SUBMIT_URL && !rec.sent) {

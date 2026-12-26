@@ -5,7 +5,7 @@
 //     env: APPS_SCRIPT_URL(선택 · 기본은 아래 주소, 'off' 면 안 보냄). 둘 중 한 곳만 받아도 신청은 성공으로 본다.
 // 🔴 fail-closed: 열쇠가 없거나 이상하면 보내지 않고 실패로 돌려준다.
 // 🔴 개인정보(성함·연락처·이메일)는 postback data 에만 싣는다. 로그에는 이유 코드만.
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 const DEFAULT_URL = 'https://assimi.cofoundary.com/v1/bots/39/postback';
 const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyyiWEqaI3Z4DQgRYALYDYLK2f8yr_CThOLk3g89akmOx0jlgwr7F9MDeShS8yCag_O/exec';
@@ -38,6 +38,35 @@ function memoOf(b) {
   const extra = isStudio(b) ? [['관심 등급', b.grade], ['관심 서비스', b.svc], ['사진 사용', b.photo], ['1stCRM 아이디', b.crmId]]
     .map(([k, v]) => [k, clip(v, 200)]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`) : [];
   return [...extra, clip(b.memo, 2000)].filter(Boolean).join('\n').slice(0, 2000);
+}
+
+// ---- 2026-12-26 자동 신청 막기 (대표님 요청). 화면 쪽 짝: legacy/guard.js
+// 진짜 모양의 전화번호만 받는다: 국내 번호, 국번이 0으로 시작하지 않음, 모두 같은 숫자·12345678 아님
+export function phoneOk(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.startsWith('82')) d = '0' + d.slice(2).replace(/^0/, '');
+  if (!/^(010\d{8}|01[16789]\d{7,8}|02\d{7,8}|0[3-6]\d\d{7,8}|0[57]0\d{7,8})$/.test(d)) return false;
+  const rest = d.startsWith('02') ? d.slice(2) : d.slice(3);
+  return !/^0/.test(rest) && !/^(\d)\1+$/.test(rest) && rest !== '12345678';
+}
+// 「로봇이 아닙니다」: GET 으로 서명된 문제를 내주고, 브라우저가 푼 답을 POST 때 확인한다.
+// 서명 열쇠는 이미 있는 ASSIMI_POSTBACK_TOKEN 에서 만들어 쓴다(새 열쇠 불필요). 열쇠가 없으면 확인을 건너뛴다(진짜 신청을 잃지 않게).
+const GUARD_BITS = 14, GUARD_WAIT = 3000, GUARD_LIFE = 2 * 60 * 60 * 1000;
+const guardKey = (env) => { const t = (env.ASSIMI_POSTBACK_TOKEN ?? '').trim(); return t ? createHash('sha256').update(`form-guard:${t}`).digest() : null; };
+const sign = (key, s) => createHmac('sha256', key).update(s).digest('base64url');
+const used = new Map();
+function guardCheck(key, t, n, now = Date.now()) {
+  const m = /^(\d{13})\.([\w-]{12})\.([\w-]{43})$/.exec(typeof t === 'string' ? t : '');
+  if (!m || !Number.isSafeInteger(n) || n < 0) return 'guard_missing';
+  if (!timingSafeEqual(Buffer.from(sign(key, `${m[1]}.${m[2]}`)), Buffer.from(m[3]))) return 'guard_bad';
+  const age = now - Number(m[1]);
+  if (age < GUARD_WAIT) return 'guard_fast';
+  if (age > GUARD_LIFE) return 'guard_old';
+  if (createHash('sha256').update(`${t}.${n}`).digest().readUInt32BE(0) >>> (32 - GUARD_BITS)) return 'guard_bad';
+  for (const [k, at] of used) if (now - at > GUARD_LIFE) used.delete(k);
+  if (used.has(m[2])) return 'guard_used';
+  used.set(m[2], now);
+  return '';
 }
 
 /** 폼 본문 → 일감. 필수가 모자라면 null */
@@ -135,6 +164,13 @@ function take(ip, now = Date.now()) {
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+export function GET() {
+  const key = guardKey(process.env);
+  if (!key) return json(200, { off: true });
+  const s = `${Date.now()}.${randomBytes(9).toString('base64url')}`;
+  return json(200, { t: `${s}.${sign(key, s)}`, bits: GUARD_BITS, wait: GUARD_WAIT });
+}
+
 export async function POST(request) {
   const env = process.env;
   if (!originAllowed(request, env)) return json(403, { error: 'origin' });
@@ -148,6 +184,10 @@ export async function POST(request) {
   if (clip(body?.website, 50)) return json(200, { ok: true });   // 스팸 함정 칸: 받은 척만 한다
   const pb = buildPostback(body);
   if (!pb) return json(400, { error: 'invalid' });
+  if (!phoneOk(body.cphone)) { console.log('demo blocked: phone'); return json(400, { error: 'phone' }); }
+  const key = guardKey(env);
+  const bad = key ? guardCheck(key, body.gt, body.gn) : '';
+  if (bad) { console.log(`demo blocked: ${bad}`); return json(400, { error: 'guard' }); }
   const conf = postbackConfig(env);
   if (!conf.ok) console.error(`demo postback off: ${conf.reason}`);
   // 어시미와 구글 시트(솔라피 알림)로 동시에 보낸다. 한쪽이 실패해도 다른 쪽이 받으면 성공.
