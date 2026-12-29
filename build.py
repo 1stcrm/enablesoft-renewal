@@ -160,7 +160,7 @@ DB_LEAD = r'''<section class="sec dark on-dark lp-hero" id="db"><div class="wrap
 </div></div></section>
 
 <section class="sec paper lp-vid lp-b"><div class="wrap"><div class="row">
- <div class="frame rv"><iframe src="https://www.youtube-nocookie.com/embed/zgflUd_JMGM?rel=0&playsinline=1" title="DB 관리 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+ <div class="frame rv"><iframe src="https://www.youtube-nocookie.com/embed/xLCVautraMg?rel=0&playsinline=1" title="DB 관리 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
  <div class="rv"><div class="kicker">이렇게 챙깁니다</div><h2 class="h2">첫 문의에서<br>병원에 오실 때까지<span class="dot">.</span></h2>
   <ol class="lp-flow">
    <li><div><b>DB를 모읍니다</b><p>전화로 온 문의도, 홈페이지 게시판에 남긴 문의도 한곳에 남습니다.</p></div></li>
