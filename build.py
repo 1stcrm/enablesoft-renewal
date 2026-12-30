@@ -702,7 +702,7 @@ def home():
 {SMS_LEAD}
 <section class="sec ai-sec ai-qsec">
  <div class="wrap">
-  <div class="ai-quote rv"><div class="aq-t"><b>AI를 CRM 옆에 붙이지 않고,<br>CRM 안에 넣습니다.</b><p>이름과 전화번호는 빼고, 꼭 필요한 내용만 AI에 전하도록 만들고 있습니다.</p><span class="by">1stCRM, AI powered by Cofoundary</span></div><div class="aq-b"><a class="btn aq-w" href="{{R}}demo.html">시연에서 먼저 보기</a><a class="btn btn-blue" href="/studio/">1stSTUDIO에서 AI 연동하기 {ARR}</a></div></div>
+  <div class="ai-quote aq-vid rv"><div class="aq-v"><iframe src="https://www.youtube-nocookie.com/embed/XflJlKHI6Ac?rel=0&playsinline=1" title="AI를 CRM 안에 넣는 이유 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="aq-r"><div class="aq-t"><b>AI를 CRM 옆에 붙이지 않고,<br>CRM 안에 넣습니다.</b><p>이름과 전화번호는 빼고, 꼭 필요한 내용만 AI에 전하도록 만들고 있습니다.</p><span class="by">1stCRM, AI powered by Cofoundary</span></div><div class="aq-b"><a class="btn aq-w" href="{{R}}demo.html">시연에서 먼저 보기</a><a class="btn btn-blue" href="/studio/">1stSTUDIO에서 AI 연동하기 {ARR}</a></div></div></div>
  </div>
 </section>
 
