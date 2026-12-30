@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { GET, POST, phoneOk } from '../api/demo.mjs';
+import { GET, POST, phoneOk, looksTest } from '../api/demo.mjs';
 
 // 시각을 앞으로 돌려 「3초 기다리기」를 바로 지나가게 한다
 let skew = 0; const realNow = Date.now.bind(Date); Date.now = () => realNow() + skew;
@@ -25,7 +25,7 @@ process.env.ASSIMI_POSTBACK_TOKEN = KEY;
 delete process.env.ALLOWED_ORIGINS;
 process.env.APPS_SCRIPT_URL = 'off';   // 시험 중 진짜 구글 시트·카톡으로 보내지 않게 (2026-12-17)
 
-const SITE = 'https://demo.vercel.app';
+const SITE = 'https://enablesoft.co.kr';
 const form = { hname: '퍼스트_강남', cname: '홍길동', cphone: '010-4821-7390', cmail: 'a@b.kr', crole: '대표원장', memo: '연락 가능 시간: 오전', terms: '동의', website: '' };
 const post = async (b, headers = { origin: SITE }) => { if (b && typeof b === 'object' && !b.raw) { b = { ...(await solve()), ...b }; skew += 3100; } return POST(new Request(`${SITE}/api/demo`, {
   method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof b === 'string' ? b : JSON.stringify(b) })); };
@@ -82,4 +82,16 @@ skew += 3100; r = await post({ ...form, raw: 1, ...a }); assert.equal(r.status, 
 got = null; r = await post({ ...form, raw: 1, ...a }); assert.equal(await err(r), 'guard', '같은 답을 두 번 못 쓴다'); assert.equal(got, null);
 a = await solve(); skew += 3100; r = await post({ ...form, raw: 1, ...a, gt: a.gt.slice(0, -1) + (a.gt.endsWith('A') ? 'E' : 'A') }); assert.equal(await err(r), 'guard', '서명을 고치면 막는다');
 skew += 3 * 3600e3; r = await post({ ...form, raw: 1, ...a }); assert.equal(await err(r), 'guard', '두 시간이 지나면 막는다');
+// 2026-12-31 가짜 신청 줄이기
+const at = async (host) => { const a = await solve(); skew += 3100; return POST(new Request(`https://${host}/api/demo`, { method: 'POST', headers: { origin: `https://${host}` }, body: JSON.stringify({ ...form, ...a }) })); };
+got = null; r = await at('enablesoft-renewal.vercel.app'); assert.equal(r.status, 403); assert.equal(await err(r), 'host', '개발용 주소는 막는다'); assert.equal(got, null);
+r = await at('www.enablesoft.co.kr'); assert.equal(r.status, 200, 'www 도 받는다');
+process.env.APPS_SCRIPT_URL = `http://127.0.0.1:${fakeSheet.address().port}/exec`; sheetMode = 302;
+r = await post(form); assert.equal(sheetGot.get('k'), null, '암호를 안 넣었으면 안 보낸다');
+process.env.APPS_SCRIPT_KEY = 'k'.repeat(40); got = null; r = await post(form); assert.equal(r.status, 200); assert.equal(sheetGot.get('k'), 'k'.repeat(40)); assert.ok(got, '진짜 신청은 어시미에도 간다');
+got = null; sheetGot = null; r = await post({ ...form, hname: 'QA검증', cname: 'qa-test-1257800' }); assert.equal(r.status, 200); assert.ok(sheetGot, '시험 신청도 시트에는 남는다'); assert.equal(got, null, '시험 신청은 어시미로 안 간다');
+sheetMode = 500; got = null; r = await post({ ...form, hname: 'qa-test' }); assert.equal(r.status, 200); assert.ok(got, '시트가 못 받으면 어시미로라도 남긴다');
+process.env.APPS_SCRIPT_URL = 'off';
+for (const b of [{ hname: 'qa-test-20261230-41375' }, { hname: 'QA검증' }, { hname: '테스트' }, { cname: 'qa' }, { cmail: 'a@example.com' }, { cmail: 'a@example.jp' }, { cmail: 'qa@example.invalid' }]) assert.equal(looksTest({ ...form, ...b }), true, JSON.stringify(b));
+for (const b of [{}, { hname: 'Aqua의원' }, { hname: '라테스트의원' }, { hname: 'Contest Clinic' }, { hname: '더베스트성형외과' }, { memo: '테스트로 써 보고 싶습니다' }, { cmail: 'test@naver.com' }]) assert.equal(looksTest({ ...form, ...b }), false, JSON.stringify(b));
 console.log('모두 통과'); fake.close(); fakeSheet.close();

@@ -69,6 +69,22 @@ function guardCheck(key, t, n, now = Date.now()) {
   return '';
 }
 
+// ---- 2026-12-31 가짜 신청 줄이기 (대표님 요청)
+// ① 우리 홈페이지 주소로 들어온 신청만 받는다. 버셀이 준 개발용 주소(*.vercel.app)로 오면 거절.
+const HOSTS = new Set(['enablesoft.co.kr', 'www.enablesoft.co.kr']);
+function hostAllowed(request) {
+  let host = request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
+  if (!host) { try { host = new URL(request.url).host; } catch { return false; } }
+  host = host.toLowerCase().replace(/:\d+$/, '');
+  return HOSTS.has(host) || (!process.env.VERCEL && LOOPBACK.has(host));   // 내 컴퓨터 시험은 버셀 밖에서만
+}
+// ② 시험으로 보이는 신청(qa·test·테스트…)은 버리지 않고 구글 시트에만 적는다(어시미·카톡 알림 없음).
+//    병원 이름·성함·이메일 주소만 본다. 메모는 진짜 원장님도 "테스트"라고 쓸 수 있어 보지 않는다. 구글 쪽 looksTest_ 와 같은 규칙.
+export function looksTest(b) {
+  const word = (v) => /(^|[^a-z])(qa|test|testing|probe)([^a-z]|$)/i.test(v) || /^[\s()\[\]]*(테스트|시험\s*신청|검증용)/.test(v);
+  return word(clip(b?.hname, 100)) || word(clip(b?.cname, 50)) || /@(example\.[a-z.]+|[^@]+\.(invalid|example|test))$/i.test(clip(b?.cmail, 254));
+}
+
 /** 폼 본문 → 일감. 필수가 모자라면 null */
 function buildPostback(b, now = new Date()) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
@@ -103,6 +119,9 @@ function buildSheetForm(b) {
 
 /** 앱스 스크립트로 한 번 보낸다. 구글은 접수 뒤 302로 넘기므로 302도 성공으로 본다(따라가지 않음). */
 async function sendSheet(env, form) {
+  // ③ 우리만 아는 암호. 같은 값이 앱스 스크립트 속성 FORM_KEY 에도 있어야 알림이 나간다. 코드에는 적지 않는다.
+  const k = (env.APPS_SCRIPT_KEY ?? '').trim();
+  if (k) form.set('k', k);
   const url = (env.APPS_SCRIPT_URL ?? '').trim() || DEFAULT_APPS_SCRIPT_URL;
   if (url === 'off') return { ok: false, code: 'off' };
   try {
@@ -173,6 +192,7 @@ export function GET() {
 
 export async function POST(request) {
   const env = process.env;
+  if (!hostAllowed(request)) { console.log('demo blocked: host'); return json(403, { error: 'host' }); }
   if (!originAllowed(request, env)) return json(403, { error: 'origin' });
   const ip = (request.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
   if (!take(ip)) return json(429, { error: 'rate_limited' });
@@ -190,6 +210,10 @@ export async function POST(request) {
   if (bad) { console.log(`demo blocked: ${bad}`); return json(400, { error: 'guard' }); }
   const conf = postbackConfig(env);
   if (!conf.ok) console.error(`demo postback off: ${conf.reason}`);
+  if (looksTest(body)) {   // 시트가 못 받았을 때만 아래 보통 길로 보낸다(기록을 잃지 않게)
+    const t = await sendSheet(env, buildSheetForm(body));
+    if (t.ok) { console.log(`demo test-like ${pb.source} sheet only`); return json(200, { ok: true }); }
+  }
   // 어시미와 구글 시트(솔라피 알림)로 동시에 보낸다. 한쪽이 실패해도 다른 쪽이 받으면 성공.
   const [r, s] = await Promise.all([
     conf.ok ? deliver(conf.cfg, pb) : Promise.resolve({ ok: false, code: conf.reason }),
