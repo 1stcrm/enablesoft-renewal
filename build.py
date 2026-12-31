@@ -1117,32 +1117,35 @@ def news_posts():
                 '<script>(function(){var t=document.querySelector(".np-top");function f(){t.classList.toggle("stuck",window.scrollY>140)}addEventListener("scroll",f,{passive:true});f()})()</script>')
         desc = p.get("desc") or _txt(_nbody(p))[:110] or title
         page(f"news/{p['slug']}.html", f"{title} — firstCRM {NLABEL[k]}", desc, "blog" if k == "blog" else "news", body, art=p if p.get("by") else None)
-def blog(cards):
-    """블로그 목록 — 12/31 제품소식 탭에서 위쪽 메뉴로 뺌. 글 주소(news/b-*.html)는 그대로"""
+def blog(rows):
+    """블로그 목록 — 12/31 제품소식 탭에서 위쪽 메뉴로 뺌. 글 주소(news/a-*.html)는 그대로. 썸네일이 없어 카드 대신 매뉴얼과 같은 게시판 목록"""
     body = f'''<section class="fh2"><div class="wrap"><div class="fh2-top rise"><div><div class="fh2-crumb"><b>블로그</b></div><h1 class="h1">원장님이 자주 묻는 질문,<br>하나씩 답해 드립니다.</h1></div>
 <div class="fh2-r"><p class="lede">병원 홈페이지와 CRM, AI 상담까지. 병원 운영에 도움이 되는 이야기를 모았습니다.</p></div></div></div></section>
-<section class="sec nsec"><div class="wrap"><div class="ngrid">{"".join(cards)}</div>
-<div class="nmore-w"><button type="button" class="btn aq-w nmore" hidden>더 보기</button></div></div></section>
-<script>(function(){{var c=[].slice.call(document.querySelectorAll('.nc')),mo=document.querySelector('.nmore'),N=12;
-function draw(){{c.forEach(function(x,i){{x.hidden=i>=N;if(i<N)x.classList.add('in')}});mo.hidden=c.length<=N}}
-mo.addEventListener('click',function(){{N+=12;draw()}});draw()}})();</script>
+<section class="sec nsec"><div class="wrap"><div class="nlist-w"><div class="nsearch"><input type="search" class="nq" placeholder="제목으로 찾기 (예: 홈페이지, 비용)" aria-label="블로그 검색"><span class="ncount"></span></div>
+<div class="nl-head"><span>제목</span><span>등록일</span></div><ul class="mlist">{"".join(rows)}</ul></div>
+<p class="nempty" hidden>찾는 글이 없어요. 다른 말로 찾아보세요.</p><div class="nmore-w"><button type="button" class="btn aq-w nmore" hidden>더 보기</button></div></div></section>
+<script>(function(){{var r=[].slice.call(document.querySelectorAll('.nl')),q=document.querySelector('.nq'),cnt=document.querySelector('.ncount'),e=document.querySelector('.nempty'),mo=document.querySelector('.nmore'),N=20,Q='';
+function draw(){{var n=0;r.forEach(function(x){{var s=!Q||x.dataset.q.indexOf(Q)>=0;if(s)n++;x.hidden=!(s&&n<=N)}});cnt.textContent=(Q?'찾은 글 ':'전체 ')+n+'개';e.hidden=n>0;mo.hidden=n<=N}}
+mo.addEventListener('click',function(){{N+=20;draw()}});q.addEventListener('input',function(){{Q=q.value.trim().toLowerCase();N=20;draw()}});draw()}})();</script>
 {cta_band()}'''
     page("blog.html", "블로그 — firstCRM", "병원 홈페이지, 클라우드 CRM, AI 상담까지. 원장님이 자주 묻는 질문에 하나씩 답해 드립니다.", "blog", body)
 def news():
     tabs = "".join(f'<button type="button" class="nt{" on" if k=="all" else ""}" data-k="{k}">{n}</button>' for k,n in NTABS)
     cards = [ncard("notice", t, l1, l2, d, u, ext=bool(u)) for t, l1, l2, d, u in NOTICES]
     dated = sorted([p for p in NPOSTS if p["date"]], key=lambda p: p["date"], reverse=True)
-    rows = []
+    rows, brows = [], []
     for p in dated + [p for p in NPOSTS if not p["date"]]:
         t, l1, l2 = NT[p["slug"]]
         if p["kind"] == "manual":
             rows.append(nrow(t, p["date"].replace("-", "."), p["src"] if p.get("yt") else f"{{R}}news/{p['slug']}.html", ext=bool(p.get("yt")), vid=bool(p.get("yt")), aud=p.get("aud", "")))
+        elif p["kind"] == "blog":
+            brows.append(nrow(t, p["date"].replace("-", "."), p["src"] if p.get("yt") else f"{{R}}news/{p['slug']}.html", ext=bool(p.get("yt")), vid=bool(p.get("yt"))))
         elif p.get("yt"):
             cards.append(ncard(p["kind"], t, l1, l2, "", p["src"], ext=True, vid=True))
         else:
             cards.append(ncard(p["kind"], t, l1, l2, p["date"].replace("-", "."), f"{{R}}news/{p['slug']}.html", ev=nev(p)))
-    blog(sorted([c for c in cards if 'data-k="blog"' in c], key=lambda c: "<time>" not in c))
-    cards = "".join(c for c in cards if 'data-k="blog"' not in c); rows = "".join(rows)
+    blog(brows)
+    cards = "".join(cards); rows = "".join(rows)
     body = f'''<section class="fh2"><div class="wrap"><div class="fh2-top rise"><div><div class="fh2-crumb"><b>제품소식</b></div><h1 class="h1">병원 일이 쉬워지는 소식,<br>여기서 가장 먼저.</h1></div>
 <div class="fh2-r"><p class="lede">새 기능과 바뀐 점, 쓰는 법을 한곳에 모았습니다.</p></div></div></div></section>
 <section class="sec nsec"><div class="wrap"><div class="ntabs" role="tablist">{tabs}</div><div class="nlist-w" hidden><div class="naud" role="tablist" aria-label="매뉴얼 종류"><button type="button" class="na on" data-a="staff">직원용 매뉴얼</button><button type="button" class="na" data-a="admin">관리자용 매뉴얼</button></div>
