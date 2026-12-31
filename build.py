@@ -241,7 +241,7 @@ _DET = _re.compile(r'<details><summary>(.*?)</summary>(.*?)</details>', _re.S)
 _NOSNIP = _re.compile(r'<div class="(stage-bg|fc-m|rs-stage|jm|rs|ai-g)([ "])')
 def _txt(h): return _re.sub(r'\s+', ' ', _html.unescape(_re.sub(r'<[^>]+>', ' ', h))).strip()
 
-def page(path, title, desc, cur, body):
+def page(path, title, desc, cur, body, art=None):
     depth = path.count("/")
     R = "../" * depth
     url = SITE + ("" if path == "index.html" else path)
@@ -260,6 +260,9 @@ def page(path, title, desc, cur, body):
         crumbs.append((title.split(" — ")[0], url))
         g.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
     if path == "pricing.html": g.append(APP)
+    if art:   # 12/31 쓴 사람이 있는 글 — 누가 언제 쓴 글인지 검색 · AI에 알린다
+        g.append({"@type": "Article", "headline": title.split(" — ")[0], "description": desc, "datePublished": art["date"], "inLanguage": "ko", "mainEntityOfPage": url,
+                  "author": {"@type": "Person", "name": "송철수", "jobTitle": "(주)인에이블소프트 대표이사"}, "publisher": ORG, "image": SITE + "og.png"})
     qa = [(_txt(q), _txt(a)) for q, a in _DET.findall(body) if "todo" not in a]
     if qa: g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     ld = _json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
@@ -1099,17 +1102,18 @@ def news_posts():
         title, *_ = NT[p["slug"]]
         k, d = p["kind"], p["date"]
         y = int(d[:4])
-        note = (f'<p class="nnote">{y}년에 올린 글이라 지금의 화면 · 기능 · 요금과 다를 수 있어요. 궁금한 점은 <a href="{KAKAO}" target="_blank" rel="noopener">카카오 채널</a>로 물어봐 주세요.</p>' if y < 2021 or k != "manual" else "")
+        note = (f'<p class="nnote">{y}년에 올린 글이라 지금의 화면 · 기능 · 요금과 다를 수 있어요. 궁금한 점은 <a href="{KAKAO}" target="_blank" rel="noopener">카카오 채널</a>로 물어봐 주세요.</p>' if y < 2021 or (k != "manual" and y < 2026) else "")
         evattr = f' data-ev="{nev(p)}"' if nev(p) else ""
+        by = f'<span>· 글 {p["by"]}</span>' if p.get("by") else ""
         lh, ll = ("manual-admin", "관리자 매뉴얼") if p.get("aud") == "admin" else (k, NLABEL[k])
         body = (f'<section class="npost"><div class="np-top"><div class="wrap nw np-tw"><div class="np-tl"><div class="fh2-crumb"><a href="{{R}}news.html">제품소식</a> › <a href="{{R}}news.html#{lh}">{ll}</a></div>'
-                f'<h1 class="np-h">{title}</h1><div class="np-m"{evattr}><span class="lb">{NLABEL[k]}</span><time datetime="{d}">{d.replace("-", ".")}</time><span class="dday" hidden></span><span class="ended-t" hidden>종료</span></div></div>'
+                f'<h1 class="np-h">{title}</h1><div class="np-m"{evattr}><span class="lb">{NLABEL[k]}</span><time datetime="{d}">{d.replace("-", ".")}</time>{by}<span class="dday" hidden></span><span class="ended-t" hidden>종료</span></div></div>'
                 f'<a class="btn np-list" href="{{R}}news.html#{lh}">목록으로</a></div></div><div class="wrap nw">{note}'
                 f'<article class="np-b">{_nbody(p)}</article>'
                 f'<div class="np-f"><a class="btn aq-w" href="{{R}}news.html#{lh}">← {ll} 목록</a><a class="btn btn-blue" href="{KAKAO}" target="_blank" rel="noopener">카카오 채널로 문의하기</a></div></div></section>'
                 '<script>(function(){var t=document.querySelector(".np-top");function f(){t.classList.toggle("stuck",window.scrollY>140)}addEventListener("scroll",f,{passive:true});f()})()</script>')
-        desc = _txt(_nbody(p))[:110] or title
-        page(f"news/{p['slug']}.html", f"{title} — firstCRM {NLABEL[k]}", desc, "news", body)
+        desc = p.get("desc") or _txt(_nbody(p))[:110] or title
+        page(f"news/{p['slug']}.html", f"{title} — firstCRM {NLABEL[k]}", desc, "news", body, art=p if p.get("by") else None)
 def news():
     tabs = "".join(f'<button type="button" class="nt{" on" if k=="all" else ""}" data-k="{k}">{n}</button>' for k,n in NTABS)
     cards = [ncard("notice", t, l1, l2, d, u, ext=bool(u)) for t, l1, l2, d, u in NOTICES]
@@ -1369,6 +1373,11 @@ def seo_files():
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
     today = time.strftime("%Y-%m-%d")
     urls = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in SITEMAP)
+    # 12/31 옛 대표 칼럼 — 목록과, 잡지를 찍은 그림이 아니라 글자로 된 글만 넣는다(그림뿐인 글은 검색 · AI가 읽을 것이 없다)
+    urls += f"<url><loc>{SITE}column/</loc></url>"
+    for f in sorted((OUT / "column").glob("*/index.html")):
+        m = _re.search(r"<article>(.*?)</article>", f.read_text(encoding="utf-8"), _re.S)
+        if m and len(_txt(m.group(1))) >= 400: urls += f"<url><loc>{SITE}column/{f.parent.name}/</loc></url>"
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     if (ROOT / "src/og.png").exists(): shutil.copy(ROOT / "src/og.png", OUT / "og.png")
     (OUT / "llms.txt").write_text(f"""# firstCRM (1stCRM)
