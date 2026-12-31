@@ -1169,6 +1169,9 @@ def news_redirects():
     stub("manual", "news.html#manual"); stub("manual/admin", "news.html#manual-admin"); stub("archive", "news.html#blog")
     stub("privacy", "privacy.html")
     moves += [("manual", "news.html#manual"), ("manual/admin", "news.html#manual-admin"), ("archive", "news.html#blog"), ("privacy", "privacy.html")]
+    # 12/31 옛 요금(무료버전 · 반값 CRM) 글은 내리고 지금 요금 화면으로 넘긴다 — 원본은 맥의 원본/내린옛요금글_2026-12-31
+    for u in ("archive/5439", "archive/5885", "manual/old/5439"):
+        stub(u, "pricing.html"); moves.append((u, "pricing.html"))
     # 12/14 서버에서 바로 넘기기(301) — 1stCRM 공지사항에 박힌 옛 매뉴얼 주소용. 위 stub 은 Vercel 밖에서 열 때의 예비.
     vj = ROOT / "vercel.json"
     v = _json.loads(vj.read_text()) if vj.exists() else {}

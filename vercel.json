@@ -1211,6 +1211,36 @@
       "source": "/privacy/",
       "destination": "/privacy.html",
       "permanent": true
+    },
+    {
+      "source": "/archive/5439",
+      "destination": "/pricing.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5439/",
+      "destination": "/pricing.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5885",
+      "destination": "/pricing.html",
+      "permanent": true
+    },
+    {
+      "source": "/archive/5885/",
+      "destination": "/pricing.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/old/5439",
+      "destination": "/pricing.html",
+      "permanent": true
+    },
+    {
+      "source": "/manual/old/5439/",
+      "destination": "/pricing.html",
+      "permanent": true
     }
   ],
   "rewrites": [
