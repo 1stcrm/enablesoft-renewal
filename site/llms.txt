@@ -21,6 +21,7 @@
 
 ## 그 밖에
 - [요금 · 도입 안내](https://enablesoft.co.kr/pricing.html) · [시연 신청](https://enablesoft.co.kr/demo.html)
-- [제품소식 · 사용 매뉴얼](https://enablesoft.co.kr/news.html): 기능별 사용 매뉴얼(글 · 영상), 세미나, 블로그
+- [블로그](https://enablesoft.co.kr/blog.html): 병원 홈페이지 · 클라우드 CRM · AI 상담에 대해 원장님이 자주 묻는 질문과 답
+- [제품소식 · 사용 매뉴얼](https://enablesoft.co.kr/news.html): 기능별 사용 매뉴얼(글 · 영상), 세미나
 - 대표전화 02-511-7223 · 카카오톡 상담 https://pf.kakao.com/_pxkjaC
 - 사이트 화면 속 이름 · 숫자는 모두 예시입니다.

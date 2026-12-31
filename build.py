@@ -184,6 +184,7 @@ def header(R, cur):
  <li class="has"><a href="{R}roles/director.html" aria-haspopup="true" aria-expanded="false"{ac("roles")}>직무별 활용</a>
   <div class="mega simple">{rm}</div></li>
  <li><a href="{R}pricing.html"{ac("pricing")}>요금 · 도입</a></li>
+ <li><a href="{R}blog.html"{ac("blog")}>블로그</a></li>
  <li><a href="{R}news.html"{ac("news")}>제품소식</a></li>
  <li><a href="/studio/">1stSTUDIO</a></li>
 </ul></nav>
@@ -193,7 +194,7 @@ def header(R, cur):
 <div class="drawer" aria-label="모바일 메뉴">
  <a href="{R}product/front.html">주요 기능</a>{dg}
  <a href="{R}roles/director.html">직무별 활용</a>{dr}
- <a href="{R}pricing.html">요금 · 도입</a><a href="{R}news.html">제품소식</a><a href="/studio/">1stSTUDIO</a>
+ <a href="{R}pricing.html">요금 · 도입</a><a href="{R}blog.html">블로그</a><a href="{R}news.html">제품소식</a><a href="/studio/">1stSTUDIO</a>
  <a class="kakao-row" href="{KAKAO}" target="_blank" rel="noopener">{KAKAO_ICO} 카카오톡으로 문의</a>
  <a class="btn btn-navy" href="{R}demo.html">시연 신청</a>
 </div>'''
@@ -206,7 +207,7 @@ def footer(R):
  <div><img src="{R}brand/wordmark-reverse.svg" alt="firstCRM" width="125" height="30"><p>성형외과 · 피부과 상담실을 위한 클라우드 CRM. 하나로 모으고, 다음 관계로 잇다.</p></div>
  <div><h4>제품</h4><ul>{p}</ul></div>
  <div><h4>직무별</h4><ul>{r}</ul></div>
- <div><h4>시작하기</h4><ul><li><a href="{R}pricing.html">요금 · 도입</a></li><li><a href="{R}news.html">제품소식</a></li><li><a href="{R}demo.html">시연 신청</a></li></ul></div>
+ <div><h4>시작하기</h4><ul><li><a href="{R}pricing.html">요금 · 도입</a></li><li><a href="{R}blog.html">블로그</a></li><li><a href="{R}news.html">제품소식</a></li><li><a href="{R}demo.html">시연 신청</a></li></ul></div>
  <div><h4>연동서비스</h4><ul><li><a href="/studio/">1stSTUDIO</a></li></ul></div>
 </div>
 <div class="bot"><div>(주)인에이블소프트 · 사업자등록번호 613-88-00648 · 서울 강남구 테헤란로4길 15 메가시티오피스텔 1310호 · 대표전화 {TEL}<br>정보보호최고책임자 송철수(대표이사) · <a href="mailto:support@enablesoft.co.kr">support@enablesoft.co.kr</a></div>
@@ -256,7 +257,7 @@ def page(path, title, desc, cur, body, art=None):
         g += [ORG, {"@type": "WebSite", "@id": SITE + "#site", "name": "firstCRM", "url": SITE, "inLanguage": "ko", "publisher": {"@id": SITE + "#org"}}, APP]
     else:
         crumbs = [("firstCRM", SITE)]
-        if depth: crumbs.append(("제품소식", SITE + "news.html") if path.startswith("news/") else (("주요 기능" if path.startswith("product/") else "직무별 활용"), SITE + path.split("/")[0] + "/" + ("front.html" if path.startswith("product/") else "director.html")))
+        if depth: crumbs.append((("블로그", SITE + "blog.html") if cur == "blog" else ("제품소식", SITE + "news.html")) if path.startswith("news/") else (("주요 기능" if path.startswith("product/") else "직무별 활용"), SITE + path.split("/")[0] + "/" + ("front.html" if path.startswith("product/") else "director.html")))
         crumbs.append((title.split(" — ")[0], url))
         g.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
     if path == "pricing.html": g.append(APP)
@@ -1063,7 +1064,7 @@ from titles import T as NT
 NPOSTS = _json.load(open(ROOT / "src/news/posts.json"))
 NLABEL = {"notice": "공지사항", "manual": "매뉴얼", "seminar": "세미나", "blog": "블로그"}
 NOTICES = []  # (제목, 썸네일 1줄, 2줄, 날짜 칸, 링크) — 12/10 임시 공지 3개 뺌, 실제 공지가 생기면 넣는다
-NTABS = [("manual","매뉴얼"),("blog","블로그"),("seminar","세미나")]  # 12/14 「전체」 뺌 · 매뉴얼은 리스트 + 검색
+NTABS = [("manual","매뉴얼"),("seminar","세미나")]  # 12/31 블로그는 따로 뺌(blog.html, 위쪽 메뉴)  # 12/14 「전체」 뺌 · 매뉴얼은 리스트 + 검색
 _OLDURL = {p["src"]: p["slug"] for p in NPOSTS}
 def _nbody(p):
     b = p["body"]
@@ -1106,14 +1107,27 @@ def news_posts():
         evattr = f' data-ev="{nev(p)}"' if nev(p) else ""
         by = f'<span>· 글 {p["by"]}</span>' if p.get("by") else ""
         lh, ll = ("manual-admin", "관리자 매뉴얼") if p.get("aud") == "admin" else (k, NLABEL[k])
-        body = (f'<section class="npost"><div class="np-top"><div class="wrap nw np-tw"><div class="np-tl"><div class="fh2-crumb"><a href="{{R}}news.html">제품소식</a> › <a href="{{R}}news.html#{lh}">{ll}</a></div>'
+        lu = "blog.html" if k == "blog" else f"news.html#{lh}"
+        crumb = '<a href="{R}blog.html">블로그</a>' if k == "blog" else f'<a href="{{R}}news.html">제품소식</a> › <a href="{{R}}{lu}">{ll}</a>'
+        body = (f'<section class="npost"><div class="np-top"><div class="wrap nw np-tw"><div class="np-tl"><div class="fh2-crumb">{crumb}</div>'
                 f'<h1 class="np-h">{title}</h1><div class="np-m"{evattr}><span class="lb">{NLABEL[k]}</span><time datetime="{d}">{d.replace("-", ".")}</time>{by}<span class="dday" hidden></span><span class="ended-t" hidden>종료</span></div></div>'
-                f'<a class="btn np-list" href="{{R}}news.html#{lh}">목록으로</a></div></div><div class="wrap nw">{note}'
+                f'<a class="btn np-list" href="{{R}}{lu}">목록으로</a></div></div><div class="wrap nw">{note}'
                 f'<article class="np-b">{_nbody(p)}</article>'
-                f'<div class="np-f"><a class="btn aq-w" href="{{R}}news.html#{lh}">← {ll} 목록</a><a class="btn btn-blue" href="{KAKAO}" target="_blank" rel="noopener">카카오 채널로 문의하기</a></div></div></section>'
+                f'<div class="np-f"><a class="btn aq-w" href="{{R}}{lu}">← {ll} 목록</a><a class="btn btn-blue" href="{KAKAO}" target="_blank" rel="noopener">카카오 채널로 문의하기</a></div></div></section>'
                 '<script>(function(){var t=document.querySelector(".np-top");function f(){t.classList.toggle("stuck",window.scrollY>140)}addEventListener("scroll",f,{passive:true});f()})()</script>')
         desc = p.get("desc") or _txt(_nbody(p))[:110] or title
-        page(f"news/{p['slug']}.html", f"{title} — firstCRM {NLABEL[k]}", desc, "news", body, art=p if p.get("by") else None)
+        page(f"news/{p['slug']}.html", f"{title} — firstCRM {NLABEL[k]}", desc, "blog" if k == "blog" else "news", body, art=p if p.get("by") else None)
+def blog(cards):
+    """블로그 목록 — 12/31 제품소식 탭에서 위쪽 메뉴로 뺌. 글 주소(news/b-*.html)는 그대로"""
+    body = f'''<section class="fh2"><div class="wrap"><div class="fh2-top rise"><div><div class="fh2-crumb"><b>블로그</b></div><h1 class="h1">원장님이 자주 묻는 질문,<br>하나씩 답해 드립니다.</h1></div>
+<div class="fh2-r"><p class="lede">병원 홈페이지와 CRM, AI 상담까지. 병원 운영에 도움이 되는 이야기를 모았습니다.</p></div></div></div></section>
+<section class="sec nsec"><div class="wrap"><div class="ngrid">{"".join(cards)}</div>
+<div class="nmore-w"><button type="button" class="btn aq-w nmore" hidden>더 보기</button></div></div></section>
+<script>(function(){{var c=[].slice.call(document.querySelectorAll('.nc')),mo=document.querySelector('.nmore'),N=12;
+function draw(){{c.forEach(function(x,i){{x.hidden=i>=N;if(i<N)x.classList.add('in')}});mo.hidden=c.length<=N}}
+mo.addEventListener('click',function(){{N+=12;draw()}});draw()}})();</script>
+{cta_band()}'''
+    page("blog.html", "블로그 — firstCRM", "병원 홈페이지, 클라우드 CRM, AI 상담까지. 원장님이 자주 묻는 질문에 하나씩 답해 드립니다.", "blog", body)
 def news():
     tabs = "".join(f'<button type="button" class="nt{" on" if k=="all" else ""}" data-k="{k}">{n}</button>' for k,n in NTABS)
     cards = [ncard("notice", t, l1, l2, d, u, ext=bool(u)) for t, l1, l2, d, u in NOTICES]
@@ -1127,9 +1141,10 @@ def news():
             cards.append(ncard(p["kind"], t, l1, l2, "", p["src"], ext=True, vid=True))
         else:
             cards.append(ncard(p["kind"], t, l1, l2, p["date"].replace("-", "."), f"{{R}}news/{p['slug']}.html", ev=nev(p)))
-    cards = "".join(cards); rows = "".join(rows)
+    blog(sorted([c for c in cards if 'data-k="blog"' in c], key=lambda c: "<time>" not in c))
+    cards = "".join(c for c in cards if 'data-k="blog"' not in c); rows = "".join(rows)
     body = f'''<section class="fh2"><div class="wrap"><div class="fh2-top rise"><div><div class="fh2-crumb"><b>제품소식</b></div><h1 class="h1">병원 일이 쉬워지는 소식,<br>여기서 가장 먼저.</h1></div>
-<div class="fh2-r"><p class="lede">새 기능과 바뀐 점, 쓰는 법과 운영 이야기를 한곳에 모았습니다.</p></div></div></div></section>
+<div class="fh2-r"><p class="lede">새 기능과 바뀐 점, 쓰는 법을 한곳에 모았습니다.</p></div></div></div></section>
 <section class="sec nsec"><div class="wrap"><div class="ntabs" role="tablist">{tabs}</div><div class="nlist-w" hidden><div class="naud" role="tablist" aria-label="매뉴얼 종류"><button type="button" class="na on" data-a="staff">직원용 매뉴얼</button><button type="button" class="na" data-a="admin">관리자용 매뉴얼</button></div>
 <p class="naud-d" data-a="staff">업무 화면에서 쓰는 기능을 찾아보세요.</p><p class="naud-d" data-a="admin" hidden>병원 관리자(원장님 · 실장님)용 설정 · 보안 · 세무 안내입니다.</p><div class="nsearch"><input type="search" class="nq" placeholder="매뉴얼 제목으로 찾기 (예: 예약, 문자, 수납)" aria-label="매뉴얼 검색"><span class="ncount"></span></div>
 <div class="nl-head"><span>제목</span><span>등록일</span></div><ul class="mlist">{rows}</ul></div><div class="ngrid">{cards}</div>
@@ -1149,9 +1164,10 @@ mo.addEventListener('click',function(){{N+=per();draw();}});
 ab.forEach(function(x){{x.addEventListener('click',function(){{A=x.dataset.a;N=per();draw();history.replaceState(null,'','#'+(A==='admin'?'manual-admin':'manual'))}})}});
 q.addEventListener('input',function(){{Q=q.value.trim().toLowerCase();N=per();draw();}});
 b.forEach(function(x){{x.addEventListener('click',function(){{go(x.dataset.k);history.replaceState(null,'','#'+x.dataset.k)}})}});
+if(location.hash==='#blog')location.replace('blog.html');
 go(location.hash.slice(1));}})();</script>
 {cta_band()}'''
-    page("news.html", "제품소식 — firstCRM", "firstCRM 사용 매뉴얼 · 블로그 · 세미나.", "news", body)
+    page("news.html", "제품소식 — firstCRM", "firstCRM 사용 매뉴얼 · 세미나.", "news", body)
     news_posts()
     news_redirects()
 def news_redirects():
@@ -1166,9 +1182,9 @@ def news_redirects():
         if p.get("yt") or not p["src"]: continue
         u = p["src"].split("enablesoft.co.kr/", 1)[1].strip("/")
         stub(u, f"news/{p['slug']}.html"); moves.append((u, f"news/{p['slug']}.html"))
-    stub("manual", "news.html#manual"); stub("manual/admin", "news.html#manual-admin"); stub("archive", "news.html#blog")
+    stub("manual", "news.html#manual"); stub("manual/admin", "news.html#manual-admin"); stub("archive", "blog.html")
     stub("privacy", "privacy.html")
-    moves += [("manual", "news.html#manual"), ("manual/admin", "news.html#manual-admin"), ("archive", "news.html#blog"), ("privacy", "privacy.html")]
+    moves += [("manual", "news.html#manual"), ("manual/admin", "news.html#manual-admin"), ("archive", "blog.html"), ("privacy", "privacy.html")]
     # 12/31 옛 요금(무료버전 · 반값 CRM) 글은 내리고 지금 요금 화면으로 넘긴다 — 원본은 맥의 원본/내린옛요금글_2026-12-31
     for u in ("archive/5439", "archive/5885", "manual/old/5439"):
         stub(u, "pricing.html"); moves.append((u, "pricing.html"))
@@ -1406,7 +1422,8 @@ def seo_files():
 
 ## 그 밖에
 - [요금 · 도입 안내]({SITE}pricing.html) · [시연 신청]({SITE}demo.html)
-- [제품소식 · 사용 매뉴얼]({SITE}news.html): 기능별 사용 매뉴얼(글 · 영상), 세미나, 블로그
+- [블로그]({SITE}blog.html): 병원 홈페이지 · 클라우드 CRM · AI 상담에 대해 원장님이 자주 묻는 질문과 답
+- [제품소식 · 사용 매뉴얼]({SITE}news.html): 기능별 사용 매뉴얼(글 · 영상), 세미나
 - 대표전화 {TEL} · 카카오톡 상담 {KAKAO}
 - 사이트 화면 속 이름 · 숫자는 모두 예시입니다.
 """, encoding="utf-8")

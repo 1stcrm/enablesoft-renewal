@@ -995,7 +995,7 @@ canvas.cf-ring{right:-260px;top:52%}
 /* 상단 메뉴: 닥터팔레트처럼 가운데 링크 4개 · 드롭다운 없음 */
 .hd .wrap{position:relative}
 @media(min-width:961px){.hd nav{position:absolute;left:50%;transform:translateX(-50%)}}
-.gnb{gap:8px}.gnb>li>a{font-size:16px;font-weight:500;padding:8px 16px}
+.gnb{gap:8px}.gnb>li>a{font-size:16px;font-weight:500;padding:8px 16px}.gnb>li>a{white-space:nowrap}
 /* 주요 기능 호버: 이름만 있는 단순 목록 */
 .mega.simple{display:flex;flex-direction:column;gap:2px;min-width:200px;left:50%;margin-left:-100px;padding:8px}
 .mega.simple a{display:block;padding:10px 14px;font-size:15px;font-weight:500;color:var(--ink);border-radius:8px}
